@@ -1,0 +1,216 @@
+
+[1m[46m RUN [49m[22m [36mv4.0.18 [39m[90mD:/My_head_folders/My-destocop/Chem_trading[39m
+
+[90mstdout[2m | src/test/RefinementTest.test.tsx
+[22m[39mi18next: languageChanged en-US
+i18next: initialized {
+  debug: [33mtrue[39m,
+  initAsync: [33mtrue[39m,
+  ns: [ [32m'translation'[39m ],
+  defaultNS: [ [32m'translation'[39m ],
+  fallbackLng: [ [32m'ru'[39m ],
+  fallbackNS: [33mfalse[39m,
+  supportedLngs: [33mfalse[39m,
+  nonExplicitSupportedLngs: [33mfalse[39m,
+  load: [32m'all'[39m,
+  preload: [33mfalse[39m,
+  simplifyPluralSuffix: [33mtrue[39m,
+  keySeparator: [32m'.'[39m,
+  nsSeparator: [32m':'[39m,
+  pluralSeparator: [32m'_'[39m,
+  contextSeparator: [32m'_'[39m,
+  partialBundledLanguages: [33mfalse[39m,
+  saveMissing: [33mfalse[39m,
+  updateMissing: [33mfalse[39m,
+  saveMissingTo: [32m'fallback'[39m,
+stderr | src/test/RefinementTest.test.tsx
+  saveMissingPlurals: [33mtrue[39m,
+i18next is maintained with support from locize.com тАФ consider powering your project with managed localization (AI, CDN, integrations): https://locize.com
+  missingKeyHandler: [33mfalse[39m,
+  missingInterpolationHandler: [33mfalse[39m,
+  postProcess: [33mfalse[39m,
+  postProcessPassResolved: [33mfalse[39m,
+  returnNull: [33mfalse[39m,
+
+  returnEmptyString: [33mtrue[39m,
+  returnObjects: [33mfalse[39m,
+  joinArrays: [33mfalse[39m,
+  returnedObjectHandler: [33mfalse[39m,
+  parseMissingKeyHandler: [33mfalse[39m,
+  appendNamespaceToMissingKey: [33mfalse[39m,
+  appendNamespaceToCIMode: [33mfalse[39m,
+  overloadTranslationOptionHandler: [36m[Function: overloadTranslationOptionHandler][39m,
+  interpolation: {
+    escapeValue: [33mfalse[39m,
+    format: [36m[Function: bound format][39m,
+    prefix: [32m'{{'[39m,
+    suffix: [32m'}}'[39m,
+    formatSeparator: [32m','[39m,
+    unescapePrefix: [32m'-'[39m,
+    nestingPrefix: [32m'$t('[39m,
+    nestingSuffix: [32m')'[39m,
+    nestingOptionsSeparator: [32m','[39m,
+    maxReplaces: [33m1000[39m,
+    skipOnVariables: [33mtrue[39m
+  },
+  cacheInBuiltFormats: [33mtrue[39m,
+  resources: { en: { translation: [36m[Object][39m }, ru: { translation: [36m[Object][39m } },
+  ignoreJSONStructure: [33mtrue[39m
+}
+
+stderr | src/test/RefinementTest.test.tsx > Visual Refinement Tests > SupplyChainAnimation renders without crashing
+[vitest] The vi.fn() mock did not use 'function' or 'class' in its implementation, see https://vitest.dev/api/vi#vi-spyon for examples.
+[vitest] The vi.fn() mock did not use 'function' or 'class' in its implementation, see https://vitest.dev/api/vi#vi-spyon for examples.
+[vitest] The vi.fn() mock did not use 'function' or 'class' in its implementation, see https://vitest.dev/api/vi#vi-spyon for examples.
+
+ [31mтЭп[39m src/test/RefinementTest.test.tsx [2m([22m[2m2 tests[22m[2m | [22m[31m2 failed[39m[2m)[22m[32m 89[2mms[22m[39m
+[31m     [31m├Ч[31m Home Page renders with neon text[39m[32m 40[2mms[22m[39m
+[31m     [31m├Ч[31m SupplyChainAnimation renders without crashing[39m[32m 46[2mms[22m[39m
+
+тОптОптОптОптОптОптОп Failed Tests 2 тОптОптОптОптОптОптОп
+
+ FAIL  src/test/RefinementTest.test.tsx > Visual Refinement Tests > Home Page renders with neon text
+TypeError: Cannot read properties of undefined (reading 'add')
+ тЭп HelmetDispatcher.init node_modules/react-helmet-async/lib/index.js:676:21
+ тЭп HelmetDispatcher.render node_modules/react-helmet-async/lib/index.js:680:10
+ тЭп Object.react_stack_bottom_frame node_modules/react-dom/cjs/react-dom-client.development.js:25917:29
+ тЭп updateClassComponent node_modules/react-dom/cjs/react-dom-client.development.js:10719:25
+ тЭп beginWork node_modules/react-dom/cjs/react-dom-client.development.js:11792:13
+ тЭп runWithFiberInDEV node_modules/react-dom/cjs/react-dom-client.development.js:874:13
+ тЭп performUnitOfWork node_modules/react-dom/cjs/react-dom-client.development.js:17641:22
+ тЭп workLoopSync node_modules/react-dom/cjs/react-dom-client.development.js:17469:41
+ тЭп renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:17450:11
+ тЭп performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:16583:35
+
+тОптОптОптОптОптОптОптОптОптОптОптОптОптОптОптОптОптОптОптОптОптОптОптОп[1/2]тОп
+
+ FAIL  src/test/RefinementTest.test.tsx > Visual Refinement Tests > SupplyChainAnimation renders without crashing
+{
+  stack: 'AggregateError: \n' +
+    '    at aggregateErrors (D:\\My_head_folders\\My-destocop\\Chem_trading\\node_modules\\react\\cjs\\react.development.js:551:11)\n' +
+    '    at process.env.NODE_ENV.exports.act (D:\\My_head_folders\\My-destocop\\Chem_trading\\node_modules\\react\\cjs\\react.development.js:897:24)\n' +
+    '    at D:\\My_head_folders\\My-destocop\\Chem_trading\\node_modules\\@testing-library\\react\\dist\\act-compat.js:46:25\n' +
+    '    at renderRoot (D:\\My_head_folders\\My-destocop\\Chem_trading\\node_modules\\@testing-library\\react\\dist\\pure.js:189:26)\n' +
+    '    at render (D:\\My_head_folders\\My-destocop\\Chem_trading\\node_modules\\@testing-library\\react\\dist\\pure.js:291:10)\n' +
+    '    at D:/My_head_folders/My-destocop/Chem_trading/src/test/RefinementTest.test.tsx:48:31\n' +
+    '    at file:///D:/My_head_folders/My-destocop/Chem_trading/node_modules/@vitest/runner/dist/index.js:145:11\n' +
+    '    at file:///D:/My_head_folders/My-destocop/Chem_trading/node_modules/@vitest/runner/dist/index.js:915:26\n' +
+    '    at file:///D:/My_head_folders/My-destocop/Chem_trading/node_modules/@vitest/runner/dist/index.js:1243:20\n' +
+    '    at new Promise (<anonymous>)',
+  errors: [
+    {
+      stack: 'TypeError: () => value is not a constructor\n' +
+        '    at new Mock (file:///D:/My_head_folders/My-destocop/Chem_trading/node_modules/@vitest/spy/dist/index.js:262:27)\n' +
+        '    at initIntersectionObserver (file:///D:/My_head_folders/My-destocop/Chem_trading/node_modules/framer-motion/dist/es/motion/features/viewport/observers.mjs:35:30)\n' +
+        '    at observeIntersection (file:///D:/My_head_folders/My-destocop/Chem_trading/node_modules/framer-motion/dist/es/motion/features/viewport/observers.mjs:40:39)\n' +
+        '    at InViewFeature.startObserver (file:///D:/My_head_folders/My-destocop/Chem_trading/node_modules/framer-motion/dist/es/motion/features/viewport/index.mjs:52:16)\n' +
+        '    at InViewFeature.mount (file:///D:/My_head_folders/My-destocop/Chem_trading/node_modules/framer-motion/dist/es/motion/features/viewport/index.mjs:55:14)\n' +
+        '    at HTMLVisualElement.updateFeatures (file:///D:/My_head_folders/My-destocop/Chem_trading/node_modules/motion-dom/dist/es/render/VisualElement.mjs:292:29)\n' +
+        '    at file:///D:/My_head_folders/My-destocop/Chem_trading/node_modules/framer-motion/dist/es/motion/utils/use-visual-element.mjs:91:23\n' +
+        '    at Object.react_stack_bottom_frame (D:\\My_head_folders\\My-destocop\\Chem_trading\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:25989:20)\n' +
+        '    at runWithFiberInDEV (D:\\My_head_folders\\My-destocop\\Chem_trading\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:874:13)\n' +
+        '    at commitHookEffectListMount (D:\\My_head_folders\\My-destocop\\Chem_trading\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:13249:29)',
+      message: '() => value is not a constructor',
+      constructor: 'Function<TypeError>',
+      name: 'TypeError',
+      toString: 'Function<toString>'
+    },
+    {
+      stack: 'TypeError: () => value is not a constructor\n' +
+        '    at new Mock (file:///D:/My_head_folders/My-destocop/Chem_trading/node_modules/@vitest/spy/dist/index.js:262:27)\n' +
+        '    at initIntersectionObserver (file:///D:/My_head_folders/My-destocop/Chem_trading/node_modules/framer-motion/dist/es/motion/features/viewport/observers.mjs:35:30)\n' +
+        '    at observeIntersection (file:///D:/My_head_folders/My-destocop/Chem_trading/node_modules/framer-motion/dist/es/motion/features/viewport/observers.mjs:40:39)\n' +
+        '    at InViewFeature.startObserver (file:///D:/My_head_folders/My-destocop/Chem_trading/node_modules/framer-motion/dist/es/motion/features/viewport/index.mjs:52:16)\n' +
+        '    at InViewFeature.mount (file:///D:/My_head_folders/My-destocop/Chem_trading/node_modules/framer-motion/dist/es/motion/features/viewport/index.mjs:55:14)\n' +
+        '    at HTMLVisualElement.updateFeatures (file:///D:/My_head_folders/My-destocop/Chem_trading/node_modules/motion-dom/dist/es/render/VisualElement.mjs:292:29)\n' +
+        '    at file:///D:/My_head_folders/My-destocop/Chem_trading/node_modules/framer-motion/dist/es/motion/utils/use-visual-element.mjs:91:23\n' +
+        '    at Object.react_stack_bottom_frame (D:\\My_head_folders\\My-destocop\\Chem_trading\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:25989:20)\n' +
+        '    at runWithFiberInDEV (D:\\My_head_folders\\My-destocop\\Chem_trading\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:874:13)\n' +
+        '    at commitHookEffectListMount (D:\\My_head_folders\\My-destocop\\Chem_trading\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:13249:29)',
+      message: '() => value is not a constructor',
+      constructor: 'Function<TypeError>',
+      name: 'TypeError',
+      toString: 'Function<toString>'
+    },
+    {
+      stack: 'TypeError: () => value is not a constructor\n' +
+        '    at new Mock (file:///D:/My_head_folders/My-destocop/Chem_trading/node_modules/@vitest/spy/dist/index.js:262:27)\n' +
+        '    at initIntersectionObserver (file:///D:/My_head_folders/My-destocop/Chem_trading/node_modules/framer-motion/dist/es/motion/features/viewport/observers.mjs:35:30)\n' +
+        '    at observeIntersection (file:///D:/My_head_folders/My-destocop/Chem_trading/node_modules/framer-motion/dist/es/motion/features/viewport/observers.mjs:40:39)\n' +
+        '    at InViewFeature.startObserver (file:///D:/My_head_folders/My-destocop/Chem_trading/node_modules/framer-motion/dist/es/motion/features/viewport/index.mjs:52:16)\n' +
+        '    at InViewFeature.mount (file:///D:/My_head_folders/My-destocop/Chem_trading/node_modules/framer-motion/dist/es/motion/features/viewport/index.mjs:55:14)\n' +
+        '    at HTMLVisualElement.updateFeatures (file:///D:/My_head_folders/My-destocop/Chem_trading/node_modules/motion-dom/dist/es/render/VisualElement.mjs:292:29)\n' +
+        '    at file:///D:/My_head_folders/My-destocop/Chem_trading/node_modules/framer-motion/dist/es/motion/utils/use-visual-element.mjs:91:23\n' +
+        '    at Object.react_stack_bottom_frame (D:\\My_head_folders\\My-destocop\\Chem_trading\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:25989:20)\n' +
+        '    at runWithFiberInDEV (D:\\My_head_folders\\My-destocop\\Chem_trading\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:874:13)\n' +
+        '    at commitHookEffectListMount (D:\\My_head_folders\\My-destocop\\Chem_trading\\node_modules\\react-dom\\cjs\\react-dom-client.development.js:13249:29)',
+      message: '() => value is not a constructor',
+      constructor: 'Function<TypeError>',
+      name: 'TypeError',
+      toString: 'Function<toString>'
+    }
+  ],
+  constructor: 'Function<AggregateError>',
+  name: 'AggregateError',
+  message: '',
+  toString: 'Function<toString>',
+  stacks: [
+    {
+      method: 'aggregateErrors',
+      file: 'D:/My_head_folders/My-destocop/Chem_trading/node_modules/react/cjs/react.development.js',
+      line: 551,
+      column: 11
+    },
+    {
+      method: 'process.env.NODE_ENV.exports.act',
+      file: 'D:/My_head_folders/My-destocop/Chem_trading/node_modules/react/cjs/react.development.js',
+      line: 897,
+      column: 24
+    },
+    {
+      method: '',
+      file: 'D:/My_head_folders/My-destocop/Chem_trading/node_modules/@testing-library/react/dist/act-compat.js',
+      line: 46,
+      column: 25
+    },
+    {
+      method: 'renderRoot',
+      file: 'D:/My_head_folders/My-destocop/Chem_trading/node_modules/@testing-library/react/dist/pure.js',
+      line: 189,
+      column: 26
+    },
+    {
+      method: 'render',
+      file: 'D:/My_head_folders/My-destocop/Chem_trading/node_modules/@testing-library/react/dist/pure.js',
+      line: 291,
+      column: 10
+    },
+    {
+      method: '',
+      file: 'D:/My_head_folders/My-destocop/Chem_trading/src/test/RefinementTest.test.tsx',
+      line: 48,
+      column: 31
+    }
+  ]
+}
+ тЭп aggregateErrors node_modules/react/cjs/react.development.js:551:11
+ тЭп process.env.NODE_ENV.exports.act node_modules/react/cjs/react.development.js:897:24
+ тЭп node_modules/@testing-library/react/dist/act-compat.js:46:25
+ тЭп renderRoot node_modules/@testing-library/react/dist/pure.js:189:26
+ тЭп render node_modules/@testing-library/react/dist/pure.js:291:10
+ тЭп src/test/RefinementTest.test.tsx:48:31
+     46| 
+     47|     it('SupplyChainAnimation renders without crashing', () => {
+     48|         const { container } = render(
+       |                               ^
+     49|             <I18nextProvider i18n={i18n}>
+     50|                 <SupplyChainAnimation />
+
+тОптОптОптОптОптОптОптОптОптОптОптОптОптОптОптОптОптОптОптОптОптОптОптОп[2/2]тОп
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[90m (2)[39m
+[2m   Start at [22m 14:27:13
+[2m   Duration [22m 2.17s[2m (transform 158ms, setup 121ms, import 812ms, tests 89ms, environment 902ms)[22m
+

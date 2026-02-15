@@ -1,0 +1,967 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About Us",
+    "activities": "Activities",
+    "products": "Products",
+    "geography": "Geography",
+    "news": "News",
+    "contact": "Contact",
+    "knowledge": "Insights Hub",
+    "archive": "Success Portfolio",
+    "solutions": "Insights Hub"
+  },
+  "hero": {
+    "title": "Chem Trading",
+    "subtitle": "Global Energy Trading & Logistics Solutions. Connecting producers with industrial consumers across Eurasia.",
+    "cta": "Get a Quote",
+    "stats": {
+      "markets": "Markets",
+      "markets_desc": "Countries across Europe & Asia",
+      "volume": "Volume",
+      "volume_desc": "Tonnes traded annually",
+      "experience": "Experience",
+      "experience_desc": "Years in energy trading"
+    },
+    "chain_title": "Global Supply Chain",
+    "chain_subtitle": "Integrated logistics and trading solutions across Eurasia and beyond."
+  },
+  "common": {
+    "readMore": "Read More",
+    "send": "Send Message",
+    "sending": "Sending...",
+    "success": "Message sent successfully!",
+    "error": "Failed to send message. Please try again.",
+    "sendAnother": "Send another message",
+    "welcomeBack": "Welcome Back",
+    "learnMore": "Learn More",
+    "close": "Close"
+  },
+  "about": {
+    "title": "About Company",
+    "description": "Chem Trading is a dynamic international trading company specializing in oil products, petrochemicals, and LPG. We bridge the gap between major producers and industrial consumers.",
+    "history": "History",
+    "mission": "Our Mission",
+    "principles": "Our Principles",
+    "principlesList": {
+      "reliability": "Reliability",
+      "reliability_desc": "Guaranteed fulfillment of contract obligations.",
+      "growth": "Growth",
+      "growth_desc": "Continuous expansion of markets and product lines.",
+      "partnership": "Partnership",
+      "partnership_desc": "Long-term relationships with producers and consumers.",
+      "transparency": "Transparency in all transactions and pricing.",
+      "compliance": "Compliance with international trade regulations and safety standards.",
+      "logistics": "Focus on efficient logistics solutions to minimize costs for partners."
+    },
+    "badge": "Corporate Identity",
+    "heading1": "Architecting",
+    "heading2": "The Energy Bridge",
+    "intro": "Founded on precision and built on trust, Chem Trading is more than a trading house. We are a technology-driven ecosystem facilitating the movement of global energy resources.",
+    "dnaTitle1": "Our Corporate",
+    "dnaTitle2": "DNA & Evolution",
+    "dnaDesc": "From our first cargo in 2012 to becoming a global node hub, our journey is defined by aggressive innovation and operational resilience.",
+    "deepDive": "Deep Dive",
+    "fullHistory": "Full Company History",
+    "timeline": {
+      "t1": {
+        "title": "Foundation & Genesis",
+        "desc": "Established in Central Asia as a regional LPG distributor. Focus on rail-based supply chains and local refinery partnerships.",
+        "impact": "First 100k tons delivered"
+      },
+      "t2": {
+        "title": "Global Export Expansion",
+        "desc": "Entrance into European and Asian markets. Establishing the \"Chem Trading\" brand in Rotterdam and Singapore hubs.",
+        "impact": "5 Countries / 25 Partners"
+      },
+      "t3": {
+        "title": "Strategic Infrastructure",
+        "desc": "Integration of proprietary storage assets and 3PL logistics network. Launch of multi-modal corridor management.",
+        "impact": "1M+ Tons Annual Volume"
+      },
+      "t4": {
+        "title": "Digital Silk Road",
+        "desc": "Full-scale digitalization of trade compliance and logistical monitoring. Launch of Chem Trading Platform v1.0.",
+        "impact": "98% On-Time Delivery"
+      },
+      "t5": {
+        "title": "Intelligence-First Trading",
+        "desc": "Strategic shift to AI-driven predictive analytics and sustainable energy trading. v2.0 Platform ecosystem.",
+        "impact": "Leader in B2B Connectivity"
+      }
+    },
+    "statsTitle": "Operational Scale",
+    "statsHint": "Hover over metrics to view growth projections",
+    "perfIndex": "Performance Index",
+    "stats": {
+      "s1": {
+        "label": "Markets",
+        "value": "38+",
+        "desc": "Countries across 3 continents"
+      },
+      "s2": {
+        "label": "Annual Volume",
+        "value": "5.2M",
+        "desc": "Metric tons of cargo traded"
+      },
+      "s3": {
+        "label": "Energy Hubs",
+        "value": "12",
+        "desc": "Strategic storage & transfer points"
+      }
+    },
+    "partnersTitle": "Voice of Partners",
+    "testimonials": {
+      "t1": {
+        "author": "Marcus Van der Berg",
+        "role": "Logistics Director, EuroGrid Energy",
+        "text": "The transition to Chem Trading's predictive platform saved us 12% in demurrage costs over the last fiscal year. Their transparency is unmatched."
+      },
+      "t2": {
+        "author": "Alexey Volkov",
+        "role": "Head of Supply, Caspian Petrochem",
+        "text": "Chem Trading isn't just a supplier; they are a strategic node in our global distribution. Their AI insights have redefined our risk management."
+      }
+    },
+    "complianceTitle1": "Global",
+    "complianceTitle2": "Compliance",
+    "complianceTitle3": "Standards",
+    "complianceItems": [
+      "ISO 9001:2015 Quality Management",
+      "EU REACH Compliance Verified",
+      "Zero-Harm Safety Protocol (HSE)",
+      "Tier 1 Cybersecurity Audit Passed"
+    ],
+    "viewLegal": "View Legal Documentation",
+    "ctaTitle1": "Ready To",
+    "ctaTitle2": "Collaborate?",
+    "ctaDesc": "Unlock the potential of global trading intelligence. Connect with our strategic advisory team to scale your supply nodes.",
+    "startCollab": "Start Collaboration",
+    "downloadDeck": "Download Deck",
+    "historyModal": {
+      "label": "Deep Dive",
+      "title": "Full Company History",
+      "m1": {
+        "title": "Foundation & Genesis",
+        "desc": "Chem Trading was established in Almaty, Kazakhstan, as a regional LPG distributor serving Central Asian markets.",
+        "impact": "First 100K tons delivered",
+        "details": "The founding team secured partnerships with 3 local refineries and established the first rail-based LPG supply chain from Atyrau to Tashkent. Initial capital deployment focused on building a reliable transportation corridor across Kazakhstan and Uzbekistan."
+      },
+      "m2": {
+        "title": "First Export Markets",
+        "desc": "Strategic expansion into Georgia and Turkey, opening the Caucasus corridor for petroleum products export.",
+        "impact": "3 new markets opened",
+        "details": "Established the Batumi terminal partnership enabling Black Sea port access. First diesel fuel exports via Baku–Tbilisi–Ceyhan corridor. The Turkey desk handled 50K tons of ULSD in its first year of operation."
+      },
+      "m3": {
+        "title": "European Trading Desk",
+        "desc": "Opened the Rotterdam office, gaining direct access to ARA (Amsterdam–Rotterdam–Antwerp) trading hub.",
+        "impact": "5 countries / 25 partners",
+        "details": "The European desk enabled participation in Platts-benchmarked trading. First barging operations on the Rhine. Secured framework agreements with 3 major European refiners. Annual turnover crossed $200M for the first time."
+      },
+      "m4": {
+        "title": "500K Milestone",
+        "desc": "Annual trading volume surpassed 500,000 metric tons — a strategic milestone validating the multi-corridor model.",
+        "impact": "500K+ tons annually",
+        "details": "Achieved through simultaneous scaling of CIS rail logistics and European waterway operations. Introduced hedging desk for price risk management. Team expanded to 45 professionals across 4 offices."
+      },
+      "m5": {
+        "title": "Proprietary Storage Assets",
+        "desc": "Acquisition of storage terminal capacity in Atyrau (30K m³) and long-term lease agreement at Batumi Oil Terminal.",
+        "impact": "2 strategic terminals",
+        "details": "Storage assets enabled transition from spot trading to term contract structures. Atyrau terminal provides blending capabilities for diesel and gasoline. Batumi facility serves as the primary Black Sea export hub with deep-water berth access."
+      },
+      "m6": {
+        "title": "COVID Resilience & Growth",
+        "desc": "Achieved +12% volume growth during the pandemic through agile spot-trading strategies and supply chain diversification.",
+        "impact": "+12% in pandemic year",
+        "details": "While competitors contracted, Chem Trading capitalized on market dislocations. Launched emergency fuel supply programs for essential industries. Expanded into biofuel blending operations. Built strategic petroleum reserves for 3 government entities."
+      },
+      "m7": {
+        "title": "Digital Platform v1.0",
+        "desc": "Full-scale digitalization of trade compliance, logistics monitoring, and real-time cargo tracking.",
+        "impact": "98% on-time delivery",
+        "details": "Platform v1.0 integrated ERP, TMS, and compliance modules into a single dashboard. Real-time GPS tracking for all rail and sea shipments. Automated customs documentation reduced clearance times by 40%. Digital signatures enabled paperless contract execution."
+      },
+      "m8": {
+        "title": "AI-Powered Analytics",
+        "desc": "Strategic shift to predictive analytics — AI-driven demand forecasting, price prediction, and automated hedging recommendations.",
+        "impact": "Predictive accuracy: 94%",
+        "details": "Developed proprietary ML models trained on 5 years of internal trade data combined with satellite imagery and AIS ship tracking. The AI system processes 2M+ data points daily, providing 72-hour price forecasts with 94% directional accuracy."
+      },
+      "m9": {
+        "title": "Platform v2.0 Ecosystem",
+        "desc": "Launch of the integrated ecosystem: multi-modal corridor management, DAO governance layer, and partner API marketplace.",
+        "impact": "Leader in B2B connectivity",
+        "details": "v2.0 introduced blockchain-verified trade documents, smart-contract settlement, and a partner ecosystem with 50+ integrated counterparties. DAO governance gives stakeholders voting rights on corridor development priorities."
+      },
+      "m10": {
+        "title": "Global Autonomous Trading Network",
+        "desc": "Full deployment of autonomous trading corridors with AI-managed logistics, real-time risk balancing, and zero-touch compliance across 45+ markets.",
+        "impact": "45+ markets / $1.2B turnover",
+        "details": "The 2025 expansion integrated autonomous cargo routing, predictive maintenance for storage assets, and AI-driven counterparty credit scoring. New offices in Singapore and Dubai completed the 24-hour global trading desk coverage. Carbon-neutral operations achieved across all European corridors."
+      }
+    },
+    "deckModal": {
+      "label": "Presentation Pack",
+      "title": "Corporate Deck Preview",
+      "clickDetails": "Click to see key points",
+      "clickFront": "Click to return to overview",
+      "requestText": "For the full presentation pack with financial data, case studies, and partnership terms, please contact our Business Development team.",
+      "requestBtn": "Request Full Deck",
+      "slides": {
+        "overview": {
+          "title": "Company Overview",
+          "content": "Chem Trading is a technology-driven energy trading house specializing in petroleum products, LPG, and petrochemical logistics across 38+ markets worldwide.",
+          "bullets": [
+            "Founded in 2012, headquartered in Almaty with offices in Rotterdam, Istanbul, and Singapore",
+            "5.2M+ metric tons annual trading volume",
+            "Full-cycle operations: sourcing, storage, blending, logistics, and risk management",
+            "ISO 9001:2015 certified with EU REACH compliance"
+          ]
+        },
+        "market": {
+          "title": "Market Position",
+          "content": "Strategically positioned across the CIS–Europe–Asia energy corridor, Chem Trading bridges emerging supply sources with premium demand centers.",
+          "bullets": [
+            "Top-5 independent trader in the CIS–Black Sea corridor",
+            "Active in diesel, gasoline, jet fuel, LPG, and bitumen segments",
+            "Platts and Argus-benchmarked pricing with transparent margin structures",
+            "30%+ year-over-year growth since 2018"
+          ]
+        },
+        "infrastructure": {
+          "title": "Infrastructure & Logistics",
+          "content": "Proprietary and leased storage assets combined with a multi-modal logistics network spanning rail, sea, road, and pipeline corridors.",
+          "bullets": [
+            "30K m³ storage capacity at Atyrau terminal with blending facilities",
+            "Batumi Oil Terminal — deep-water Black Sea export hub",
+            "Rail fleet management: 500+ tank cars with GPS tracking",
+            "12 strategic hub locations across 3 continents"
+          ]
+        },
+        "partnerships": {
+          "title": "Strategic Partnerships",
+          "content": "A curated network of 200+ verified counterparties including refineries, national oil companies, distributors, and end-users.",
+          "bullets": [
+            "Framework agreements with major CIS and European refiners",
+            "Government supply contracts for strategic petroleum reserves",
+            "Partnership API marketplace for integrated B2B operations",
+            "DAO governance model for collaborative corridor development"
+          ]
+        },
+        "contact": {
+          "title": "Get in Touch",
+          "content": "Our Business Development team is ready to discuss partnership opportunities, supply agreements, and custom logistics solutions.",
+          "bullets": [
+            "24/7 Trading Desk available for spot and term inquiries",
+            "Dedicated account managers for strategic partners",
+            "Custom logistics solutions with multi-modal optimization",
+            "Transparent pricing and compliance documentation"
+          ]
+        }
+      }
+    }
+  },
+  "activities": {
+    "title": "Our Activities",
+    "badge": "Operational Excellence",
+    "subtitle": "Deploying advanced logistics protocols and real-time supply chain intelligence across global chemical markets.",
+    "networkHealth": "Network Health",
+    "activeRoutes": "Active Routes",
+    "throughput": "Throughput",
+    "throughputUnit": "t/day",
+    "trading_oil": "Oil Products Trading",
+    "trading_oil_desc": "Supply of high-quality refined products including diesel, gasoline, and aviation fuel.",
+    "trading_lpg": "LPG Trading",
+    "trading_lpg_desc": "International trade of Liquefied Petroleum Gas (Propane, Butane, SPB).",
+    "trading_petro": "Petrochemicals",
+    "trading_petro_desc": "Sourcing and delivery of MTBE, aromatic hydrocarbons, and other chemical feedstocks.",
+    "logistics": "International Logistics",
+    "logistics_desc": "Multimodal transport solutions: railway, pipeline, and sea freight optimization.",
+    "sector": "Sector",
+    "assetsLoad": "Assets & Load",
+    "efficiencyIndex": "Efficiency Index",
+    "activeVessels": "Active Vessels",
+    "verifiedNodes": "Verified Nodes",
+    "statusOptimal": "Optimal",
+    "statusWarning": "Warning",
+    "pipeline": {
+      "title": "Supply Chain Pipeline",
+      "desc": "End-to-end cargo movement from source to consumer — real-time monitoring across every node.",
+      "steps": {
+        "source": {
+          "label": "Sourcing",
+          "desc": "Direct refinery contracts",
+          "metric": "200+ partners",
+          "details": "We maintain long-term, direct procurement agreements with Tier 1 refineries across Kazakhstan, Russia, and the Middle East. This ensures guaranteed supply volumes and competitive pricing even during market volatility. Every contract undergoes rigorous compliance screening."
+        },
+        "quality": {
+          "label": "Quality Control",
+          "desc": "ISO-certified lab testing",
+          "metric": "99.8% pass",
+          "details": "Quality is non-negotiable. Every cargo is tested in ISO/IEC 17025 certified laboratories to ensure full compliance with EN 590, GOST, and ASTM standards. We provide transparent certificates of analysis for every shipment node."
+        },
+        "rail": {
+          "label": "Rail Transport",
+          "desc": "Owned fleet logistics",
+          "metric": "500+ wagons",
+          "details": "Our rail logistics are powered by a fleet of over 500 specialized tank cars. Real-time GPS tracking and dedicated dispatch centers allow us to optimize routes across the Eurasian rail network, minimizing transit times and security risks."
+        },
+        "sea": {
+          "label": "Sea Freight",
+          "desc": "Tanker chartering",
+          "metric": "24 vessels",
+          "details": "We manage a diverse maritime operation, chartering everything from river-sea class vessels to MR tankers. Strategic partnerships with shipowners allow us to access key Black Sea, Baltic, and Caspian sea corridors at short notice."
+        },
+        "terminal": {
+          "label": "Terminal Hub",
+          "desc": "Storage & transshipment",
+          "metric": "1M+ m³",
+          "details": "Our terminal strategy centers on deep-water access and high-capacity storage. With combined storage capacity exceeding 1 million cubic meters, we offer blending, heating, and transshipment services at strategic energy hubs."
+        },
+        "delivery": {
+          "label": "Delivery",
+          "desc": "Last-mile distribution",
+          "metric": "98% on-time",
+          "details": "The final node of our pipeline ensures cargo reaches industrial end-users exactly when needed. Our 98% on-time delivery rate is achieved through automated scheduling and localized distribution networks across Europe and Asia."
+        }
+      }
+    },
+    "globe": {
+      "title": "Strategic Ecosystem",
+      "desc": "Our activities are anchored by high-capacity logistics hubs at the crossroads of global chemical trade.",
+      "filterAll": "All Routes",
+      "filterOil": "Oil Routes",
+      "filterLpg": "LPG Routes",
+      "filterChem": "Chemical Routes"
+    },
+    "fieldOps": {
+      "title": "Field Operations Feed",
+      "deployingNodes": "Deploying Nodes",
+      "camSignal": "Cam Signal",
+      "encryption": "Encryption",
+      "opStatus": "Operational Status",
+      "heavyDuty": "Heavy Duty Operations",
+      "rec": "REC",
+      "sysLink": "System Link",
+      "secure": "Crypto Secure",
+      "activeLink": "Active_Link",
+      "dbSync": "DB_SYNC_OK",
+      "latency": "Latency"
+    },
+    "unitNodes": "NODES",
+    "marketRates": {
+      "title": "Market Rates",
+      "price": "Price",
+      "change": "24h Change",
+      "volume": "Volume",
+      "trend": "Trend"
+    },
+    "operationalFlow": "Operational Flow",
+    "cta": {
+      "title1": "Scale Your",
+      "title2": "Supply Chain",
+      "desc": "Connect with our operations team to explore logistics solutions tailored to your cargo profile.",
+      "btn1": "Explore Products",
+      "btn2": "Contact Us"
+    },
+    "premium": {
+      "audioEnable": "Activate Soundscape",
+      "audioMute": "Mute Ambience",
+      "aiTourStart": "Start AI Guided Tour",
+      "aiTourSkip": "Skip Tour",
+      "aiInsightTitle": "AI Operational Insight",
+      "aiTourStep1": "Welcome to Chem Trading Intelligence. We are currently visualizing our core logistics nodes.",
+      "aiTourStep2": "Explore our trading sectors. Each card is synchronized with live market dynamics.",
+      "aiTourStep3": "The Supply Chain Pipeline is fully interactive. Adjust variables to simulate operational impact.",
+      "aiTourStep4": "The Strategic Globe uses real-time AIS data to track current cargo movement.",
+      "arView": "View in AR",
+      "arScanning": "Scanning environment...",
+      "arPlace": "Place model on surface",
+      "hologramTitle": "Holographic Projection",
+      "markets_desc": "Sustainability & ESG-compliant energy hubs across Europe and Asia."
+    },
+    "detailedMetrics": {
+      "purity": "Chemical Purity Index",
+      "viscosity": "Dynamic Viscosity",
+      "octane": "Octane Rating",
+      "sulfur": "Sulfur Content",
+      "flash": "Flash Point",
+      "demurrage": "Demurrage Reduction",
+      "efficiencyTarget": "Efficiency KPI Alignment"
+    }
+  },
+  "products": {
+    "title": "Products",
+    "subtitle": "High-quality energy resources sourced directly from leading refineries.",
+    "common": {
+      "cas": "CAS Number",
+      "density": "Density",
+      "flash_point": "Flash Point",
+      "standard": "Standard",
+      "purity": "Purity"
+    },
+    "lpg": {
+      "title": "LPG (Liquefied Petroleum Gas)",
+      "items": {
+        "propane": "Propane",
+        "propane_desc": "High purity propane for industrial and residential use.",
+        "propane_specs": {
+          "standard": "GOST 20448-90",
+          "purity": ">95%",
+          "cas": "74-98-6"
+        },
+        "butane": "Butane",
+        "butane_desc": "Technical butane for chemical feedstock.",
+        "butane_specs": {
+          "standard": "GOST 20448-90",
+          "purity": ">98%",
+          "cas": "106-97-8"
+        },
+        "mix": "LPG Mix",
+        "mix_desc": "Propane-Butane Technical (PBT mixture).",
+        "mix_specs": {
+          "standard": "EN 589",
+          "density": "510-530 kg/m³",
+          "flash_point": "<-60°C"
+        }
+      }
+    },
+    "refined": {
+      "title": "Refined Products",
+      "items": {
+        "diesel": "Diesel Fuel",
+        "diesel_desc": "Euro-5 standard diesel for transport and logistics.",
+        "diesel_specs": {
+          "standard": "EN 590:2022",
+          "density": "820-845 kg/m³",
+          "sulfur": "<10 ppm"
+        },
+        "gasoline": "Gasoline",
+        "gasoline_desc": "AI-92 and AI-95 grades.",
+        "gasoline_specs": {
+          "standard": "EN 228",
+          "purity": "RON 92, 95",
+          "density": "720-775 kg/m³"
+        },
+        "jet": "Jet Fuel",
+        "jet_desc": "Aviation kerosene (Jet A-1).",
+        "jet_specs": {
+          "standard": "ASTM D1655",
+          "flash_point": ">38°C",
+          "density": "775-840 kg/m³"
+        }
+      }
+    },
+    "petrochem": {
+      "title": "Petrochemicals",
+      "items": {
+        "mtbe": "MTBE",
+        "mtbe_desc": "Methyl tert-butyl ether fuel additive.",
+        "mtbe_specs": {
+          "standard": "ASTM D5441",
+          "purity": ">98.5%",
+          "cas": "1634-04-4"
+        },
+        "aromatics": "Aromatics",
+        "aromatics_desc": "Benzene, Toluene, Xylene.",
+        "aromatics_specs": {
+          "purity": "Industrial Grade",
+          "density": "860-880 kg/m³"
+        }
+      }
+    }
+  },
+  "geography": {
+    "title": "Geography",
+    "subtitle": "Connecting East and West",
+    "aiNews": {
+      "title": "AI Market Intelligence",
+      "tickerLabel": "SIGNAL_FEED",
+      "label": "MARKET_INTEL",
+      "statusActive": "ACTIVE_STREAM",
+      "news1": {
+        "title": "LPG Pricing Volatility Detected",
+        "desc": "Algorithmic monitoring suggests a 4.2% shift in Eurasian logistics corridors due to weather-induced delay vectors."
+      },
+      "news2": {
+        "title": "Rotterdam Hub Capacity Maxed",
+        "desc": "Primary storage facilities in Northern Europe operating at 98% efficiency. Rerouting via secondary nodes advised."
+      },
+      "news3": {
+        "title": "Smart Contracts: Singapore Node",
+        "desc": "Automated compliance validation completed for APAC maritime assets. Zero latency recorded in ledger synchronization."
+      }
+    },
+    "premium": {
+      "badge": "Global_Mission_Control",
+      "missionControl": "Geo-Strategic Ops Center",
+      "geosphereTitle": "INTERACTIVE_GEOSPHERE_v4.5",
+      "latency": "Network Latency",
+      "nodesOnline": "Active Operations Nodes",
+      "activeFlows": "Global Trade Flows",
+      "streamQuality": "STREAM_QUALITY",
+      "encryptLink": "ENCRYPT_LINK",
+      "signalStrength": "SIGNAL_STRENGTH",
+      "coordinates": "COORDINATES",
+      "liveOps": "LIVE OPS",
+      "history": "HISTORY",
+      "systemFilters": "SYSTEM FILTERS",
+      "viewMode": "VIEW MODE",
+      "selectedIntel": "SELECTED INTEL",
+      "tradingVolume": "TRADING VOLUME",
+      "connectLinkedin": "CONNECT VIA LINKEDIN",
+      "systemProjection": "System_Projection",
+      "aiTour": {
+        "step1": "Welcome to Mission Control. Here we monitor global chemical and energy flows in real-time.",
+        "step2": "Use the Geosphere to explore our vertical integration across continents. Each node represents a strategic hub.",
+        "step3": "Notice the pulse lines? These represent active trading routes and logistics pipelines.",
+        "step4": "Select a hub to view detailed regional intelligence, including compliance scores and weather disruption risk."
+      },
+      "operationalAssets": "OPERATIONAL_ASSETS",
+      "regionalNodes": "REGIONAL_NODES",
+      "intelLvl": "INTEL_LVL",
+      "modId": "MOD_ID",
+      "metrics": {
+        "latency": "System Latency",
+        "throughput": "Daily Throughput",
+        "compliance": "Regional Compliance",
+        "weather": "Operational Weather"
+      },
+      "hud": {
+        "systemFilters": "SYSTEM FILTERS",
+        "filterAll": "ALL",
+        "filterLpg": "LPG",
+        "filterDiesel": "DIESEL",
+        "filterChem": "CHEMICALS",
+        "viewMode": "VIEW MODE",
+        "modeLive": "LIVE OPS",
+        "modeHistory": "HISTORY"
+      },
+      "platforms": {
+        "moscow": {
+          "city": "Moscow",
+          "country": "Russia",
+          "assets": [
+            "Central Terminal",
+            "Omsk Pipeline",
+            "Logistics HQ"
+          ]
+        },
+        "bishkek": {
+          "city": "Bishkek",
+          "country": "Kyrgyzstan",
+          "assets": [
+            "Regional Office",
+            "Distribution Hub"
+          ]
+        },
+        "rotterdam": {
+          "city": "Rotterdam",
+          "country": "Netherlands",
+          "assets": [
+            "Euro-Hub Terminal",
+            "Port Assets",
+            "Marine Log"
+          ]
+        },
+        "singapore": {
+          "city": "Singapore",
+          "country": "Singapore",
+          "assets": [
+            "Jurong Terminal",
+            "Island Logistics",
+            "APAC HQ"
+          ]
+        },
+        "houston": {
+          "city": "Houston",
+          "country": "USA",
+          "assets": [
+            "Texas Terminal",
+            "Gas Hub",
+            "US Sales"
+          ]
+        },
+        "dubai": {
+          "city": "Dubai",
+          "country": "UAE",
+          "assets": [
+            "Middle East Hub",
+            "Base Oil Storage"
+          ]
+        },
+        "shanghai": {
+          "city": "Shanghai",
+          "country": "China",
+          "assets": [
+            "Shanghai Port",
+            "Industrial Parks"
+          ]
+        },
+        "saopaulo": {
+          "city": "Sao Paulo",
+          "country": "Brazil",
+          "assets": [
+            "LatAm Office",
+            "Santos Forwarding"
+          ]
+        }
+      },
+      "commodities": {
+        "diesel": "Diesel",
+        "gasoline": "Gasoline",
+        "jet_a1": "Jet-A1",
+        "lpg": "LPG",
+        "refined": "Refined Products",
+        "crude": "Crude",
+        "biofuels": "Biofuels",
+        "marine": "Marine Fuel",
+        "lng": "LNG",
+        "petrochem": "Petrochemicals",
+        "base_oils": "Base Oils",
+        "polymers": "Polymers",
+        "solvents": "Solvents",
+        "ethanol": "Ethanol",
+        "chemicals": "Chemicals"
+      }
+    },
+    "regions": {
+      "central_asia": "Central Asia & Russia",
+      "europe": "Europe",
+      "middle_east": "Middle East",
+      "asia": "Asia Pacific"
+    }
+  },
+  "contact": {
+    "title": "Contact Us",
+    "getInTouch": "Get in Touch",
+    "moscow": "Moscow Office",
+    "moscow_addr": "Presnenskaya Naberezhnaya 12, Federation Tower",
+    "bishkek": "Bishkek Office",
+    "bishkek_addr": "Kievskaya Street 100",
+    "sendAnother": "Send another message",
+    "form": {
+      "name": "Name",
+      "company": "Company",
+      "email": "Email",
+      "phone": "Phone",
+      "message": "Message",
+      "file": "Attachment (Max 5MB)",
+      "attachFile": "Choose a file..."
+    }
+  },
+  "animation": {
+    "processing": "Production & Processing",
+    "processing_desc": "Direct contracts with refineries ensure quality and volume.",
+    "logistics": "Logistics Hub",
+    "logistics_desc": "Route optimization through strategic Eurasian nodes.",
+    "delivery": "Global Delivery",
+    "delivery_desc": "Timely supply to end consumers.",
+    "status": "SYSTEM_STATUS: OPERATIONAL"
+  },
+  "dashboard": {
+    "title": "Mission Control",
+    "status": "Live System",
+    "hq": "Moscow HQ",
+    "infrastructure_title": "Operational Infrastructure",
+    "infrastructure_subtitle": "Visualization of the company's global presence: from key storage hubs to global distribution routes.",
+    "description": "Global energy infrastructure monitoring and logistics synchronization.",
+    "products": "Key Products",
+    "services": "Core Services",
+    "items": {
+      "diesel": "Diesel Fuel",
+      "gasoline": "Gasoline",
+      "jet": "Jet Fuel",
+      "lpg": "LPG",
+      "bitumen": "Bitumen",
+      "trading": "Global Trading",
+      "logistics": "Logistics",
+      "storage": "Storage",
+      "hedging": "Risk Management",
+      "compliance": "Compliance"
+    },
+    "itemsInfo": {
+      "diesel": {
+        "title": "Diesel Fuel (EN 590)",
+        "desc": "Euro-5 standard diesel for transport, industrial machinery, and power generation. Sourced directly from top-tier refineries across CIS and Europe.",
+        "specs": [
+          "Sulfur content: <10 ppm",
+          "Cetane number: ≥51",
+          "Annual volume: 500K+ tonnes"
+        ],
+        "link": "/products"
+      },
+      "gasoline": {
+        "title": "Gasoline (AI-92 / AI-95)",
+        "desc": "High-octane gasoline grades for automotive and industrial sectors. Blended to meet regional specifications across Eurasia.",
+        "specs": [
+          "Octane rating: 92–95 RON",
+          "EURO-5 compliant",
+          "Seasonal formulations available"
+        ],
+        "link": "/products"
+      },
+      "jet": {
+        "title": "Jet Fuel (Jet A-1)",
+        "desc": "Aviation kerosene meeting IATA standards. Supplied to airports and aviation fueling networks across CIS and Middle East.",
+        "specs": [
+          "Flash point: ≥38°C",
+          "Freezing point: ≤-47°C",
+          "AFQRJOS certified"
+        ],
+        "link": "/products"
+      },
+      "lpg": {
+        "title": "LPG (Propane / Butane / PBT)",
+        "desc": "Liquefied petroleum gas products for industrial consumers, petrochemical feedstock, and household energy supply.",
+        "specs": [
+          "Propane purity: ≥95%",
+          "Pressure vessel transport",
+          "Rail & sea delivery"
+        ],
+        "link": "/products"
+      },
+      "bitumen": {
+        "title": "Bitumen (BND 60/90, 90/130)",
+        "desc": "Road-grade and industrial bitumen for construction and infrastructure projects. Year-round supply from Russian refineries.",
+        "specs": [
+          "Penetration: 60–130",
+          "Softening point: 47–58°C",
+          "Bulk and drummed supply"
+        ],
+        "link": "/products"
+      },
+      "trading": {
+        "title": "Global Trading Desk",
+        "desc": "24/7 trading operations spanning crude oil derivatives, petrochemicals, and LPG. Structured deals with hedging and risk management.",
+        "specs": [
+          "15+ active markets",
+          "Real-time pricing",
+          "Multi-currency settlements"
+        ],
+        "link": "/activities"
+      },
+      "logistics": {
+        "title": "Integrated Logistics",
+        "desc": "End-to-end multimodal logistics solutions: railway, maritime, pipeline, and trucking. Route optimization across Eurasia.",
+        "specs": [
+          "500K+ rail wagons/year",
+          "Chartering & brokerage",
+          "Door-to-door delivery"
+        ],
+        "link": "/activities"
+      },
+      "storage": {
+        "title": "Terminal & Storage Network",
+        "desc": "Strategic storage facilities at key transshipment hubs across the energy supply chain. Temperature-controlled and certified tanks.",
+        "specs": [
+          "5 hub terminals",
+          "1M+ m³ total capacity",
+          "24/7 monitoring"
+        ],
+        "link": "/geography"
+      },
+      "hedging": {
+        "title": "Risk Management & Hedging",
+        "desc": "Comprehensive price risk management using futures, swaps, and options. Protect margins across volatile commodity markets.",
+        "specs": [
+          "ICE & CME platforms",
+          "Custom hedge strategies",
+          "Daily P&L reporting"
+        ],
+        "link": "/activities"
+      },
+      "compliance": {
+        "title": "Regulatory Compliance",
+        "desc": "Full compliance with international trade sanctions, anti-money laundering, and environmental regulations across all jurisdictions.",
+        "specs": [
+          "KYC/AML certified",
+          "OFAC & EU sanctions screening",
+          "ESG framework"
+        ],
+        "link": "/about"
+      }
+    },
+    "process": {
+      "sourcing": "Sourcing",
+      "sourcing_desc": "Direct Contracts",
+      "quality": "Quality Control",
+      "quality_desc": "ISO Certified",
+      "rail": "Rail Transport",
+      "rail_desc": "Owned Fleet",
+      "sea": "Sea Freight",
+      "sea_desc": "Tanker Shipments",
+      "terminals": "Terminals",
+      "terminals_desc": "Transshipment",
+      "distribution": "Distribution",
+      "distribution_desc": "Global Reach"
+    },
+    "globalRegions": {
+      "title": "Our Regions",
+      "subtitle": "Global operational structure spanning major strategic energy corridors. Real-time synchronization of delivery nodes, seasonal monitoring, and intermodal transport management.",
+      "localTime": "Local Time",
+      "role": "Role",
+      "mainHubs": "Main Hubs",
+      "estimatedDelivery": "Estimated Delivery",
+      "insights": {
+        "hubs": "Primary Hubs",
+        "monitoring": "Global Monitoring",
+        "corridors": "Energy Corridors"
+      },
+      "cities": {
+        "houston": {
+          "city": "Houston",
+          "country": "USA - Gulf Coast",
+          "type": "Global Export",
+          "level": "Tier 1 Strategic Hub",
+          "hubs": "Houston Terminal, Galveston Port",
+          "description": "The energy capital of North America. Primary export gateway for refined products heading to Europe and Latin America via the Gulf of Mexico.",
+          "deliveryTime": "12–18 days"
+        },
+        "rotterdam": {
+          "city": "Rotterdam",
+          "country": "Netherlands - Europe",
+          "type": "EU distribution",
+          "level": "Main European Gateway",
+          "hubs": "Europort, Maasvlakte II",
+          "description": "Europe's largest port and ARA hub. Central distribution point for diesel, gasoline, and petrochemical flows across the EU and Scandinavia.",
+          "deliveryTime": "3–7 days"
+        },
+        "dubai": {
+          "city": "Dubai",
+          "country": "UAE - Middle East",
+          "type": "MENA Regional",
+          "level": "Global Logistics Node",
+          "hubs": "Jebel Ali, Khalifa Port",
+          "description": "Strategic crossroads between East and West. Key re-export hub for refined products serving MENA, East Africa, and South Asia.",
+          "deliveryTime": "5–10 days"
+        },
+        "singapore": {
+          "city": "Singapore",
+          "country": "Singapore - SEA",
+          "type": "APAC Transshipment",
+          "level": "Strategic Storage Hub",
+          "hubs": "Jurong Island, Tuas Port",
+          "description": "World's largest bunkering port and Asia-Pacific trading hub. Critical storage and transshipment node for LPG, naphtha, and fuel oil.",
+          "deliveryTime": "7–14 days"
+        },
+        "moscow": {
+          "city": "Moscow",
+          "country": "Russia - HQ & CIS",
+          "type": "CIS Distribution",
+          "level": "Operations Headquarters",
+          "hubs": "Central Hub, St. Petersburg",
+          "description": "Corporate headquarters and CIS operations center. Manages rail logistics, refinery contracts, and distribution across Russia and Central Asia.",
+          "deliveryTime": "2–5 days"
+        },
+        "shanghai": {
+          "city": "Shanghai",
+          "country": "China - East Asia",
+          "type": "East Asia Export",
+          "level": "Major Production Node",
+          "hubs": "Yangshan Deepwater, Pudong",
+          "description": "China's largest commercial port. Gateway for petrochemical imports and refined product distribution across East Asia.",
+          "deliveryTime": "10–16 days"
+        },
+        "saopaulo": {
+          "city": "Sao Paulo",
+          "country": "Brazil - LATAM",
+          "type": "LATAM Inland",
+          "level": "Trading Center",
+          "hubs": "Port of Santos, Guarulhos",
+          "description": "Latin America's financial and trading capital. Inland hub connecting Brazilian refinery output to Atlantic maritime routes.",
+          "deliveryTime": "18–25 days"
+        },
+        "capetown": {
+          "city": "Cape Town",
+          "country": "South Africa - SSA",
+          "type": "SSA Logistics",
+          "level": "Regional Gateway",
+          "hubs": "Table Bay, Saldanha",
+          "description": "Southern Africa's primary port for energy imports. Strategic waypoint on the Asia-Europe maritime corridor via the Cape of Good Hope.",
+          "deliveryTime": "14–21 days"
+        },
+        "sydney": {
+          "city": "Sydney",
+          "country": "Australia - Oceania",
+          "type": "Oceania Distribution",
+          "level": "Sales & Compliance",
+          "hubs": "Port Botany, Darwin Hub",
+          "description": "Oceania's main import terminal for refined petroleum products. Compliance hub for Asia-Pacific trade regulations and environmental standards.",
+          "deliveryTime": "16–22 days"
+        }
+      }
+    }
+  },
+  "footer": {
+    "brand_desc": "Global Energy Trading & Logistics Solutions. Connecting producers with industrial consumers across Eurasia.",
+    "market": "Market Segments",
+    "operations": "Operations",
+    "company": "Company",
+    "contact": "Contact",
+    "products_oil": "Oil Products",
+    "products_lpg": "LPG & Gas",
+    "products_petro": "Petrochemicals",
+    "products_bitumen": "Bitumen",
+    "geography_link": "Network Map",
+    "archive_link": "Trade Archive",
+    "activities_link": "Logistics & Activities",
+    "knowledge_link": "Knowledge Base",
+    "about_link": "About Us",
+    "news_link": "News & Updates",
+    "dao_link": "Governance",
+    "compliance_link": "Compliance",
+    "terms": "Terms of Service",
+    "privacy": "Privacy Policy",
+    "sitemap": "Sitemap",
+    "rights": "All rights reserved.",
+    "legal": "Legal"
+  },
+  "news": {
+    "title": "Intelligence News Hub",
+    "subtitle": "Real-time market intelligence and logistics insights powered by AI.",
+    "ai_protocol": "AI_PROTOCOL_V4.2 // INTEL_SOURCE",
+    "aggregated_sentiment": "Aggregated_Sentiment",
+    "market_pulse": "Market Intelligence Pulse",
+    "market_pulse_desc": "Real-time analysis of global chemical trade nodes, pricing volatility, and logistics bottlenecks.",
+    "strategic_alert": "Strategic Alert Hub",
+    "verification_active": "Verification_Active",
+    "monitoring": "Monitoring {{count}}+ data points for immediate disruption response.",
+    "system_status": "System_Status",
+    "optimal_encryption": "OPTIMAL_ENCRYPTION",
+    "incoming_intel": "Incoming_Intel",
+    "search_placeholder": "Decrypting intelligence database...",
+    "no_intel": "NO_MATCHING_INTEL_FOUND",
+    "encryption_active": "Encryption: Active // Search_Nodes: Exhausted",
+    "filters": {
+      "all": "All",
+      "price_impact": "Price Impact",
+      "logistics_alert": "Logistics Alert",
+      "market_pulse": "Market Pulse"
+    },
+    "item": {
+      "decrypt_analysis": "Decrypt Analysis",
+      "ai_summary_node": "AI_Summary_Node"
+    },
+    "modal": {
+      "ref_id": "REF_ID",
+      "ai_exec_summary": "AI_EXECUTIVE_SUMMARY",
+      "sentiment_pulse": "Market Sentiment Pulse",
+      "mood": "MOOD",
+      "relevance_hub": "Relevance Hub",
+      "decrypted_log": "Decrypted_Intelligence_Log",
+      "impact_scale": "Impact_Scale",
+      "time_horizon": "Time_Horizon",
+      "secured_connection": "CHEM_TRADING // INTEL_HUB // SECURED_CONNECTION",
+      "critical": "CRITICAL",
+      "short_term": "SHORT_TERM",
+      "sentiments": {
+        "bullish": "Bullish",
+        "bearish": "Bearish",
+        "stable": "Stable"
+      }
+    }
+  }
+}

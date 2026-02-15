@@ -1,0 +1,21 @@
+{
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.chem-trading.com"
+        }
+      ],
+      "destination": "https://chem-trading.com/:path*",
+      "permanent": true
+    }
+  ]
+}
