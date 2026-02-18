@@ -9,4 +9,16 @@ if (!import.meta.env.VITE_SUPABASE_URL || !import.meta.env.VITE_SUPABASE_ANON_KE
   );
 }
 
-export const supabase = createClient(supabaseUrl, supabaseAnonKey);
+export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
+  auth: {
+    persistSession: true,
+    autoRefreshToken: true,
+    detectSessionInUrl: true,
+  },
+  global: {
+    headers: { 'x-application-name': 'chem-trading-web' },
+    fetch: (url, options) => {
+      return fetch(url, { ...options, signal: AbortSignal.timeout(20000) }); // 20s timeout
+    },
+  },
+});
