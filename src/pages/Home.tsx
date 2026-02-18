@@ -11,6 +11,7 @@ import NewsHighlight from '@/shared/ui/specific/NewsHighlight';
 import TrustMarquee from '@/shared/ui/specific/TrustMarquee';
 import TradingDashboard from '@/shared/ui/specific/TradingDashboard';
 import { useAuth } from '@/shared/providers/AuthContext';
+import ContactForm from '@/shared/ui/specific/ContactForm';
 
 import SEO from '@/components/seo/SEO';
 
@@ -147,6 +148,21 @@ export default function Home() {
 
           <GeographyMap />
           <GlobalRegions />
+        </div>
+      </section>
+
+      {/* Contact Form Section */}
+      <section id='contact-form' className='pb-24 px-6 bg-background relative z-10 scroll-mt-40'>
+        <div className='container mx-auto max-w-6xl'>
+          <div className='mb-16 text-center max-w-3xl mx-auto'>
+            <h2 className='text-4xl md:text-6xl font-bold mb-6 text-white font-actioness uppercase tracking-tight'>
+              {t('contact.getInTouch')}
+            </h2>
+            <p className='text-gray-400 text-xl leading-relaxed font-parker'>
+              {t('archive.scale_desc')}
+            </p>
+          </div>
+          <ContactForm />
         </div>
       </section>
     </div>

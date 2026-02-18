@@ -25,3 +25,10 @@ dist-ssr
 
 # Local Netlify folder
 .netlify
+
+# NotebookLM / AI artifacts
+chrome_profile_notebooklm
+verify_fix.py
+*.tmp
+.env
+.env.local

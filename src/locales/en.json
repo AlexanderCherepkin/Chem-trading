@@ -34,6 +34,85 @@
     "error": "Failed to send message. Please try again.",
     "sendAnother": "Send another message",
     "welcomeBack": "Welcome Back",
+    "knowledgeBase": {
+      "title": "Market Intelligence",
+      "subtitle": "& Expert Insights",
+      "description": "Access our proprietary data layer and professional global trading intelligence hub. Powered by machine learning and multi-node logistical audit trails.",
+      "searchPlaceholder": "Search predictive reports, market guides, or trading FAQ...",
+      "categories": {
+        "trading": {
+          "title": "Trading Fundamentals",
+          "items": {
+            "understanding": "Understanding Spot vs Future Prices",
+            "incoterms": "Incoterms 2024: A B2B Guide",
+            "logistics": "Basics of Petrochemical Logistics"
+          }
+        },
+        "market": {
+          "title": "Market Analysis",
+          "items": {
+            "geopolitical": "How to Read Geopolitical Volatility",
+            "resilience": "Supply Chain Resilience Strategies",
+            "currency": "Currency Hedge for Commodity Trades"
+          }
+        },
+        "technical": {
+          "title": "Technical Specs",
+          "items": {
+            "diesel": "Diesel Euro-5 Standard Overview",
+            "lpg": "LPG Storage & Handling Security",
+            "purity": "Chemical Purity Certification Paths"
+          }
+        }
+      },
+      "support": {
+        "title": "Support & Operations",
+        "description": "Standard operating procedures and frequently asked questions for enterprise partners. For direct assistance, use our automated AI Support Triage.",
+        "partner": {
+          "title": "Partner Support",
+          "desc": "Direct encrypted communication"
+        },
+        "triage": {
+          "title": "AI Triage Hub",
+          "desc": "Instant FAQ query resolution"
+        }
+      },
+      "faqs": {
+        "price": {
+          "q": "How are prices calculated on the platform?",
+          "a": "Our smart forecasting uses real-time data from global supply nodes combined with internal logistics efficiency metrics."
+        },
+        "leadTime": {
+          "q": "What is the typical lead time for a localized order?",
+          "a": "Lead times vary by region and transport mode (rail, sea, road). Eurasia shipments usually take 5-12 working days."
+        },
+        "security": {
+          "q": "Are the transactions secured by smart contracts?",
+          "a": "Yes, once an agreement is signed, a transaction hash is generated and logged for auditability (Phase 3 feature in progress)."
+        }
+      },
+      "newsletter": {
+        "badge": "Global Market Signals",
+        "title": "Intelligence",
+        "subtitle": "Direct to Inbox",
+        "desc": "Join 2,500+ enterprise traders receiving our weekly predictive market analysis and logistical risk reports.",
+        "placeholder": "Professional work email",
+        "button": "Join Intelligence",
+        "disclaimer": "GDPR Compliant · Weekly Insights · Zero Spam"
+      },
+      "triageModal": {
+        "title": "Support Triage",
+        "category": "Select Support Category",
+        "message": "Briefly describe your issue",
+        "categories": {
+          "partner": "Partner Collaboration",
+          "tech": "Technical Issue",
+          "commercial": "Commercial Inquiry"
+        },
+        "proceed": "Proceed to Contact",
+        "cancel": "Cancel"
+      }
+    },
     "learnMore": "Learn More",
     "close": "Close"
   },
@@ -961,6 +1040,54 @@
         "bullish": "Bullish",
         "bearish": "Bearish",
         "stable": "Stable"
+      }
+    }
+  },
+  "archive": {
+    "title": "Success Portfolio",
+    "subtitle": "Archive of Strategic Deals",
+    "description": "A definitive showcase of our most complex and successful global transactions. Transparency as a service, success as a standard.",
+    "portfolio_badge": "Global Success Portfolio",
+    "view_analysis": "View Analysis",
+    "outcome_label": "The Outcome",
+    "solution_label": "The Solution",
+    "challenge_label": "The Challenge",
+    "case_analysis": "Case Analysis",
+    "location_node": "Location Node",
+    "initiate_trade": "Initiate Similar Trade",
+    "scale_title": "Scale Your Success",
+    "scale_desc": "Join the ranks of global partners who have leveraged our logistical intelligence. Ready to architect your next strategic corridor?",
+    "become_partner": "Become a Partner",
+    "close": "Close",
+    "volume": "Volume",
+    "product": "Product",
+    "region": "Region",
+    "resource": "Resource",
+    "realized": "Realized",
+    "cases": {
+      "rt": {
+        "title": "Rotterdam Strategic Corridor",
+        "challenge": "Navigating highly volatile rail-to-ship logistical bottlenecks during peak winter demand.",
+        "solution": "Implemented exclusive storage node allocation with real-time pressure monitoring.",
+        "outcome": "Zero delay delivery with a 4.2% reduction in demurrage costs."
+      },
+      "sg": {
+        "title": "Singapore Maritime Hub",
+        "challenge": "Ensuring strict compliance with local environmental standards for high-sulfur fuel replacement.",
+        "solution": "Customized blending protocol at sea-level hubs with blockchain auditing.",
+        "outcome": "Strategic certification as Tier 1 green supplier for regional maritime fleets."
+      },
+      "hs": {
+        "title": "Houston Energy Transit",
+        "challenge": "Intermodal transfer synchronization between rail and Gulf Coast terminals.",
+        "solution": "Predictive ETA modeling integrated with port authority scheduling.",
+        "outcome": "Optimized turnaround time by 18% compared to industry benchmarks."
+      },
+      "tk": {
+        "title": "Tokyo Industrial Supply",
+        "challenge": "Maintaining high chemical purity during multi-leg transit across Asian maritime routes.",
+        "solution": "Controlled atmosphere container tracking with smart sensor alerts.",
+        "outcome": "100% purity retention on arrival, securing long-term supply contract."
       }
     }
   }

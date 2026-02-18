@@ -1,6 +1,7 @@
 {
-  "headless": false,
+  "headless": true,
   "debug": false,
+  "chrome_version": 144,
   "timeout": 60,
   "default_notebook_id": "c18c4844-acef-4535-a4dd-2685b9ab6182",
   "base_url": "https://notebooklm.google.com",

@@ -1,4 +1,8 @@
-import { motion } from 'framer-motion';
+import { useState, useMemo, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router-dom';
+import Fuse from 'fuse.js';
 import {
     BookOpen,
     FileText,
@@ -8,64 +12,78 @@ import {
     Target,
     Zap,
     TrendingUp,
-    Shield
+    Shield,
+    X,
 } from 'lucide-react';
-
-const categories = [
-    {
-        title: 'Trading Fundamentals',
-        icon: GraduationCap,
-        badge: 'AI_SUMMARIZED',
-        color: 'text-blue-400',
-        glow: 'shadow-blue-500/20',
-        items: [
-            'Understanding Spot vs Future Prices',
-            'Incoterms 2024: A B2B Guide',
-            'Basics of Petrochemical Logistics',
-        ]
-    },
-    {
-        title: 'Market Analysis',
-        icon: Target,
-        badge: 'REALTIME_FEED',
-        color: 'text-primary',
-        glow: 'shadow-primary/20',
-        items: [
-            'How to Read Geopolitical Volatility',
-            'Supply Chain Resilience Strategies',
-            'Currency Hedge for Commodity Trades',
-        ]
-    },
-    {
-        title: 'Technical Specs',
-        icon: FileText,
-        badge: 'VERIFIED_DATA',
-        color: 'text-purple-400',
-        glow: 'shadow-purple-500/20',
-        items: [
-            'Diesel Euro-5 Standard Overview',
-            'LPG Storage & Handling Security',
-            'Chemical Purity Certification Paths',
-        ]
-    }
-];
-
-const faqs = [
-    {
-        q: "How are prices calculated on the platform?",
-        a: "Our smart forecasting uses real-time data from global supply nodes combined with internal logistics efficiency metrics to provide the most accurate spot and future projections."
-    },
-    {
-        q: "What is the typical lead time for a localized order?",
-        a: "Lead times vary by region and transport mode (rail, sea, road). Generally, intermodal shipments within Eurasia take 5-12 working days."
-    },
-    {
-        q: "Are the transactions secured by smart contracts?",
-        a: "Yes, once an agreement is signed via our platform, a transaction hash is generated and logged for auditability (Phase 3 feature in progress)."
-    }
-];
+import { useModal } from '@/shared/providers/ModalContext';
 
 export default function KnowledgeBase() {
+    const { t } = useTranslation();
+    const navigate = useNavigate();
+    const [searchQuery, setSearchQuery] = useState('');
+    const [isTriageOpen, setIsTriageOpen] = useState(false);
+    const [triageCategory, setTriageCategory] = useState('');
+    const [triageMessage, setTriageMessage] = useState('');
+    const { setModalOpen } = useModal();
+
+    // Sync with global modal context to hide tickers/header
+    useEffect(() => {
+        setModalOpen(isTriageOpen);
+        return () => setModalOpen(false);
+    }, [isTriageOpen, setModalOpen]);
+
+    // Categories data with icons and colors
+    const categoryConfigs = [
+        { key: 'trading', icon: GraduationCap, color: 'text-blue-400', glow: 'shadow-blue-500/20', badge: 'AI_SUMMARIZED' },
+        { key: 'market', icon: Target, color: 'text-primary', glow: 'shadow-primary/20', badge: 'REALTIME_FEED' },
+        { key: 'technical', icon: FileText, color: 'text-purple-400', glow: 'shadow-purple-500/20', badge: 'VERIFIED_DATA' },
+    ];
+
+    const faqKeys = ['price', 'leadTime', 'security'];
+
+    // Search logic using Fuse.js
+    const searchData = useMemo(() => {
+        const data: any[] = [];
+
+        // Add categories and items to search
+        categoryConfigs.forEach(config => {
+            const title = t(`common.knowledgeBase.categories.${config.key}.title`);
+            const items = t(`common.knowledgeBase.categories.${config.key}.items`, { returnObjects: true }) as any;
+
+            data.push({ type: 'category', title, key: config.key });
+            Object.values(items).forEach((item: any) => {
+                data.push({ type: 'article', title: item, category: title });
+            });
+        });
+
+        // Add FAQs to search
+        faqKeys.forEach(key => {
+            data.push({
+                type: 'faq',
+                title: t(`common.knowledgeBase.faqs.${key}.q`),
+                content: t(`common.knowledgeBase.faqs.${key}.a`),
+                key
+            });
+        });
+
+        return data;
+    }, [t]);
+
+    const fuse = useMemo(() => new Fuse(searchData, {
+        keys: ['title', 'content'],
+        threshold: 0.3,
+    }), [searchData]);
+
+    const searchResults = useMemo(() => {
+        if (!searchQuery) return null;
+        return fuse.search(searchQuery).map(r => r.item);
+    }, [searchQuery, fuse]);
+
+    const handleTriageSubmit = () => {
+        // In a real app, we'd save this to state or a session and then navigate
+        setIsTriageOpen(false);
+        navigate('/contact', { state: { triageCategory, triageMessage } });
+    };
 
     return (
         <div className='min-h-screen pb-24 px-6 overflow-hidden relative bg-background'>
@@ -93,10 +111,10 @@ export default function KnowledgeBase() {
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.1 }}
-                        className='text-5xl md:text-8xl font-actioness font-bold uppercase tracking-tight leading-[0.9] neon-text-lg text-white text-center mb-12'
+                        className='text-6xl md:text-8xl font-actioness font-bold uppercase tracking-tight leading-[0.9] text-white mb-12 flex flex-col'
                     >
-                        Market Intelligence <br />
-                        <span className='text-primary'>& Expert Insights</span>
+                        <span className="whitespace-nowrap">{t('common.knowledgeBase.title')}</span>
+                        <span className='text-primary whitespace-nowrap'>{t('common.knowledgeBase.subtitle')}</span>
                     </motion.h1>
 
                     <motion.p
@@ -105,8 +123,7 @@ export default function KnowledgeBase() {
                         transition={{ delay: 0.2 }}
                         className='text-gray-400 text-xl font-parker max-w-2xl mb-12 leading-relaxed'
                     >
-                        Access our proprietary data layer and professional global trading intelligence hub.
-                        Powered by machine learning and multi-node logistical audit trails.
+                        {t('common.knowledgeBase.description')}
                     </motion.p>
 
                     <motion.div
@@ -120,57 +137,97 @@ export default function KnowledgeBase() {
                             <Search className='ml-6 text-gray-500 group-focus-within:text-primary transition-colors' size={24} />
                             <input
                                 type="text"
-                                placeholder="Search predictive reports, market guides, or trading FAQ..."
+                                value={searchQuery}
+                                onChange={(e) => setSearchQuery(e.target.value)}
+                                placeholder={t('common.knowledgeBase.searchPlaceholder')}
                                 className='w-full bg-transparent py-6 px-6 text-white focus:outline-none font-parker text-lg'
                             />
-                            <div className='mr-4 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-[10px] font-black text-gray-500 uppercase tracking-widest'>
-                                Enter to search
-                            </div>
+                            {searchQuery && (
+                                <button onClick={() => setSearchQuery('')} className='mr-4 text-gray-500 hover:text-white'>
+                                    <X size={20} />
+                                </button>
+                            )}
                         </div>
                     </motion.div>
                 </div>
 
+                {/* Search Results Overlay */}
+                <AnimatePresence>
+                    {searchQuery && (
+                        <motion.div
+                            initial={{ opacity: 0, y: -20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: -20 }}
+                            className='max-w-2xl mb-12 glass-heavy rounded-2xl border border-white/10 overflow-hidden z-20 relative'
+                        >
+                            <div className='p-6 space-y-4'>
+                                {searchResults && searchResults.length > 0 ? (
+                                    searchResults.map((result, i) => (
+                                        <div key={i} className='p-4 hover:bg-white/5 rounded-xl transition-colors cursor-pointer border border-transparent hover:border-white/10'>
+                                            <div className='flex items-center gap-2 mb-1'>
+                                                <span className='text-[10px] font-mono text-primary uppercase'>{result.type}</span>
+                                                {result.category && <span className='text-[10px] font-mono text-gray-500 uppercase'>/ {result.category}</span>}
+                                            </div>
+                                            <h4 className='text-white font-bold'>{result.title}</h4>
+                                            {result.content && <p className='text-gray-400 text-sm line-clamp-2 mt-2'>{result.content}</p>}
+                                        </div>
+                                    ))
+                                ) : (
+                                    <div className='text-center py-8 text-gray-500 font-parker uppercase tracking-widest text-sm'>
+                                        No results found
+                                    </div>
+                                )}
+                            </div>
+                        </motion.div>
+                    )}
+                </AnimatePresence>
+
                 {/* Categories Grid */}
                 <div className='grid md:grid-cols-3 gap-8 mb-32'>
-                    {categories.map((cat, idx) => (
-                        <motion.div
-                            key={cat.title}
-                            initial={{ opacity: 0, y: 30 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ delay: idx * 0.1 }}
-                            className={`glass-heavy p-8 rounded-[32px] group border-white/5 hover:border-primary/20 transition-all duration-500 relative overflow-hidden flex flex-col h-full ${cat.glow}`}
-                        >
-                            <div className='flex items-center justify-between mb-8'>
-                                <div className={`w-14 h-14 rounded-2xl bg-white/5 flex items-center justify-center ${cat.color} group-hover:scale-110 transition-transform duration-500 border border-white/10`}>
-                                    <cat.icon size={28} />
+                    {categoryConfigs.map((config, idx) => {
+                        const items = t(`common.knowledgeBase.categories.${config.key}.items`, { returnObjects: true }) as any;
+                        return (
+                            <motion.div
+                                key={config.key}
+                                initial={{ opacity: 0, y: 30 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true }}
+                                transition={{ delay: idx * 0.1 }}
+                                className={`glass-heavy p-8 rounded-[32px] group border-white/5 hover:border-primary/20 transition-all duration-500 relative overflow-hidden flex flex-col h-full ${config.glow}`}
+                            >
+                                <div className='flex items-center justify-between mb-8'>
+                                    <div className={`w-14 h-14 rounded-2xl bg-white/5 flex items-center justify-center ${config.color} group-hover:scale-110 transition-transform duration-500 border border-white/10`}>
+                                        <config.icon size={28} />
+                                    </div>
+                                    <span className={`text-[10px] font-mono font-black border px-2 py-1 rounded-lg ${config.color} border-current/20 bg-current/5`}>
+                                        {config.badge}
+                                    </span>
                                 </div>
-                                <span className={`text-[10px] font-mono font-black border px-2 py-1 rounded-lg ${cat.color} border-current/20 bg-current/5`}>
-                                    {cat.badge}
-                                </span>
-                            </div>
 
-                            <h3 className='text-2xl font-bold text-white mb-6 font-actioness tracking-wide uppercase'>{cat.title}</h3>
+                                <h3 className='text-2xl font-bold text-white mb-6 font-actioness tracking-wide uppercase'>
+                                    {t(`common.knowledgeBase.categories.${config.key}.title`)}
+                                </h3>
 
-                            <ul className='space-y-4 mb-8 flex-grow'>
-                                {cat.items.map((item) => (
-                                    <li key={item}>
-                                        <a href="#" className='flex items-center justify-between group/link text-sm text-gray-400 hover:text-white transition-colors font-parker leading-relaxed'>
-                                            <span className='flex-1 pr-4'>{item}</span>
-                                            <ChevronRight size={16} className='opacity-0 group-hover/link:opacity-100 group-hover/link:translate-x-1 transition-all' />
-                                        </a>
-                                    </li>
-                                ))}
-                            </ul>
+                                <ul className='space-y-4 mb-8 flex-grow'>
+                                    {Object.entries(items).map(([subKey, label]: [string, any]) => (
+                                        <li key={subKey}>
+                                            <a href="#" className='flex items-center justify-between group/link text-sm text-gray-400 hover:text-white transition-colors font-parker leading-relaxed'>
+                                                <span className='flex-1 pr-4'>{label}</span>
+                                                <ChevronRight size={16} className='opacity-0 group-hover/link:opacity-100 group-hover/link:translate-x-1 transition-all' />
+                                            </a>
+                                        </li>
+                                    ))}
+                                </ul>
 
-                            <button className='w-full py-4 rounded-xl bg-white/5 border border-white/10 text-[10px] font-black uppercase tracking-widest text-gray-500 hover:text-white hover:bg-white/10 transition-all'>
-                                View Library
-                            </button>
-                        </motion.div>
-                    ))}
+                                <button className='w-full py-4 rounded-xl bg-white/5 border border-white/10 text-[10px] font-black uppercase tracking-widest text-gray-500 hover:text-white hover:bg-white/10 transition-all'>
+                                    {t('common.readMore')}
+                                </button>
+                            </motion.div>
+                        );
+                    })}
                 </div>
 
-                {/* FAQ Section with interactive accordion-feel */}
+                {/* FAQ Section */}
                 <div className='grid lg:grid-cols-5 gap-16 items-start'>
                     <div className='lg:col-span-2'>
                         <motion.div
@@ -179,12 +236,10 @@ export default function KnowledgeBase() {
                             viewport={{ once: true }}
                         >
                             <h2 className='text-4xl md:text-6xl font-bold text-white mb-8 font-actioness leading-[0.9] uppercase'>
-                                Support <br />
-                                <span className='text-primary'>& Operations</span>
+                                {t('common.knowledgeBase.support.title')}
                             </h2>
                             <p className='text-gray-400 text-lg font-parker mb-12'>
-                                Standard operating procedures and frequently asked questions for enterprise partners.
-                                For direct assistance, use our automated AI Support Triage.
+                                {t('common.knowledgeBase.support.description')}
                             </p>
                             <div className='space-y-4'>
                                 <button className='flex items-center gap-4 p-5 rounded-[24px] bg-white/5 border border-white/5 text-white font-bold w-full hover:bg-primary hover:text-background transition-all group'>
@@ -192,17 +247,20 @@ export default function KnowledgeBase() {
                                         <Shield size={20} />
                                     </div>
                                     <div className='text-left'>
-                                        <div className='text-sm uppercase tracking-widest font-black'>Partner Support</div>
-                                        <div className='text-[10px] font-parker opacity-60'>Direct encrypted communication</div>
+                                        <div className='text-sm uppercase tracking-widest font-black'>{t('common.knowledgeBase.support.partner.title')}</div>
+                                        <div className='text-[10px] font-parker opacity-60'>{t('common.knowledgeBase.support.partner.desc')}</div>
                                     </div>
                                 </button>
-                                <button className='flex items-center gap-4 p-5 rounded-[24px] bg-white/5 border border-white/5 text-white font-bold w-full hover:border-primary/50 transition-all group'>
+                                <button
+                                    onClick={() => setIsTriageOpen(true)}
+                                    className='flex items-center gap-4 p-5 rounded-[24px] bg-white/5 border border-white/5 text-white font-bold w-full hover:border-primary/50 transition-all group'
+                                >
                                     <div className='p-2 rounded-xl bg-white/10 group-hover:bg-primary/20 group-hover:text-primary transition-colors'>
                                         <Zap size={20} />
                                     </div>
                                     <div className='text-left'>
-                                        <div className='text-sm uppercase tracking-widest font-black text-gray-300'>AI Triage Hub</div>
-                                        <div className='text-[10px] font-parker opacity-60'>Instant FAQ query resolution</div>
+                                        <div className='text-sm uppercase tracking-widest font-black text-gray-300'>{t('common.knowledgeBase.support.triage.title')}</div>
+                                        <div className='text-[10px] font-parker opacity-60'>{t('common.knowledgeBase.support.triage.desc')}</div>
                                     </div>
                                 </button>
                             </div>
@@ -210,9 +268,9 @@ export default function KnowledgeBase() {
                     </div>
 
                     <div className='lg:col-span-3 space-y-4'>
-                        {faqs.map((faq, idx) => (
+                        {faqKeys.map((key, idx) => (
                             <motion.div
-                                key={idx}
+                                key={key}
                                 initial={{ opacity: 0, y: 20 }}
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
@@ -223,10 +281,10 @@ export default function KnowledgeBase() {
                                     <span className='text-primary text-sm font-mono font-black pt-1'>0{idx + 1}</span>
                                     <div className='space-y-4'>
                                         <h4 className='text-xl font-bold text-white font-parker tracking-tight leading-snug'>
-                                            {faq.q}
+                                            {t(`common.knowledgeBase.faqs.${key}.q`)}
                                         </h4>
                                         <p className='text-gray-400 text-base leading-relaxed font-parker'>
-                                            {faq.a}
+                                            {t(`common.knowledgeBase.faqs.${key}.a`)}
                                         </p>
                                     </div>
                                 </div>
@@ -235,7 +293,7 @@ export default function KnowledgeBase() {
                     </div>
                 </div>
 
-                {/* Newsletter Box - Premiumized */}
+                {/* Newsletter Box */}
                 <motion.div
                     initial={{ opacity: 0, y: 50 }}
                     whileInView={{ opacity: 1, y: 0 }}
@@ -245,30 +303,112 @@ export default function KnowledgeBase() {
                     <div className='absolute top-[-20%] left-[-10%] w-[40%] h-[150%] bg-primary/10 rounded-full blur-[100px] skew-x-12 -z-10' />
 
                     <div className='inline-flex items-center gap-3 px-6 py-2 rounded-full bg-primary/20 border border-primary/30 text-primary text-[10px] font-black uppercase tracking-[0.2em] mb-8'>
-                        <TrendingUp size={14} /> Global Market Signals
+                        <TrendingUp size={14} /> {t('common.knowledgeBase.newsletter.badge')}
                     </div>
                     <h2 className='text-4xl md:text-7xl font-bold text-white mb-8 font-actioness uppercase tracking-tighter'>
-                        Intelligence <br className='md:hidden' />
-                        <span className='text-primary'>Direct to Inbox</span>
+                        {t('common.knowledgeBase.newsletter.title')} <br className='md:hidden' />
+                        <span className='text-primary'>{t('common.knowledgeBase.newsletter.subtitle')}</span>
                     </h2>
                     <p className='text-gray-400 text-xl font-parker max-w-2xl mx-auto mb-12'>
-                        Join 2,500+ enterprise traders receiving our weekly predictive market analysis and logistical risk reports.
+                        {t('common.knowledgeBase.newsletter.desc')}
                     </p>
-                    <form className='max-w-xl mx-auto flex flex-col sm:flex-row gap-4'>
+                    <form className='max-w-xl mx-auto flex flex-col sm:flex-row gap-4' onSubmit={e => e.preventDefault()}>
                         <input
                             type="email"
-                            placeholder="Professional work email"
+                            placeholder={t('common.knowledgeBase.newsletter.placeholder')}
                             className='flex-1 bg-white/5 border border-white/10 rounded-2xl py-5 px-8 text-white focus:outline-none focus:border-primary/50 transition-all font-parker text-lg'
                         />
                         <button className='bg-primary text-background font-black uppercase tracking-[0.2em] text-xs px-12 py-5 rounded-2xl hover:bg-white transition-all shadow-lg hover:shadow-primary/20'>
-                            Join Intelligence
+                            {t('common.knowledgeBase.newsletter.button')}
                         </button>
                     </form>
                     <p className='mt-8 text-[10px] font-mono text-gray-500 uppercase tracking-widest'>
-                        GDPR Compliant · Weekly Insights · Zero Spam
+                        {t('common.knowledgeBase.newsletter.disclaimer')}
                     </p>
                 </motion.div>
             </div>
+
+            {/* Support Triage Modal */}
+            <AnimatePresence>
+                {isTriageOpen && (
+                    <div className='fixed inset-0 z-[100] flex items-center justify-center p-6'>
+                        <motion.div
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            exit={{ opacity: 0 }}
+                            onClick={() => setIsTriageOpen(false)}
+                            className='absolute inset-0 bg-background/80 backdrop-blur-xl'
+                        />
+                        <motion.div
+                            initial={{ opacity: 0, scale: 0.95, y: 20 }}
+                            animate={{ opacity: 1, scale: 1, y: 0 }}
+                            exit={{ opacity: 0, scale: 0.95, y: 20 }}
+                            className='relative w-full max-w-lg glass-heavy p-8 border-white/10 overflow-hidden'
+                            style={{ borderRadius: '40px' }}
+                        >
+                            <div className='flex justify-between items-center mb-8'>
+                                <h3 className='text-2xl font-bold text-white font-actioness uppercase tracking-tight'>
+                                    {t('common.knowledgeBase.triageModal.title')}
+                                </h3>
+                                <button onClick={() => setIsTriageOpen(false)} className='p-2 hover:bg-white/10 rounded-full transition-colors'>
+                                    <X className='text-gray-400' />
+                                </button>
+                            </div>
+
+                            <div className='space-y-6'>
+                                <div>
+                                    <label className='block text-xs font-black text-primary uppercase tracking-widest mb-4'>
+                                        {t('common.knowledgeBase.triageModal.category')}
+                                    </label>
+                                    <div className='grid grid-cols-1 gap-2'>
+                                        {['partner', 'tech', 'commercial'].map(cat => (
+                                            <button
+                                                key={cat}
+                                                onClick={() => setTriageCategory(cat)}
+                                                className={`p-4 rounded-2xl text-left border transition-all ${triageCategory === cat
+                                                    ? 'bg-primary/20 border-primary text-white'
+                                                    : 'bg-white/5 border-white/10 text-gray-400 hover:border-white/20'
+                                                    }`}
+                                            >
+                                                <span className='font-parker'>{t(`common.knowledgeBase.triageModal.categories.${cat}`)}</span>
+                                            </button>
+                                        ))}
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label className='block text-xs font-black text-primary uppercase tracking-widest mb-4'>
+                                        {t('common.knowledgeBase.triageModal.message')}
+                                    </label>
+                                    <textarea
+                                        value={triageMessage}
+                                        onChange={e => setTriageMessage(e.target.value)}
+                                        className='w-full bg-white/5 border border-white/10 rounded-2xl p-4 text-white focus:outline-none focus:border-primary/50 transition-all font-parker min-h-[120px]'
+                                        placeholder="..."
+                                    />
+                                </div>
+
+                                <div className='flex gap-4 pt-4'>
+                                    <button
+                                        onClick={() => setIsTriageOpen(false)}
+                                        className='flex-1 py-4 rounded-2xl bg-white/5 border border-white/10 text-white font-black uppercase tracking-widest text-[10px] hover:bg-white/10 transition-all'
+                                    >
+                                        {t('common.knowledgeBase.triageModal.cancel')}
+                                    </button>
+                                    <button
+                                        onClick={handleTriageSubmit}
+                                        disabled={!triageCategory || !triageMessage}
+                                        className='flex-1 py-4 rounded-2xl bg-primary text-background font-black uppercase tracking-widest text-[10px] hover:bg-white transition-all disabled:opacity-50 disabled:cursor-not-allowed'
+                                    >
+                                        {t('common.knowledgeBase.triageModal.proceed')}
+                                    </button>
+                                </div>
+                            </div>
+                        </motion.div>
+                    </div>
+                )}
+            </AnimatePresence>
         </div>
     );
 }
+
