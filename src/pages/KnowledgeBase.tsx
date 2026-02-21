@@ -24,13 +24,52 @@ export default function KnowledgeBase() {
     const [isTriageOpen, setIsTriageOpen] = useState(false);
     const [triageCategory, setTriageCategory] = useState('');
     const [triageMessage, setTriageMessage] = useState('');
+    const [highlightedId, setHighlightedId] = useState<string | null>(null);
+    const [isComingSoonOpen, setIsComingSoonOpen] = useState(false);
     const { setModalOpen } = useModal();
+
+    // Handle hash navigation on mount
+    useEffect(() => {
+        const hash = window.location.hash.replace('#', '');
+        if (hash) {
+            setTimeout(() => handleNavigation(hash, 'category'), 500);
+        }
+    }, []);
+
+    const handleNavigation = (id: string, type: string) => {
+        if (type === 'article') {
+            setIsComingSoonOpen(true);
+            return;
+        }
+
+        const element = document.getElementById(id);
+        if (element) {
+            const headerOffset = 120;
+            const elementPosition = element.getBoundingClientRect().top;
+            const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+            window.scrollTo({
+                top: offsetPosition,
+                behavior: 'smooth'
+            });
+
+            // Update hash without jumping
+            window.history.pushState(null, '', `#${id}`);
+
+            // Highlight animation
+            setHighlightedId(id);
+            setTimeout(() => setHighlightedId(null), 2000);
+
+            // Close search results
+            setSearchQuery('');
+        }
+    };
 
     // Sync with global modal context to hide tickers/header
     useEffect(() => {
-        setModalOpen(isTriageOpen);
+        setModalOpen(isTriageOpen || isComingSoonOpen);
         return () => setModalOpen(false);
-    }, [isTriageOpen, setModalOpen]);
+    }, [isTriageOpen, isComingSoonOpen, setModalOpen]);
 
     // Categories data with icons and colors
     const categoryConfigs = [
@@ -50,9 +89,9 @@ export default function KnowledgeBase() {
             const title = t(`common.knowledgeBase.categories.${config.key}.title`);
             const items = t(`common.knowledgeBase.categories.${config.key}.items`, { returnObjects: true }) as any;
 
-            data.push({ type: 'category', title, key: config.key });
-            Object.values(items).forEach((item: any) => {
-                data.push({ type: 'article', title: item, category: title });
+            data.push({ type: 'category', title, key: config.key, id: `cat-${config.key}` });
+            Object.entries(items).forEach(([key, item]: [string, any]) => {
+                data.push({ type: 'article', title: item, category: title, id: `article-${config.key}-${key}` });
             });
         });
 
@@ -62,7 +101,8 @@ export default function KnowledgeBase() {
                 type: 'faq',
                 title: t(`common.knowledgeBase.faqs.${key}.q`),
                 content: t(`common.knowledgeBase.faqs.${key}.a`),
-                key
+                key,
+                id: `faq-${key}`
             });
         });
 
@@ -163,14 +203,18 @@ export default function KnowledgeBase() {
                             <div className='p-6 space-y-4'>
                                 {searchResults && searchResults.length > 0 ? (
                                     searchResults.map((result, i) => (
-                                        <div key={i} className='p-4 hover:bg-white/5 rounded-xl transition-colors cursor-pointer border border-transparent hover:border-white/10'>
+                                        <button
+                                            key={i}
+                                            onClick={() => handleNavigation(result.id, result.type)}
+                                            className='w-full text-left p-4 hover:bg-white/5 rounded-xl transition-colors cursor-pointer border border-transparent hover:border-white/10 group/item focus:outline-none focus:bg-white/5 focus:border-primary/30'
+                                        >
                                             <div className='flex items-center gap-2 mb-1'>
-                                                <span className='text-[10px] font-mono text-primary uppercase'>{result.type}</span>
+                                                <span className='text-[10px] font-mono text-primary uppercase group-hover/item:text-white transition-colors'>{result.type}</span>
                                                 {result.category && <span className='text-[10px] font-mono text-gray-500 uppercase'>/ {result.category}</span>}
                                             </div>
-                                            <h4 className='text-white font-bold'>{result.title}</h4>
-                                            {result.content && <p className='text-gray-400 text-sm line-clamp-2 mt-2'>{result.content}</p>}
-                                        </div>
+                                            <h4 className='text-white font-bold group-hover/item:text-primary transition-colors'>{result.title}</h4>
+                                            {result.content && <p className='text-gray-400 text-sm line-clamp-2 mt-2 font-parker'>{result.content}</p>}
+                                        </button>
                                     ))
                                 ) : (
                                     <div className='text-center py-8 text-gray-500 font-parker uppercase tracking-widest text-sm'>
@@ -193,7 +237,8 @@ export default function KnowledgeBase() {
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
                                 transition={{ delay: idx * 0.1 }}
-                                className={`glass-heavy p-8 rounded-[32px] group border-white/5 hover:border-primary/20 transition-all duration-500 relative overflow-hidden flex flex-col h-full ${config.glow}`}
+                                id={`cat-${config.key}`}
+                                className={`glass-heavy p-8 rounded-[32px] group border-white/5 hover:border-primary/20 transition-all duration-500 relative overflow-hidden flex flex-col h-full ${config.glow} ${highlightedId === `cat-${config.key}` ? 'ring-2 ring-primary bg-primary/10' : ''}`}
                             >
                                 <div className='flex items-center justify-between mb-8'>
                                     <div className={`w-14 h-14 rounded-2xl bg-white/5 flex items-center justify-center ${config.color} group-hover:scale-110 transition-transform duration-500 border border-white/10`}>
@@ -211,10 +256,13 @@ export default function KnowledgeBase() {
                                 <ul className='space-y-4 mb-8 flex-grow'>
                                     {Object.entries(items).map(([subKey, label]: [string, any]) => (
                                         <li key={subKey}>
-                                            <a href="#" className='flex items-center justify-between group/link text-sm text-gray-400 hover:text-white transition-colors font-parker leading-relaxed'>
+                                            <button
+                                                onClick={() => handleNavigation(`article-${config.key}-${subKey}`, 'article')}
+                                                className='flex items-center justify-between w-full group/link text-sm text-gray-400 hover:text-white transition-colors font-parker leading-relaxed text-left'
+                                            >
                                                 <span className='flex-1 pr-4'>{label}</span>
                                                 <ChevronRight size={16} className='opacity-0 group-hover/link:opacity-100 group-hover/link:translate-x-1 transition-all' />
-                                            </a>
+                                            </button>
                                         </li>
                                     ))}
                                 </ul>
@@ -275,7 +323,8 @@ export default function KnowledgeBase() {
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
                                 transition={{ delay: idx * 0.1 }}
-                                className='glass-heavy p-8 rounded-[32px] border-white/5 hover:border-white/20 transition-all duration-300'
+                                id={`faq-${key}`}
+                                className={`glass-heavy p-8 rounded-[32px] border-white/5 hover:border-white/20 transition-all duration-300 ${highlightedId === `faq-${key}` ? 'ring-2 ring-primary bg-primary/10' : ''}`}
                             >
                                 <div className='flex items-start gap-6'>
                                     <span className='text-primary text-sm font-mono font-black pt-1'>0{idx + 1}</span>
@@ -403,6 +452,61 @@ export default function KnowledgeBase() {
                                         {t('common.knowledgeBase.triageModal.proceed')}
                                     </button>
                                 </div>
+                            </div>
+                        </motion.div>
+                    </div>
+                )}
+            </AnimatePresence>
+
+            {/* Coming Soon Modal */}
+            <AnimatePresence>
+                {isComingSoonOpen && (
+                    <div className='fixed inset-0 z-[110] flex items-center justify-center p-6'>
+                        <motion.div
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            exit={{ opacity: 0 }}
+                            onClick={() => setIsComingSoonOpen(false)}
+                            className='absolute inset-0 bg-background/90 backdrop-blur-2xl'
+                        />
+                        <motion.div
+                            initial={{ opacity: 0, scale: 0.9, y: 20 }}
+                            animate={{ opacity: 1, scale: 1, y: 0 }}
+                            exit={{ opacity: 0, scale: 0.9, y: 20 }}
+                            className='relative w-full max-w-md glass-heavy p-12 border-primary/20 text-center overflow-hidden'
+                            style={{ borderRadius: '48px' }}
+                        >
+                            <div className='absolute -top-24 -right-24 w-48 h-48 bg-primary/20 rounded-full blur-[60px]' />
+
+                            <div className='w-20 h-20 rounded-3xl bg-primary/10 flex items-center justify-center mx-auto mb-8 border border-primary/20'>
+                                <Zap size={40} className='text-primary animate-pulse' />
+                            </div>
+
+                            <h3 className='text-3xl font-bold text-white font-actioness uppercase tracking-tight mb-4'>
+                                Upcoming Intelligence
+                            </h3>
+                            <p className='text-gray-400 font-parker text-lg mb-10 leading-relaxed'>
+                                This deep-dive analysis is currently being processed by our AI nodes. Join the network to receive instant decryption alerts.
+                            </p>
+
+                            <div className='space-y-4'>
+                                <input
+                                    type="email"
+                                    placeholder="Enter your work email"
+                                    className='w-full bg-white/5 border border-white/10 rounded-2xl py-4 px-6 text-white text-center focus:outline-none focus:border-primary/50 transition-all font-parker'
+                                />
+                                <button
+                                    onClick={() => setIsComingSoonOpen(false)}
+                                    className='w-full py-5 rounded-2xl bg-primary text-background font-black uppercase tracking-widest text-xs hover:bg-white transition-all shadow-lg shadow-primary/20'
+                                >
+                                    Join Decryption List
+                                </button>
+                                <button
+                                    onClick={() => setIsComingSoonOpen(false)}
+                                    className='w-full py-4 text-[10px] font-black uppercase tracking-widest text-gray-500 hover:text-white transition-colors'
+                                >
+                                    Close Intelligence Node
+                                </button>
                             </div>
                         </motion.div>
                     </div>

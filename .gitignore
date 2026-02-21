@@ -28,6 +28,8 @@ dist-ssr
 
 # NotebookLM / AI artifacts
 chrome_profile_notebooklm
+scripts/chrome_profile_data/
+.agent/skills/*/references/
 verify_fix.py
 *.tmp
 .env
