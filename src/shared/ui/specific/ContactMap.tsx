@@ -35,7 +35,7 @@ export default function ContactMap() {
   );
 
   return (
-    <div className='h-96 w-full rounded-2xl overflow-hidden border border-white/10 relative z-0'>
+    <div className='h-full w-full rounded-[inherit] overflow-hidden relative z-0'>
       <MapContainer
         center={[48.0, 50.0]}
         zoom={4}

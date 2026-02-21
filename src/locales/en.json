@@ -1090,5 +1090,29 @@
         "outcome": "100% purity retention on arrival, securing long-term supply contract."
       }
     }
+  },
+  "aiAssistant": {
+    "role": "Personal Trading Partner",
+    "dailyInsight": "Daily Insight",
+    "insightText": "Analysis indicates a potential supply contraction in the Mediterranean hub. A Brent hedge position is recommended.",
+    "expertAnalysis": "Expert Analysis",
+    "marketOutlook": "Market Outlook",
+    "riskAnalysis": "Risk Analysis",
+    "tradeSuggestions": "Trade Suggestions",
+    "emptyMessage": "How can I assist your trades today?",
+    "inputPlaceholder": "Ask anything...",
+    "ready": "Artemiy is ready to compute",
+    "calculating": "Artemiy is calculating...",
+    "responses": {
+      "market": "Based on current macro indicators, the European chemical market is showing signs of recovery. Polymer demand is up 4% MoM, while base chemicals remain stable. I suggest keeping a close watch on Brent crude, as it's nearing a strong resistance level.",
+      "risk": "Risk analysis complete. Current portfolio volatility is at 14.2% (Beta 0.85). The highest exposure right now is to Asian supply chain routes due to recent maritime logistics disruptions. Suggested action: hedge 15% of spot market exposure via Q3 futures.",
+      "trade": "Opportunity detected: The Naphtha-Ethylene spread in the ARA region is widening. The algorithm suggests entering a long position on Ethylene derivatives with a target holding time of 14 days. Probability of success: 72% based on historical patterns.",
+      "generic": [
+        "I've analyzed the data feeds. The correlation matrix suggests standard deviation is within normal bounds for this volatile period.",
+        "That's an interesting angle. My neural networks indicate a 68% probability of upward momentum in the next trading session if volumes hold.",
+        "Computing... The current market structure supports this hypothesis, though macro factors suggest keeping tight stop-losses.",
+        "I'm continuously monitoring global supply chains. Freight rates are currently stabilizing, which should ease margin pressure on standard chemical shipments."
+      ]
+    }
   }
 }

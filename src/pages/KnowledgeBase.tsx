@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
@@ -27,6 +27,7 @@ export default function KnowledgeBase() {
     const [highlightedId, setHighlightedId] = useState<string | null>(null);
     const [isComingSoonOpen, setIsComingSoonOpen] = useState(false);
     const { setModalOpen } = useModal();
+    const triggerRef = useRef<HTMLElement | null>(null);
 
     // Handle hash navigation on mount
     useEffect(() => {
@@ -38,6 +39,7 @@ export default function KnowledgeBase() {
 
     const handleNavigation = (id: string, type: string) => {
         if (type === 'article') {
+            triggerRef.current = document.activeElement as HTMLElement;
             setIsComingSoonOpen(true);
             return;
         }
@@ -56,6 +58,10 @@ export default function KnowledgeBase() {
             // Update hash without jumping
             window.history.pushState(null, '', `#${id}`);
 
+            // A11y: set focus
+            element.setAttribute('tabindex', '-1');
+            element.focus({ preventScroll: true });
+
             // Highlight animation
             setHighlightedId(id);
             setTimeout(() => setHighlightedId(null), 2000);
@@ -63,6 +69,16 @@ export default function KnowledgeBase() {
             // Close search results
             setSearchQuery('');
         }
+    };
+
+    const handleCloseTriage = () => {
+        setIsTriageOpen(false);
+        if (triggerRef.current) setTimeout(() => triggerRef.current?.focus(), 100);
+    };
+
+    const handleCloseComingSoon = () => {
+        setIsComingSoonOpen(false);
+        if (triggerRef.current) setTimeout(() => triggerRef.current?.focus(), 100);
     };
 
     // Sync with global modal context to hide tickers/header
@@ -174,16 +190,20 @@ export default function KnowledgeBase() {
                     >
                         <div className='absolute -inset-1 bg-gradient-to-r from-primary/20 via-primary/5 to-transparent rounded-2xl blur-md opacity-0 group-focus-within:opacity-100 transition-opacity duration-500' />
                         <div className='relative flex items-center bg-white/5 border border-white/10 rounded-2xl'>
-                            <Search className='ml-6 text-gray-500 group-focus-within:text-primary transition-colors' size={24} />
+                            <Search className='ml-6 text-gray-500 group-focus-within:text-primary transition-colors' size={24} aria-hidden="true" />
                             <input
                                 type="text"
                                 value={searchQuery}
                                 onChange={(e) => setSearchQuery(e.target.value)}
                                 placeholder={t('common.knowledgeBase.searchPlaceholder')}
                                 className='w-full bg-transparent py-6 px-6 text-white focus:outline-none font-parker text-lg'
+                                role="combobox"
+                                aria-expanded={searchQuery.length > 0}
+                                aria-controls="search-results-list"
+                                aria-autocomplete="list"
                             />
                             {searchQuery && (
-                                <button onClick={() => setSearchQuery('')} className='mr-4 text-gray-500 hover:text-white'>
+                                <button onClick={() => setSearchQuery('')} className='mr-4 text-gray-500 hover:text-white' aria-label="Clear search">
                                     <X size={20} />
                                 </button>
                             )}
@@ -192,6 +212,9 @@ export default function KnowledgeBase() {
                 </div>
 
                 {/* Search Results Overlay */}
+                <div aria-live="polite" className="sr-only">
+                    {searchQuery && searchResults ? `${searchResults.length} results found` : ''}
+                </div>
                 <AnimatePresence>
                     {searchQuery && (
                         <motion.div
@@ -200,11 +223,12 @@ export default function KnowledgeBase() {
                             exit={{ opacity: 0, y: -20 }}
                             className='max-w-2xl mb-12 glass-heavy rounded-2xl border border-white/10 overflow-hidden z-20 relative'
                         >
-                            <div className='p-6 space-y-4'>
+                            <div className='p-6 space-y-4' role="listbox" id="search-results-list">
                                 {searchResults && searchResults.length > 0 ? (
                                     searchResults.map((result, i) => (
                                         <button
                                             key={i}
+                                            role="option"
                                             onClick={() => handleNavigation(result.id, result.type)}
                                             className='w-full text-left p-4 hover:bg-white/5 rounded-xl transition-colors cursor-pointer border border-transparent hover:border-white/10 group/item focus:outline-none focus:bg-white/5 focus:border-primary/30'
                                         >
@@ -267,7 +291,17 @@ export default function KnowledgeBase() {
                                     ))}
                                 </ul>
 
-                                <button className='w-full py-4 rounded-xl bg-white/5 border border-white/10 text-[10px] font-black uppercase tracking-widest text-gray-500 hover:text-white hover:bg-white/10 transition-all'>
+                                <button
+                                    onClick={() => {
+                                        const externalLinks: Record<string, string> = {
+                                            trading: 'https://www.investopedia.com/terms/t/trading.asp',
+                                            market: 'https://www.bloomberg.com/markets',
+                                            technical: 'https://en.wikipedia.org/wiki/Technical_analysis'
+                                        };
+                                        window.open(externalLinks[config.key], '_blank', 'noopener,noreferrer');
+                                    }}
+                                    className='w-full py-4 rounded-xl bg-white/5 border border-white/10 text-[10px] font-black uppercase tracking-widest text-gray-500 hover:text-white hover:bg-white/10 transition-all'
+                                >
                                     {t('common.readMore')}
                                 </button>
                             </motion.div>
@@ -300,7 +334,10 @@ export default function KnowledgeBase() {
                                     </div>
                                 </button>
                                 <button
-                                    onClick={() => setIsTriageOpen(true)}
+                                    onClick={(e) => {
+                                        triggerRef.current = e.currentTarget;
+                                        setIsTriageOpen(true);
+                                    }}
                                     className='flex items-center gap-4 p-5 rounded-[24px] bg-white/5 border border-white/5 text-white font-bold w-full hover:border-primary/50 transition-all group'
                                 >
                                     <div className='p-2 rounded-xl bg-white/10 group-hover:bg-primary/20 group-hover:text-primary transition-colors'>
@@ -385,7 +422,7 @@ export default function KnowledgeBase() {
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
                             exit={{ opacity: 0 }}
-                            onClick={() => setIsTriageOpen(false)}
+                            onClick={handleCloseTriage}
                             className='absolute inset-0 bg-background/80 backdrop-blur-xl'
                         />
                         <motion.div
@@ -399,7 +436,7 @@ export default function KnowledgeBase() {
                                 <h3 className='text-2xl font-bold text-white font-actioness uppercase tracking-tight'>
                                     {t('common.knowledgeBase.triageModal.title')}
                                 </h3>
-                                <button onClick={() => setIsTriageOpen(false)} className='p-2 hover:bg-white/10 rounded-full transition-colors'>
+                                <button onClick={handleCloseTriage} className='p-2 hover:bg-white/10 rounded-full transition-colors' aria-label="Close modal">
                                     <X className='text-gray-400' />
                                 </button>
                             </div>
@@ -439,7 +476,7 @@ export default function KnowledgeBase() {
 
                                 <div className='flex gap-4 pt-4'>
                                     <button
-                                        onClick={() => setIsTriageOpen(false)}
+                                        onClick={handleCloseTriage}
                                         className='flex-1 py-4 rounded-2xl bg-white/5 border border-white/10 text-white font-black uppercase tracking-widest text-[10px] hover:bg-white/10 transition-all'
                                     >
                                         {t('common.knowledgeBase.triageModal.cancel')}
@@ -466,7 +503,7 @@ export default function KnowledgeBase() {
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
                             exit={{ opacity: 0 }}
-                            onClick={() => setIsComingSoonOpen(false)}
+                            onClick={handleCloseComingSoon}
                             className='absolute inset-0 bg-background/90 backdrop-blur-2xl'
                         />
                         <motion.div
@@ -496,13 +533,13 @@ export default function KnowledgeBase() {
                                     className='w-full bg-white/5 border border-white/10 rounded-2xl py-4 px-6 text-white text-center focus:outline-none focus:border-primary/50 transition-all font-parker'
                                 />
                                 <button
-                                    onClick={() => setIsComingSoonOpen(false)}
+                                    onClick={handleCloseComingSoon}
                                     className='w-full py-5 rounded-2xl bg-primary text-background font-black uppercase tracking-widest text-xs hover:bg-white transition-all shadow-lg shadow-primary/20'
                                 >
                                     Join Decryption List
                                 </button>
                                 <button
-                                    onClick={() => setIsComingSoonOpen(false)}
+                                    onClick={handleCloseComingSoon}
                                     className='w-full py-4 text-[10px] font-black uppercase tracking-widest text-gray-500 hover:text-white transition-colors'
                                 >
                                     Close Intelligence Node
