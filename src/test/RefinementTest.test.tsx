@@ -4,6 +4,7 @@ import Home from '../pages/Home';
 import SupplyChainAnimation from '../shared/ui/specific/SupplyChainAnimation';
 import { BrowserRouter } from 'react-router-dom';
 import { I18nextProvider } from 'react-i18next';
+import { HelmetProvider } from 'react-helmet-async';
 import i18n from '../app/i18n';
 
 // Mock ResizeObserver
@@ -16,13 +17,12 @@ window.ResizeObserver = class ResizeObserver {
 
 // Mock IntersectionObserver
 beforeAll(() => {
-    const mockIntersectionObserver = vi.fn();
-    mockIntersectionObserver.mockReturnValue({
+    const MockIntersectionObserver = vi.fn(() => ({
         observe: () => null,
         unobserve: () => null,
         disconnect: () => null
-    });
-    window.IntersectionObserver = mockIntersectionObserver;
+    }));
+    window.IntersectionObserver = MockIntersectionObserver as any;
 });
 
 // Mock Framer Motion
@@ -40,11 +40,13 @@ describe('Visual Refinement Tests', () => {
 
     it('Home Page renders with neon text', () => {
         render(
-            <I18nextProvider i18n={i18n}>
-                <BrowserRouter>
-                    <Home />
-                </BrowserRouter>
-            </I18nextProvider>
+            <HelmetProvider>
+                <I18nextProvider i18n={i18n}>
+                    <BrowserRouter>
+                        <Home />
+                    </BrowserRouter>
+                </I18nextProvider>
+            </HelmetProvider>
         );
 
         // Smoke test: verify H1 exists and has correct class if possible
@@ -58,9 +60,11 @@ describe('Visual Refinement Tests', () => {
 
     it('SupplyChainAnimation renders without crashing', () => {
         const { container } = render(
-            <I18nextProvider i18n={i18n}>
-                <SupplyChainAnimation />
-            </I18nextProvider>
+            <HelmetProvider>
+                <I18nextProvider i18n={i18n}>
+                    <SupplyChainAnimation />
+                </I18nextProvider>
+            </HelmetProvider>
         );
         expect(container).toBeTruthy();
         // Simplified assertion to avoid fighting JSDOM+FramerMotion visibility
