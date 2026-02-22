@@ -230,11 +230,14 @@ export default function DealsArchive() {
                         >
                             {/* Hero Visual Section */}
                             <div className="w-full lg:w-1/4 h-[300px] lg:h-auto relative overflow-hidden group border-b lg:border-b-0 lg:border-r border-white/10">
-                                <img
-                                    src={selectedDeal.image}
-                                    alt={t(`archive.cases.${selectedDeal.key}.title`)}
-                                    className="absolute inset-0 w-full h-full object-cover grayscale-[0.5] group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700"
-                                />
+                                <picture>
+                                    <source srcSet={selectedDeal.image.replace(/\.(png|jpe?g)$/i, '.webp')} type="image/webp" />
+                                    <img
+                                        src={selectedDeal.image}
+                                        alt={t(`archive.cases.${selectedDeal.key}.title`)}
+                                        className="absolute inset-0 w-full h-full object-cover grayscale-[0.5] group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700"
+                                    />
+                                </picture>
                                 <div className="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-r from-[#0D1117] via-transparent to-transparent" />
                                 <div className="absolute inset-0 bg-primary/10 mix-blend-overlay" />
 

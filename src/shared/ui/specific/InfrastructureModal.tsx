@@ -11,16 +11,16 @@ import { useModal } from '@/shared/providers/ModalContext';
 
 // All available items for the Select dropdown
 const ALL_ITEMS = [
-    { id: 'diesel', icon: Droplets, group: 'products', image: 'https://images.unsplash.com/photo-1517436073-3b1b6e4b9e2c?auto=format&fit=crop&q=80&w=800' },
-    { id: 'gasoline', icon: Fuel, group: 'products', image: 'https://images.unsplash.com/photo-1544006659-f0b21f04cb1d?auto=format&fit=crop&q=80&w=800' },
-    { id: 'jet', icon: Plane, group: 'products', image: 'https://images.unsplash.com/photo-1506197603052-3cc9c3a201bd?auto=format&fit=crop&q=80&w=800' },
-    { id: 'lpg', icon: Zap, group: 'products', image: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=800' },
-    { id: 'bitumen', icon: Layers, group: 'products', image: 'https://images.unsplash.com/photo-1579154235602-409169fa19ea?auto=format&fit=crop&q=80&w=800' },
-    { id: 'trading', icon: TrendingUp, group: 'services', image: 'https://images.unsplash.com/photo-1611974714013-3c74574945a9?auto=format&fit=crop&q=80&w=800' },
-    { id: 'logistics', icon: Globe, group: 'services', image: 'https://images.unsplash.com/photo-1580674285054-bed31e145f59?auto=format&fit=crop&q=80&w=800' },
-    { id: 'storage', icon: Warehouse, group: 'services', image: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&q=80&w=800' },
-    { id: 'hedging', icon: Activity, group: 'services', image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=800' },
-    { id: 'compliance', icon: ShieldCheck, group: 'services', image: 'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&q=80&w=800' },
+    { id: 'diesel', icon: Droplets, group: 'products', image: '/images/hero/diesel-fuel.webp' },
+    { id: 'gasoline', icon: Fuel, group: 'products', image: '/images/hero/tanks.webp' },
+    { id: 'jet', icon: Plane, group: 'products', image: '/images/hero/rail.webp' },
+    { id: 'lpg', icon: Zap, group: 'products', image: '/images/hero/tanks.webp' },
+    { id: 'bitumen', icon: Layers, group: 'products', image: '/images/hero/refinery.webp' },
+    { id: 'trading', icon: TrendingUp, group: 'services', image: '/images/hero/control_room.webp' },
+    { id: 'logistics', icon: Globe, group: 'services', image: '/images/hero/logistics.webp' },
+    { id: 'storage', icon: Warehouse, group: 'services', image: '/images/hero/warehouse.webp' },
+    { id: 'hedging', icon: Activity, group: 'services', image: '/images/hero/office_day.webp' },
+    { id: 'compliance', icon: ShieldCheck, group: 'services', image: '/images/hero/lab.webp' },
 ] as const;
 
 /** Generates random but plausible detail data for a spec line */
@@ -147,171 +147,170 @@ export default function InfrastructureModal({ isOpen, onClose, itemId: initialIt
                         className="fixed inset-0 z-[9999] flex items-start justify-center pointer-events-none overflow-y-auto"
                         style={{ paddingTop: '50px', paddingBottom: '16px', paddingLeft: '16px', paddingRight: '16px' }}
                     >
-                        <div className="relative w-full max-w-lg pointer-events-auto rounded-3xl overflow-visible border border-white/10 shadow-2xl shadow-primary/10 my-auto">
+                        <div className="relative w-full max-w-lg pointer-events-auto rounded-3xl overflow-hidden border border-white/10 border-t-2 border-t-[#39FF14] shadow-[0_-10px_30px_rgba(57,255,20,0.15)] bg-[#0D1117]/95 backdrop-blur-xl my-auto flex flex-col pt-0">
                             {/* Glass background */}
-                            <div className="absolute inset-0 bg-[#0D1117]/95 backdrop-blur-xl rounded-3xl" />
+                            <div className="absolute inset-0 bg-[#0D1117]/95 backdrop-blur-xl -z-10" />
 
                             {/* Top accent line */}
                             <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-primary to-transparent rounded-t-3xl" />
 
                             {/* Glow */}
-                            <div className="absolute -top-20 -right-20 w-60 h-60 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
+                            <div className="absolute top-0 right-0 w-60 h-60 bg-primary/10 rounded-full blur-3xl pointer-events-none -z-10" />
 
-                            {/* Content */}
-                            <div className="relative p-8">
-                                {/* Close */}
+                            {/* Hero Image Section */}
+                            <div className="relative w-full h-48 sm:h-56 -mt-1 shadow-inner">
+                                <AnimatePresence mode="wait">
+                                    <motion.div
+                                        key={`image-${currentItemId}`}
+                                        initial={{ opacity: 0, scale: 1.05 }}
+                                        animate={{ opacity: 1, scale: 1 }}
+                                        exit={{ opacity: 0, scale: 0.98 }}
+                                        transition={{ duration: 0.5, ease: 'easeOut' }}
+                                        className="w-full h-full absolute inset-0"
+                                    >
+                                        <div className="absolute inset-0 bg-gradient-to-b from-[#0D1117]/10 via-[#0D1117]/60 to-[#0D1117] z-10" />
+                                        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(57,255,20,0.05),transparent)] z-10 pointer-events-none" />
+                                        <img
+                                            src={heroImage}
+                                            alt={title}
+                                            className="w-full h-full object-cover"
+                                        />
+                                    </motion.div>
+                                </AnimatePresence>
+
+                                {/* Close Button integrated inside Image header */}
                                 <button
                                     onClick={onClose}
-                                    className="absolute top-4 right-4 p-2 rounded-xl bg-black/20 hover:bg-black/40 border border-white/20 transition-all group z-20 backdrop-blur-md"
+                                    className="absolute top-4 right-4 p-2 rounded-xl bg-black/40 hover:bg-black/80 border border-white/20 transition-all group z-30 backdrop-blur-md"
                                     aria-label={t('common.close')}
                                 >
                                     <X className="w-4 h-4 text-white group-hover:text-primary transition-colors" />
                                 </button>
+                            </div>
 
-                                {/* Hero Image Section */}
-                                <div className="absolute top-0 left-0 right-0 h-48 overflow-hidden rounded-t-3xl mb-8">
-                                    <AnimatePresence mode="wait">
+                            {/* Content Block */}
+                            <div className="relative px-8 pb-8 pt-4 z-20">
+                                {/* Icon + Title */}
+                                <div className="flex items-start gap-4 mb-4">
+                                    {Icon && (
                                         <motion.div
-                                            key={`image-${currentItemId}`}
-                                            initial={{ opacity: 0, scale: 1.1 }}
-                                            animate={{ opacity: 1, scale: 1 }}
-                                            exit={{ opacity: 0, scale: 0.95 }}
-                                            transition={{ duration: 0.4 }}
-                                            className="w-full h-full"
+                                            key={currentItemId}
+                                            initial={{ scale: 0.5, opacity: 0 }}
+                                            animate={{ scale: 1, opacity: 1 }}
+                                            className="p-3 rounded-2xl bg-primary/10 border border-primary/20 shrink-0"
                                         >
-                                            <div className="absolute inset-0 bg-gradient-to-b from-transparent to-[#0D1117] z-10" />
-                                            <img
-                                                src={heroImage}
-                                                alt={title}
-                                                className="w-full h-full object-cover"
-                                            />
+                                            <Icon className="w-6 h-6 text-primary" />
                                         </motion.div>
+                                    )}
+                                    <motion.h3
+                                        key={`title-${currentItemId}`}
+                                        initial={{ opacity: 0, y: 5 }}
+                                        animate={{ opacity: 1, y: 0 }}
+                                        className="text-xl font-bold text-white font-actioness tracking-tight leading-tight pt-1"
+                                    >
+                                        {title}
+                                    </motion.h3>
+                                </div>
+
+                                {/* === Quick Select === */}
+                                <div className="relative mb-5">
+                                    <button
+                                        onClick={() => setSelectOpen(!selectOpen)}
+                                        className="w-full flex items-center justify-between px-4 py-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.07] border border-white/10 hover:border-primary/30 transition-all"
+                                    >
+                                        <div className="flex items-center gap-2">
+                                            {Icon && <Icon className="w-3.5 h-3.5 text-primary" />}
+                                            <span className="text-xs text-white font-medium">{t(`dashboard.items.${currentItemId}`)}</span>
+                                        </div>
+                                        <motion.div animate={{ rotate: selectOpen ? 180 : 0 }} transition={{ duration: 0.2 }}>
+                                            <ChevronDown className="w-3.5 h-3.5 text-gray-500" />
+                                        </motion.div>
+                                    </button>
+
+                                    <AnimatePresence>
+                                        {selectOpen && (
+                                            <motion.div
+                                                initial={{ opacity: 0, y: -6 }}
+                                                animate={{ opacity: 1, y: 0 }}
+                                                exit={{ opacity: 0, y: -6 }}
+                                                transition={{ duration: 0.12 }}
+                                                className="absolute left-0 right-0 top-full mt-1.5 z-50 rounded-2xl bg-[#0A0E14] border border-white/10 shadow-2xl shadow-black/50 overflow-hidden max-h-[260px] overflow-y-auto"
+                                            >
+                                                {/* Products */}
+                                                <div className="px-3 pt-2.5 pb-0.5">
+                                                    <span className="text-[8px] font-bold text-primary/50 uppercase tracking-widest">{t('dashboard.products')}</span>
+                                                </div>
+                                                {ALL_ITEMS.filter(i => i.group === 'products').map(item => {
+                                                    const II = item.icon;
+                                                    const active = item.id === currentItemId;
+                                                    return (
+                                                        <button key={item.id} onClick={() => handleSelectItem(item)}
+                                                            className={`w-full flex items-center gap-2.5 px-4 py-2 text-left transition-all hover:bg-white/5 ${active ? 'bg-primary/10 border-l-2 border-primary' : 'border-l-2 border-transparent'}`}>
+                                                            <II className={`w-3.5 h-3.5 ${active ? 'text-primary' : 'text-gray-500'}`} />
+                                                            <span className={`text-[11px] ${active ? 'text-white font-medium' : 'text-gray-400'}`}>{t(`dashboard.items.${item.id}`)}</span>
+                                                        </button>
+                                                    );
+                                                })}
+                                                <div className="mx-3 my-0.5 h-px bg-white/5" />
+                                                {/* Services */}
+                                                <div className="px-3 pt-1 pb-0.5">
+                                                    <span className="text-[8px] font-bold text-blue-400/50 uppercase tracking-widest">{t('dashboard.services')}</span>
+                                                </div>
+                                                {ALL_ITEMS.filter(i => i.group === 'services').map(item => {
+                                                    const II = item.icon;
+                                                    const active = item.id === currentItemId;
+                                                    return (
+                                                        <button key={item.id} onClick={() => handleSelectItem(item)}
+                                                            className={`w-full flex items-center gap-2.5 px-4 py-2 text-left transition-all hover:bg-white/5 ${active ? 'bg-blue-500/10 border-l-2 border-blue-500' : 'border-l-2 border-transparent'}`}>
+                                                            <II className={`w-3.5 h-3.5 ${active ? 'text-blue-400' : 'text-gray-500'}`} />
+                                                            <span className={`text-[11px] ${active ? 'text-white font-medium' : 'text-gray-400'}`}>{t(`dashboard.items.${item.id}`)}</span>
+                                                        </button>
+                                                    );
+                                                })}
+                                                <div className="h-1" />
+                                            </motion.div>
+                                        )}
                                     </AnimatePresence>
                                 </div>
 
-                                <div className="mt-40"> {/* Spacer for hero image */}
-                                    {/* Icon + Title */}
-                                    <div className="flex items-start gap-4 mb-4">
-                                        {Icon && (
-                                            <motion.div
-                                                key={currentItemId}
-                                                initial={{ scale: 0.5, opacity: 0 }}
-                                                animate={{ scale: 1, opacity: 1 }}
-                                                className="p-3 rounded-2xl bg-primary/10 border border-primary/20 shrink-0"
-                                            >
-                                                <Icon className="w-6 h-6 text-primary" />
-                                            </motion.div>
-                                        )}
-                                        <motion.h3
-                                            key={`title-${currentItemId}`}
-                                            initial={{ opacity: 0, y: 5 }}
-                                            animate={{ opacity: 1, y: 0 }}
-                                            className="text-xl font-bold text-white font-actioness tracking-tight leading-tight pt-1"
-                                        >
-                                            {title}
-                                        </motion.h3>
+                                {/* Description */}
+                                <motion.p
+                                    key={`desc-${currentItemId}`}
+                                    initial={{ opacity: 0 }}
+                                    animate={{ opacity: 1 }}
+                                    className="text-sm text-gray-400 leading-relaxed mb-5 font-parker"
+                                >
+                                    {desc}
+                                </motion.p>
+
+                                {/* === EXPANDABLE SPEC TABS === */}
+                                {Array.isArray(specs) && specs.length > 0 && (
+                                    <div className="space-y-2 mb-8">
+                                        {specs.map((spec, i) => {
+                                            const isExpanded = expandedSpec === i;
+                                            return (
+                                                <SpecAccordion
+                                                    key={`${currentItemId}-${i}`}
+                                                    spec={spec}
+                                                    itemId={currentItemId}
+                                                    index={i}
+                                                    isExpanded={isExpanded}
+                                                    onToggle={() => setExpandedSpec(isExpanded ? null : i)}
+                                                />
+                                            );
+                                        })}
                                     </div>
+                                )}
 
-                                    {/* === Quick Select === */}
-                                    <div className="relative mb-5">
-                                        <button
-                                            onClick={() => setSelectOpen(!selectOpen)}
-                                            className="w-full flex items-center justify-between px-4 py-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.07] border border-white/10 hover:border-primary/30 transition-all"
-                                        >
-                                            <div className="flex items-center gap-2">
-                                                {Icon && <Icon className="w-3.5 h-3.5 text-primary" />}
-                                                <span className="text-xs text-white font-medium">{t(`dashboard.items.${currentItemId}`)}</span>
-                                            </div>
-                                            <motion.div animate={{ rotate: selectOpen ? 180 : 0 }} transition={{ duration: 0.2 }}>
-                                                <ChevronDown className="w-3.5 h-3.5 text-gray-500" />
-                                            </motion.div>
-                                        </button>
-
-                                        <AnimatePresence>
-                                            {selectOpen && (
-                                                <motion.div
-                                                    initial={{ opacity: 0, y: -6 }}
-                                                    animate={{ opacity: 1, y: 0 }}
-                                                    exit={{ opacity: 0, y: -6 }}
-                                                    transition={{ duration: 0.12 }}
-                                                    className="absolute left-0 right-0 top-full mt-1.5 z-50 rounded-2xl bg-[#0A0E14] border border-white/10 shadow-2xl shadow-black/50 overflow-hidden max-h-[260px] overflow-y-auto"
-                                                >
-                                                    {/* Products */}
-                                                    <div className="px-3 pt-2.5 pb-0.5">
-                                                        <span className="text-[8px] font-bold text-primary/50 uppercase tracking-widest">{t('dashboard.products')}</span>
-                                                    </div>
-                                                    {ALL_ITEMS.filter(i => i.group === 'products').map(item => {
-                                                        const II = item.icon;
-                                                        const active = item.id === currentItemId;
-                                                        return (
-                                                            <button key={item.id} onClick={() => handleSelectItem(item)}
-                                                                className={`w-full flex items-center gap-2.5 px-4 py-2 text-left transition-all hover:bg-white/5 ${active ? 'bg-primary/10 border-l-2 border-primary' : 'border-l-2 border-transparent'}`}>
-                                                                <II className={`w-3.5 h-3.5 ${active ? 'text-primary' : 'text-gray-500'}`} />
-                                                                <span className={`text-[11px] ${active ? 'text-white font-medium' : 'text-gray-400'}`}>{t(`dashboard.items.${item.id}`)}</span>
-                                                            </button>
-                                                        );
-                                                    })}
-                                                    <div className="mx-3 my-0.5 h-px bg-white/5" />
-                                                    {/* Services */}
-                                                    <div className="px-3 pt-1 pb-0.5">
-                                                        <span className="text-[8px] font-bold text-blue-400/50 uppercase tracking-widest">{t('dashboard.services')}</span>
-                                                    </div>
-                                                    {ALL_ITEMS.filter(i => i.group === 'services').map(item => {
-                                                        const II = item.icon;
-                                                        const active = item.id === currentItemId;
-                                                        return (
-                                                            <button key={item.id} onClick={() => handleSelectItem(item)}
-                                                                className={`w-full flex items-center gap-2.5 px-4 py-2 text-left transition-all hover:bg-white/5 ${active ? 'bg-blue-500/10 border-l-2 border-blue-500' : 'border-l-2 border-transparent'}`}>
-                                                                <II className={`w-3.5 h-3.5 ${active ? 'text-blue-400' : 'text-gray-500'}`} />
-                                                                <span className={`text-[11px] ${active ? 'text-white font-medium' : 'text-gray-400'}`}>{t(`dashboard.items.${item.id}`)}</span>
-                                                            </button>
-                                                        );
-                                                    })}
-                                                    <div className="h-1" />
-                                                </motion.div>
-                                            )}
-                                        </AnimatePresence>
-                                    </div>
-
-                                    {/* Description */}
-                                    <motion.p
-                                        key={`desc-${currentItemId}`}
-                                        initial={{ opacity: 0 }}
-                                        animate={{ opacity: 1 }}
-                                        className="text-sm text-gray-400 leading-relaxed mb-5 font-parker"
-                                    >
-                                        {desc}
-                                    </motion.p>
-
-                                    {/* === EXPANDABLE SPEC TABS === */}
-                                    {Array.isArray(specs) && specs.length > 0 && (
-                                        <div className="space-y-2 mb-8">
-                                            {specs.map((spec, i) => {
-                                                const isExpanded = expandedSpec === i;
-                                                return (
-                                                    <SpecAccordion
-                                                        key={`${currentItemId}-${i}`}
-                                                        spec={spec}
-                                                        itemId={currentItemId}
-                                                        index={i}
-                                                        isExpanded={isExpanded}
-                                                        onToggle={() => setExpandedSpec(isExpanded ? null : i)}
-                                                    />
-                                                );
-                                            })}
-                                        </div>
-                                    )}
-
-                                    {/* CTA */}
-                                    <Link
-                                        to={link}
-                                        onClick={() => { window.scrollTo(0, 0); onClose(); }}
-                                        className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-primary/10 hover:bg-primary/20 border border-primary/30 text-primary text-sm font-bold uppercase tracking-widest transition-all group"
-                                    >
-                                        {t('common.learnMore')}
-                                        <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                                    </Link>
-                                </div>
+                                {/* CTA */}
+                                <Link
+                                    to={link}
+                                    onClick={() => { window.scrollTo(0, 0); onClose(); }}
+                                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-primary/10 hover:bg-primary/20 border border-primary/30 text-primary text-sm font-bold uppercase tracking-widest transition-all group"
+                                >
+                                    {t('common.learnMore')}
+                                    <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                                </Link>
                             </div>
                         </div>
                     </motion.div>

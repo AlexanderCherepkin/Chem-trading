@@ -182,7 +182,7 @@ export function useNews() {
             // Re-create the generator logic briefly
             const templates = [
                 { title: 'Кризис логистики в Красном море', title_en: 'Red Sea Logistics Crisis', content: 'Атаки в регионе Красного моря вынуждают танкеры менять маршруты.', content_en: 'Attacks in the Red Sea region are forcing tankers to reroute.', label: 'Logistics Alert', sentiment: 'negative' as const, image: '/images/news/intel-005.jpg' },
-                { title: 'Рост цен на СУГ в Европе', title_en: 'LPG Price Surge in Europe', content: 'Повышенный спрос со стороны промышленных секторов Германии.', content_en: 'Increased demand from German manufacturing sectors.', label: 'Price Impact', sentiment: 'positive' as const, image: '/images/news/intel-lpg.png' },
+                { title: 'Рост цен на СУГ в Европе', title_en: 'LPG Price Surge in Europe', content: 'Повышенный спрос со стороны промышленных секторов Германии.', content_en: 'Increased demand from German manufacturing sectors.', label: 'Price Impact', sentiment: 'positive' as const, image: '/images/news/intel-2pg.png' },
                 { title: 'Новые стандарты чистоты Бензола', title_en: 'New Benzene Purity Standards', content: 'IMO вводит новые протоколы для танкеров.', content_en: 'IMO introducing new purity protocols for tankers.', label: 'Market Pulse', sentiment: 'neutral' as const, image: '/images/news/intel-benzene.png' },
                 { title: 'Загрузка терминалов Роттердама', title_en: 'Rotterdam Terminal Congestion', content: 'Наблюдается пиковая нагрузка на основные узлы перевалки.', content_en: 'Peak throughput observed at major transshipment nodes.', label: 'Logistics Alert', sentiment: 'negative' as const, image: '/images/news/intel-004.jpg' },
                 { title: 'Азиатский спрос на нафту', title_en: 'Asian Naphtha Demand', content: 'Восстановление потребления в Китае стимулирует рынок.', content_en: 'Recovery in Chinese consumption stimulating the market.', label: 'Market Pulse', sentiment: 'positive' as const, image: '/images/news/intel-naphtha.png' }
@@ -195,7 +195,7 @@ export function useNews() {
                 title_en: `[LIVE] ${tpl.title_en}`,
                 content: tpl.content,
                 content_en: tpl.content_en,
-                image_url: tpl.image || `/images/news/intel-00${(nextIdx % 3) + 1}.jpg`,
+                image_url: tpl.image || `/images/news/intel-00${(nextIdx % 7) + 2}.jpg`,
                 published_at: new Date().toISOString(),
                 created_at: new Date().toISOString(),
                 ai_label: tpl.label as NewsItem['ai_label'],

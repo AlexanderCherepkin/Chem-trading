@@ -1,8 +1,10 @@
-import { Link, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
+import PrefetchLink from '@/shared/ui/common/PrefetchLink';
 import { useTranslation } from 'react-i18next';
 import { Menu, X, Globe } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import type { Variants } from 'framer-motion';
 import clsx from 'clsx';
 import Logo from '../branding/Logo';
 import MarketTicker from '../specific/MarketTicker';
@@ -10,7 +12,7 @@ import FooterTicker from '../specific/FooterTicker';
 
 import { useModal } from '@/shared/providers/ModalContext';
 
-const navItemVariants = {
+const navItemVariants: Variants = {
   hidden: { opacity: 0, x: -20 },
   visible: (i: number) => ({
     opacity: 1,
@@ -72,6 +74,18 @@ export default function Header() {
 
   const allLinks = [...primaryLinks, ...utilityLinks];
 
+  const prefetchMap: Record<string, () => Promise<any>> = {
+    '/': () => import('@/pages/Home'),
+    '/about': () => import('@/pages/About'),
+    '/activities': () => import('@/pages/Activities'),
+    '/products': () => import('@/pages/Products'),
+    '/geography': () => import('@/pages/Geography'),
+    '/news': () => import('@/pages/News'),
+    '/archive': () => import('@/pages/DealsArchive'),
+    '/knowledge': () => import('@/pages/KnowledgeBase'),
+    '/contact': () => import('@/pages/Contact'),
+  };
+
   return (
     <AnimatePresence>
       {!isModalOpen && (
@@ -101,21 +115,22 @@ export default function Header() {
           <div className={clsx('container mx-auto px-4 md:px-6 relative transition-all duration-500', isScrolled ? 'py-1' : 'py-2')}>
             {/* Row 1: Logo & Utility */}
             <div className='flex items-center justify-between h-12 md:h-14'>
-              <Link to='/' className='group hover:scale-105 transition-transform duration-300 relative z-20'>
+              <PrefetchLink to='/' onPrefetch={prefetchMap['/']} className='group hover:scale-105 transition-transform duration-300 relative z-20'>
                 <Logo className={clsx(
                   'transition-all duration-500',
                   isScrolled
                     ? 'w-12 h-12 md:w-20 md:h-20'
                     : 'w-16 h-16 md:w-32 md:h-32'
                 )} />
-              </Link>
+              </PrefetchLink>
 
               {/* Desktop Utility */}
               <div className='hidden xl:flex items-center gap-8'>
                 {utilityLinks.map((link) => (
-                  <Link
+                  <PrefetchLink
                     key={link.path}
                     to={link.path}
+                    onPrefetch={prefetchMap[link.path]}
                     className={clsx(
                       'text-xs font-actioness tracking-[0.1em] uppercase transition-all hover:text-primary relative group',
                       location.pathname === link.path ? 'text-primary' : 'text-white'
@@ -126,7 +141,7 @@ export default function Header() {
                       'absolute -bottom-1 left-0 h-px bg-primary transition-all duration-300',
                       location.pathname === link.path ? 'w-full' : 'w-0 group-hover:w-full'
                     )} />
-                  </Link>
+                  </PrefetchLink>
                 ))}
                 <div className='w-px h-3 bg-white/10 mx-1' />
                 <button
@@ -159,9 +174,10 @@ export default function Header() {
               isScrolled ? 'h-8 border-t border-white/5 mt-0.5' : 'h-10 mt-1'
             )}>
               {primaryLinks.map((link) => (
-                <Link
+                <PrefetchLink
                   key={link.path}
                   to={link.path}
+                  onPrefetch={prefetchMap[link.path]}
                   className={clsx(
                     'text-xl font-medium transition-all hover:text-primary relative group py-1',
                     location.pathname === link.path ? 'text-primary' : 'text-white',
@@ -172,7 +188,7 @@ export default function Header() {
                     'absolute bottom-0 left-1/2 -translate-x-1/2 h-0.5 bg-primary rounded-full transition-all duration-300 blur-[1px]',
                     location.pathname === link.path ? 'w-8' : 'w-0 group-hover:w-6'
                   )} />
-                </Link>
+                </PrefetchLink>
               ))}
             </nav>
           </div>
@@ -196,8 +212,9 @@ export default function Header() {
                       animate="visible"
                       variants={navItemVariants}
                     >
-                      <Link
+                      <PrefetchLink
                         to={link.path}
+                        onPrefetch={prefetchMap[link.path]}
                         className={clsx(
                           'text-2xl font-actioness tracking-wide transition-colors block w-full py-3 border-b border-white/5',
                           location.pathname === link.path ? 'text-primary' : 'text-gray-300 active:text-white'
@@ -205,7 +222,7 @@ export default function Header() {
                         onClick={() => setIsMenuOpen(false)}
                       >
                         {link.label}
-                      </Link>
+                      </PrefetchLink>
                     </motion.div>
                   ))}
                   <motion.div

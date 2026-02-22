@@ -160,12 +160,15 @@ export default function GeographyMap() {
                         <div className='absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(57,255,20,0.05),transparent_70%)] pointer-events-none' />
 
                         {/* Map Image Component */}
-                        <img
-                            src="/world-map-dots.png"
-                            alt="World Map Network"
-                            className="absolute inset-0 w-full h-full object-fill mix-blend-screen opacity-25 pointer-events-none"
-                            style={{ filter: 'invert(1) brightness(1.7) contrast(1.1)' }}
-                        />
+                        <picture>
+                            <source srcSet="/world-map-dots.webp" type="image/webp" />
+                            <img
+                                src="/world-map-dots.png"
+                                alt="World Map Network"
+                                className="absolute inset-0 w-full h-full object-fill mix-blend-screen opacity-25 pointer-events-none"
+                                style={{ filter: 'invert(1) brightness(1.7) contrast(1.1)' }}
+                            />
+                        </picture>
 
                         {/* Mask to hide watermark/logo in the bottom-left */}
                         <div className="absolute bottom-0 left-0 w-24 h-12 bg-[#0D1117] z-10 pointer-events-none" />

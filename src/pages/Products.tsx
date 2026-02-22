@@ -90,7 +90,7 @@ export default function Products() {
                 category_en: i18n.t('products.refined.title', { lng: 'en' }),
                 specs: i18n.t('products.refined.items.diesel_specs', { lng: 'ru', returnObjects: true }) as any,
                 specs_en: i18n.t('products.refined.items.diesel_specs', { lng: 'en', returnObjects: true }) as any,
-                image_url: '/images/products/diesel.png',
+                image_url: '/images/hero/diesel-fuel.webp',
                 created_at: new Date().toISOString()
               },
               {
@@ -103,7 +103,7 @@ export default function Products() {
                 category_en: i18n.t('products.refined.title', { lng: 'en' }),
                 specs: i18n.t('products.refined.items.gasoline_specs', { lng: 'ru', returnObjects: true }) as any,
                 specs_en: i18n.t('products.refined.items.gasoline_specs', { lng: 'en', returnObjects: true }) as any,
-                image_url: '/images/products/gasoline.png',
+                image_url: '/images/hero/tanks.webp',
                 created_at: new Date().toISOString()
               },
               {
@@ -116,7 +116,7 @@ export default function Products() {
                 category_en: i18n.t('products.refined.title', { lng: 'en' }),
                 specs: i18n.t('products.refined.items.jet_specs', { lng: 'ru', returnObjects: true }) as any,
                 specs_en: i18n.t('products.refined.items.jet_specs', { lng: 'en', returnObjects: true }) as any,
-                image_url: '/images/products/jet.png',
+                image_url: '/images/hero/rail.webp',
                 created_at: new Date().toISOString()
               }
             ]
@@ -134,7 +134,7 @@ export default function Products() {
                 category_en: i18n.t('products.lpg.title', { lng: 'en' }),
                 specs: i18n.t('products.lpg.items.propane_specs', { lng: 'ru', returnObjects: true }) as any,
                 specs_en: i18n.t('products.lpg.items.propane_specs', { lng: 'en', returnObjects: true }) as any,
-                image_url: '/images/products/propane.png',
+                image_url: '/images/hero/tanks.png',
                 created_at: new Date().toISOString()
               },
               {
@@ -147,7 +147,7 @@ export default function Products() {
                 category_en: i18n.t('products.lpg.title', { lng: 'en' }),
                 specs: i18n.t('products.lpg.items.butane_specs', { lng: 'ru', returnObjects: true }) as any,
                 specs_en: i18n.t('products.lpg.items.butane_specs', { lng: 'en', returnObjects: true }) as any,
-                image_url: '/images/products/butane.png',
+                image_url: '/images/hero/tanks.webp',
                 created_at: new Date().toISOString()
               },
               {
@@ -160,7 +160,7 @@ export default function Products() {
                 category_en: i18n.t('products.lpg.title', { lng: 'en' }),
                 specs: i18n.t('products.lpg.items.mix_specs', { lng: 'ru', returnObjects: true }) as any,
                 specs_en: i18n.t('products.lpg.items.mix_specs', { lng: 'en', returnObjects: true }) as any,
-                image_url: '/images/products/lpg_mix.png',
+                image_url: '/images/hero/tanks.webp',
                 created_at: new Date().toISOString()
               }
             ]
@@ -178,7 +178,7 @@ export default function Products() {
                 category_en: i18n.t('products.petrochem.title', { lng: 'en' }),
                 specs: i18n.t('products.petrochem.items.mtbe_specs', { lng: 'ru', returnObjects: true }) as any,
                 specs_en: i18n.t('products.petrochem.items.mtbe_specs', { lng: 'en', returnObjects: true }) as any,
-                image_url: '/images/products/mtbe.png',
+                image_url: '/images/hero/lab.webp',
                 created_at: new Date().toISOString()
               },
               {
@@ -191,7 +191,7 @@ export default function Products() {
                 category_en: i18n.t('products.petrochem.title', { lng: 'en' }),
                 specs: i18n.t('products.petrochem.items.aromatics_specs', { lng: 'ru', returnObjects: true }) as any,
                 specs_en: i18n.t('products.petrochem.items.aromatics_specs', { lng: 'en', returnObjects: true }) as any,
-                image_url: '/images/products/aromatics.png',
+                image_url: '/images/hero/refinery.webp',
                 created_at: new Date().toISOString()
               }
             ]

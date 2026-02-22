@@ -2,17 +2,22 @@ import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
-import SupplyChainAnimation from '@/shared/ui/specific/SupplyChainAnimation';
+import { lazy, Suspense } from 'react';
 import { Link } from 'react-router-dom';
-import GeographyMap from '@/shared/ui/specific/GeographyMap';
-import GlobalRegions from '@/shared/ui/specific/GlobalRegions';
-import ProductHighlight from '@/shared/ui/specific/ProductHighlight';
-import NewsHighlight from '@/shared/ui/specific/NewsHighlight';
-import TrustMarquee from '@/shared/ui/specific/TrustMarquee';
-import TradingDashboard from '@/shared/ui/specific/TradingDashboard';
 import { useAuth } from '@/shared/providers/AuthContext';
+import SkeletonLoader from '@/shared/ui/common/SkeletonLoader';
+import ChunkErrorBoundary from '@/shared/ui/common/ChunkErrorBoundary';
+
+const SupplyChainAnimation = lazy(() => import('@/shared/ui/specific/SupplyChainAnimation'));
+const GeographyMap = lazy(() => import('@/shared/ui/specific/GeographyMap'));
+const GlobalRegions = lazy(() => import('@/shared/ui/specific/GlobalRegions'));
+const ProductHighlight = lazy(() => import('@/shared/ui/specific/ProductHighlight'));
+const NewsHighlight = lazy(() => import('@/shared/ui/specific/NewsHighlight'));
+const TrustMarquee = lazy(() => import('@/shared/ui/specific/TrustMarquee'));
+const TradingDashboard = lazy(() => import('@/shared/ui/specific/TradingDashboard'));
 import ContactForm from '@/shared/ui/specific/ContactForm';
 import MobileLazySection from '@/shared/ui/specific/MobileLazySection';
+import LazyScrollSection from '@/shared/ui/common/LazyScrollSection';
 
 import SEO from '@/components/seo/SEO';
 
@@ -49,10 +54,8 @@ export default function Home() {
         {/* Background Slider */}
         <div className='absolute inset-0 z-0'>
           <AnimatePresence mode='popLayout'>
-            <motion.img
+            <motion.picture
               key={currentImageIndex}
-              src={bgImages[currentImageIndex]}
-              alt='Hero Background'
               initial={{ opacity: 0, scale: 1.1 }}
               animate={{ opacity: 1, scale: 1.25 }}
               exit={{ opacity: 0 }}
@@ -60,8 +63,16 @@ export default function Home() {
                 opacity: { duration: 1.5, ease: 'easeInOut' },
                 scale: { duration: 7, ease: 'linear' },
               }}
-              className='absolute inset-0 w-full h-full object-cover'
-            />
+              className='absolute inset-0 w-full h-full object-cover block'
+            >
+              <source srcSet={bgImages[currentImageIndex].replace(/\.(png|jpe?g)$/i, '.webp')} type="image/webp" />
+              <img
+                src={bgImages[currentImageIndex]}
+                alt='Hero Background'
+                className='w-full h-full object-cover block'
+                fetchPriority={currentImageIndex === 0 ? 'high' : 'auto'}
+              />
+            </motion.picture>
           </AnimatePresence>
           {/* Overlay for text readability */}
           <div className='absolute inset-0 bg-background/20 bg-gradient-to-t from-background via-background/40 to-transparent' />
@@ -112,9 +123,29 @@ export default function Home() {
       </section>
 
       {/* Featured Content & Marquee */}
-      <ProductHighlight />
-      <TrustMarquee />
-      <TradingDashboard />
+      <LazyScrollSection minHeight="400px">
+        <ChunkErrorBoundary componentName="ProductHighlight" fallback={<SkeletonLoader height="400px" className="my-12" />}>
+          <Suspense fallback={<SkeletonLoader height="400px" className="my-12" />}>
+            <ProductHighlight />
+          </Suspense>
+        </ChunkErrorBoundary>
+      </LazyScrollSection>
+
+      <LazyScrollSection minHeight="150px">
+        <ChunkErrorBoundary componentName="TrustMarquee" fallback={<SkeletonLoader height="150px" className="my-12" />}>
+          <Suspense fallback={<SkeletonLoader height="150px" className="my-12" />}>
+            <TrustMarquee />
+          </Suspense>
+        </ChunkErrorBoundary>
+      </LazyScrollSection>
+
+      <LazyScrollSection minHeight="800px">
+        <ChunkErrorBoundary componentName="TradingDashboard" fallback={<SkeletonLoader height="800px" className="my-12" />}>
+          <Suspense fallback={<SkeletonLoader height="800px" className="my-12" />}>
+            <TradingDashboard />
+          </Suspense>
+        </ChunkErrorBoundary>
+      </LazyScrollSection>
 
       {/* Animation Section */}
       <section className='w-full bg-surface/30 border-t border-white/5'>
@@ -124,13 +155,25 @@ export default function Home() {
             <p className='text-gray-400 text-sm md:text-lg font-parker'>{t('hero.chain_subtitle')}</p>
           </div>
           <MobileLazySection label="Supply Chain Animation" skeletonHeight="300px">
-            <SupplyChainAnimation />
+            <LazyScrollSection minHeight="300px">
+              <ChunkErrorBoundary componentName="SupplyChainAnimation" fallback={<SkeletonLoader height="300px" />}>
+                <Suspense fallback={<SkeletonLoader height="300px" />}>
+                  <SupplyChainAnimation />
+                </Suspense>
+              </ChunkErrorBoundary>
+            </LazyScrollSection>
           </MobileLazySection>
         </div>
       </section>
 
       {/* News & Updates */}
-      <NewsHighlight />
+      <LazyScrollSection minHeight="500px">
+        <ChunkErrorBoundary componentName="NewsHighlight" fallback={<SkeletonLoader height="500px" className="my-12" />}>
+          <Suspense fallback={<SkeletonLoader height="500px" className="my-12" />}>
+            <NewsHighlight />
+          </Suspense>
+        </ChunkErrorBoundary>
+      </LazyScrollSection>
 
       {/* Map Stats Section */}
       <section className='pt-4 md:pt-8 pb-12 md:pb-24 px-4 md:px-6 relative overflow-hidden bg-background'>
@@ -150,9 +193,22 @@ export default function Home() {
           </motion.div>
 
           <MobileLazySection label="Geography Map" skeletonHeight="400px">
-            <GeographyMap />
+            <LazyScrollSection minHeight="400px">
+              <ChunkErrorBoundary componentName="GeographyMap" fallback={<SkeletonLoader height="400px" />}>
+                <Suspense fallback={<SkeletonLoader height="400px" />}>
+                  <GeographyMap />
+                </Suspense>
+              </ChunkErrorBoundary>
+            </LazyScrollSection>
           </MobileLazySection>
-          <GlobalRegions />
+
+          <LazyScrollSection minHeight="200px">
+            <ChunkErrorBoundary componentName="GlobalRegions" fallback={<SkeletonLoader height="200px" className="mt-8" />}>
+              <Suspense fallback={<SkeletonLoader height="200px" className="mt-8" />}>
+                <GlobalRegions />
+              </Suspense>
+            </ChunkErrorBoundary>
+          </LazyScrollSection>
         </div>
       </section>
 
@@ -167,7 +223,13 @@ export default function Home() {
               {t('archive.scale_desc')}
             </p>
           </div>
-          <ContactForm />
+          <LazyScrollSection minHeight="500px">
+            <ChunkErrorBoundary componentName="ContactForm" fallback={<SkeletonLoader height="500px" />}>
+              <Suspense fallback={<SkeletonLoader height="500px" />}>
+                <ContactForm />
+              </Suspense>
+            </ChunkErrorBoundary>
+          </LazyScrollSection>
         </div>
       </section>
     </div>

@@ -21,19 +21,19 @@
   /* Font Face Placeholders - User to provide files */
   @font-face {
     font-family: 'Actioness';
-    /* src: local('Actioness'), url('/fonts/Actioness.woff2') format('woff2'); */
+    src: local('Actioness');
     font-display: swap;
   }
 
   @font-face {
     font-family: 'Parker';
-    /* src: local('Parker'), url('/fonts/Parker.woff2') format('woff2'); */
+    src: local('Parker');
     font-display: swap;
   }
 
   @font-face {
     font-family: 'Dayleen Sans Serif';
-    /* src: local('Dayleen Sans Serif'), url('/fonts/DayleenSansSerif.woff2') format('woff2'); */
+    src: local('Dayleen Sans Serif');
     font-display: swap;
   }
 

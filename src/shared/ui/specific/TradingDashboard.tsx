@@ -13,13 +13,17 @@ import {
     Plus
 } from 'lucide-react';
 import { useAuth } from '@/shared/providers/AuthContext';
-import PredictiveChart from './PredictiveChart';
-import EconomicCalendar from './EconomicCalendar';
-import BlockchainLedger from './BlockchainLedger';
-import ComplianceCenter from './ComplianceCenter';
-import DataRoom from './DataRoom';
-import AITradingSignals from './AITradingSignals';
 import MobileLazySection from './MobileLazySection';
+import { lazy, Suspense } from 'react';
+import SkeletonLoader from '@/shared/ui/common/SkeletonLoader';
+import ChunkErrorBoundary from '@/shared/ui/common/ChunkErrorBoundary';
+
+const PredictiveChart = lazy(() => import('./PredictiveChart'));
+const EconomicCalendar = lazy(() => import('./EconomicCalendar'));
+const BlockchainLedger = lazy(() => import('./BlockchainLedger'));
+const ComplianceCenter = lazy(() => import('./ComplianceCenter'));
+const DataRoom = lazy(() => import('./DataRoom'));
+const AITradingSignals = lazy(() => import('./AITradingSignals'));
 
 const mockTrades = [
     { id: 1, product: 'Diesel Euro-5', volume: '2,500 MT', status: 'In Transit', time: '2h ago', pnl: '+4.2%' },
@@ -52,12 +56,20 @@ export default function TradingDashboard() {
                 <div className='grid grid-cols-1 lg:grid-cols-3 gap-4 md:gap-8 mb-4 md:mb-8'>
                     <div className='lg:col-span-2 glass p-4 md:p-8 rounded-2xl md:rounded-3xl group transition-all'>
                         <MobileLazySection label='Predictive Chart' skeletonHeight='250px'>
-                            <PredictiveChart />
+                            <ChunkErrorBoundary componentName="Predictive Chart" fallback={<SkeletonLoader height="250px" />}>
+                                <Suspense fallback={<SkeletonLoader height="250px" />}>
+                                    <PredictiveChart />
+                                </Suspense>
+                            </ChunkErrorBoundary>
                         </MobileLazySection>
                     </div>
                     <div className='glass p-4 md:p-8 rounded-2xl md:rounded-3xl'>
                         <MobileLazySection label='Economic Calendar' skeletonHeight='200px'>
-                            <EconomicCalendar />
+                            <ChunkErrorBoundary componentName="Economic Calendar" fallback={<SkeletonLoader height="200px" />}>
+                                <Suspense fallback={<SkeletonLoader height="200px" />}>
+                                    <EconomicCalendar />
+                                </Suspense>
+                            </ChunkErrorBoundary>
                         </MobileLazySection>
                     </div>
                 </div>
@@ -67,7 +79,11 @@ export default function TradingDashboard() {
                     <div className='lg:col-span-2 space-y-8'>
                         <div className='grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6'>
                             <div className='glass p-4 md:p-8 rounded-2xl md:rounded-3xl group hover:border-primary/30 transition-all'>
-                                <AITradingSignals />
+                                <ChunkErrorBoundary componentName="Trading Signals" fallback={<SkeletonLoader height="150px" />}>
+                                    <Suspense fallback={<SkeletonLoader height="150px" />}>
+                                        <AITradingSignals />
+                                    </Suspense>
+                                </ChunkErrorBoundary>
                             </div>
 
                             <div className='glass p-4 md:p-8 rounded-2xl md:rounded-3xl group hover:border-primary/30 transition-all'>
@@ -148,8 +164,16 @@ export default function TradingDashboard() {
                         </div>
 
                         <div className='grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8'>
-                            <BlockchainLedger />
-                            <DataRoom />
+                            <ChunkErrorBoundary componentName="Blockchain Ledger" fallback={<SkeletonLoader height="300px" />}>
+                                <Suspense fallback={<SkeletonLoader height="300px" />}>
+                                    <BlockchainLedger />
+                                </Suspense>
+                            </ChunkErrorBoundary>
+                            <ChunkErrorBoundary componentName="Data Room" fallback={<SkeletonLoader height="300px" />}>
+                                <Suspense fallback={<SkeletonLoader height="300px" />}>
+                                    <DataRoom />
+                                </Suspense>
+                            </ChunkErrorBoundary>
                         </div>
                     </div>
 
@@ -188,7 +212,11 @@ export default function TradingDashboard() {
                             </div>
                         </div>
 
-                        <ComplianceCenter />
+                        <ChunkErrorBoundary componentName="Compliance Center" fallback={<SkeletonLoader height="250px" />}>
+                            <Suspense fallback={<SkeletonLoader height="250px" />}>
+                                <ComplianceCenter />
+                            </Suspense>
+                        </ChunkErrorBoundary>
 
                         <div className='glass-heavy p-4 md:p-8 rounded-2xl md:rounded-3xl border border-primary/20'>
                             <h3 className='text-xl font-bold text-white mb-6 font-actioness'>Trust Score</h3>

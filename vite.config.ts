@@ -15,4 +15,17 @@ export default defineConfig({
       '@': path.resolve(__dirname, './src'),
     },
   },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          vendor: ['react', 'react-dom', 'react-router-dom', 'react-helmet-async'],
+          ui: ['framer-motion', 'lucide-react', 'react-hook-form', '@hookform/resolvers', 'zod'],
+          supabase: ['@supabase/supabase-js'],
+          webgl: ['three', 'react-globe.gl'],
+          maps: ['leaflet', 'react-leaflet']
+        },
+      },
+    },
+  },
 });
