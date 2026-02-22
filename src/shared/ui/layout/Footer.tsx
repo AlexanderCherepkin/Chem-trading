@@ -31,7 +31,7 @@ export default function Footer() {
               </div>
               <span className="text-lg font-actioness text-white tracking-wider">CT</span>
             </Link>
-            <p className="text-xs text-gray-500 leading-relaxed mt-3 max-w-[200px] font-parker break-words">
+            <p className="text-xs text-gray-400 leading-relaxed mt-3 max-w-[200px] font-parker break-words">
               {t('footer.brand_desc')}
             </p>
             {/* Social Icons */}
@@ -45,7 +45,7 @@ export default function Footer() {
                   aria-label={label}
                   className="p-2 rounded-lg bg-white/5 hover:bg-primary/20 border border-white/5 hover:border-primary/30 transition-all group"
                 >
-                  <Icon className="w-3.5 h-3.5 text-gray-500 group-hover:text-primary transition-colors" />
+                  <Icon className="w-3.5 h-3.5 text-gray-400 group-hover:text-primary transition-colors" />
                 </a>
               ))}
             </div>
@@ -62,7 +62,7 @@ export default function Footer() {
                 { label: t('footer.products_bitumen'), to: '/products' },
               ].map(link => (
                 <li key={link.label}>
-                  <Link to={link.to} className="text-xs text-gray-500 hover:text-primary transition-colors font-parker break-words">
+                  <Link to={link.to} className="text-xs text-gray-400 hover:text-primary transition-colors font-parker break-words">
                     {link.label}
                   </Link>
                 </li>
@@ -81,7 +81,7 @@ export default function Footer() {
                 { label: t('footer.knowledge_link'), to: '/knowledge' },
               ].map(link => (
                 <li key={link.label}>
-                  <Link to={link.to} className="text-xs text-gray-500 hover:text-primary transition-colors font-parker break-words">
+                  <Link to={link.to} className="text-xs text-gray-400 hover:text-primary transition-colors font-parker break-words">
                     {link.label}
                   </Link>
                 </li>
@@ -100,7 +100,7 @@ export default function Footer() {
                 { label: t('footer.dao_link'), to: '/about' },
               ].map(link => (
                 <li key={link.label}>
-                  <Link to={link.to} className="text-xs text-gray-500 hover:text-primary transition-colors font-parker break-words">
+                  <Link to={link.to} className="text-xs text-gray-400 hover:text-primary transition-colors font-parker break-words">
                     {link.label}
                   </Link>
                 </li>
@@ -114,19 +114,19 @@ export default function Footer() {
             <ul className="space-y-3">
               <li className="flex items-start gap-2">
                 <MapPin className="w-3.5 h-3.5 text-gray-600 mt-0.5 shrink-0" />
-                <span className="text-xs text-gray-500 font-parker leading-relaxed break-words">
+                <span className="text-xs text-gray-400 font-parker leading-relaxed break-words">
                   {t('contact.moscow_addr')}
                 </span>
               </li>
               <li className="flex items-center gap-2">
                 <Mail className="w-3.5 h-3.5 text-gray-600 shrink-0" />
-                <a href="mailto:info@chem-trading.com" className="text-xs text-gray-500 hover:text-primary transition-colors font-parker break-all">
+                <a href="mailto:info@chem-trading.com" className="text-xs text-gray-400 hover:text-primary transition-colors font-parker break-all">
                   info@chem-trading.com
                 </a>
               </li>
               <li className="flex items-center gap-2">
                 <Phone className="w-3.5 h-3.5 text-gray-600 shrink-0" />
-                <a href="tel:+74951234567" className="text-xs text-gray-500 hover:text-primary transition-colors font-parker">
+                <a href="tel:+74951234567" className="text-xs text-gray-400 hover:text-primary transition-colors font-parker">
                   +7 (495) 123-45-67
                 </a>
               </li>
@@ -149,7 +149,7 @@ export default function Footer() {
             {/* Accessibility: Font Size Toggle */}
             <button
               onClick={cycleFontSize}
-              className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 hover:border-primary/30 text-gray-500 hover:text-white transition-all text-[10px] font-bold uppercase tracking-wider"
+              className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 hover:border-primary/30 text-gray-400 hover:text-white transition-all text-[10px] font-bold uppercase tracking-wider"
               title="Toggle font size"
             >
               <Type className="w-3 h-3" />

@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
-import { supabase } from '@/lib/supabase';
+import { getSupabase } from '@/lib/supabase';
 import type { NewsItem } from '@/shared/types/news';
 import { X } from 'lucide-react';
 
@@ -31,6 +31,7 @@ export default function NewsForm({ news, onClose, onSuccess }: NewsFormProps) {
     setSubmitError(null);
 
     try {
+      const supabase = await getSupabase();
       if (news?.id) {
         const { error } = await supabase
           .from('news')

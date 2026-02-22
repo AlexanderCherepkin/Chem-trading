@@ -1,7 +1,9 @@
 import { Outlet } from 'react-router-dom';
 import Header from './Header';
 import Footer from './Footer';
-import PersonalAIAssistant from '../specific/PersonalAIAssistant';
+import { lazy, Suspense } from 'react';
+
+const PersonalAIAssistant = lazy(() => import('../specific/PersonalAIAssistant'));
 
 export default function Layout() {
   return (
@@ -18,7 +20,9 @@ export default function Layout() {
       </main>
 
       <Footer />
-      <PersonalAIAssistant />
+      <Suspense fallback={null}>
+        <PersonalAIAssistant />
+      </Suspense>
     </div>
   );
 }

@@ -131,16 +131,16 @@
 
   .neon-text {
     text-shadow:
-      0 0 15px theme('colors.primary.DEFAULT'),
-      0 0 30px theme('colors.primary.DEFAULT'),
-      0 0 50px theme('colors.primary.DEFAULT');
+      0 0 15px theme('colors.primary'),
+      0 0 30px theme('colors.primary'),
+      0 0 50px theme('colors.primary');
   }
 
   .neon-text-lg {
     text-shadow:
-      0 0 20px theme('colors.primary.DEFAULT'),
-      0 0 40px theme('colors.primary.DEFAULT'),
-      0 0 80px theme('colors.primary.DEFAULT');
+      0 0 20px theme('colors.primary'),
+      0 0 40px theme('colors.primary'),
+      0 0 80px theme('colors.primary');
   }
 
   .neon-border {
@@ -157,5 +157,134 @@
 
   .safe-area-top {
     padding-top: env(safe-area-inset-top, 0px);
+  }
+
+  .animate-logo-pulse {
+    animation: logo-pulse 3s ease-in-out infinite;
+  }
+
+  .animate-logo-spin {
+    animation: spin 20s linear infinite;
+    transform-origin: 50px 55px;
+  }
+
+  .animate-logo-spin-reverse {
+    animation: spin-reverse 15s linear infinite;
+    transform-origin: 50px 55px;
+  }
+
+  .animate-logo-draw {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+    animation: logo-draw 2s ease-in-out forwards;
+  }
+
+  .animate-logo-draw-fast {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+    animation: logo-draw-fast 1.5s ease-in-out forwards;
+    animation-delay: 0.5s;
+  }
+
+  .animate-logo-flash {
+    animation: logo-flash 1.5s ease-in-out infinite;
+    transform-origin: 50px 55px;
+  }
+
+  .animate-fade-in-up {
+    animation: fade-in-up 0.8s ease-out forwards;
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+  }
+
+  .animate-zoom-in {
+    animation: zoom-in 0.5s ease-out forwards;
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+  }
+}
+
+@keyframes fade-in-up {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) translateZ(0);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) translateZ(0);
+  }
+}
+
+@keyframes zoom-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.8) translateZ(0);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1) translateZ(0);
+  }
+}
+
+@keyframes logo-pulse {
+
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.8;
+    transform: scale(1.1);
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spin-reverse {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes logo-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes logo-draw-fast {
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes logo-flash {
+
+  0%,
+  100% {
+    transform: scale(1);
+    fill: #ffffff;
+  }
+
+  50% {
+    transform: scale(1.5);
+    fill: #39FF14;
   }
 }

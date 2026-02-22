@@ -116,6 +116,7 @@ export default function PersonalAIAssistant() {
                 whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.9 }}
                 onClick={() => setIsOpen(true)}
+                aria-label="Open AI Assistant"
                 className='fixed bottom-4 right-4 md:bottom-8 md:right-24 z-50 w-14 h-14 md:w-16 md:h-16 rounded-full bg-primary text-background flex items-center justify-center shadow-[0_0_30px_rgba(57,255,20,0.4)] hover:shadow-primary/60 transition-shadow'
             >
                 <Bot size={28} className="md:hidden" />

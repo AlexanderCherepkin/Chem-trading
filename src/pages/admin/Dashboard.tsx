@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { supabase } from '@/lib/supabase';
+import { getSupabase } from '@/lib/supabase';
 import { Package, MessageSquare, TrendingUp } from 'lucide-react';
 import Loading from '@/shared/ui/Loading';
 import { Link } from 'react-router-dom';
@@ -17,6 +17,7 @@ export default function Dashboard() {
     const fetchStats = async () => {
       setLoading(true);
       try {
+        const supabase = await getSupabase();
         const [
           { count: productsCount },
           { count: requestsCount },

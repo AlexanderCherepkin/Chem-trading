@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { supabase } from '@/lib/supabase';
+import { getSupabase } from '@/lib/supabase';
 import { Trash2, MessageSquare, Clock, Building, Mail, Phone, Eye } from 'lucide-react';
 import Loading from '@/shared/ui/Loading';
 import clsx from 'clsx';
@@ -22,6 +22,7 @@ export default function Requests() {
 
   const fetchRequests = async () => {
     setLoading(true);
+    const supabase = await getSupabase();
     const { data, error } = await supabase
       .from('contact_requests')
       .select('*')
@@ -43,6 +44,7 @@ export default function Requests() {
     e.stopPropagation();
     if (!confirm('Are you sure you want to delete this request?')) return;
 
+    const supabase = await getSupabase();
     const { error } = await supabase.from('contact_requests').delete().eq('id', id);
 
     if (error) {
@@ -54,6 +56,7 @@ export default function Requests() {
   };
 
   const updateStatus = async (id: string, status: ContactRequest['status']) => {
+    const supabase = await getSupabase();
     const { error } = await supabase.from('contact_requests').update({ status }).eq('id', id);
 
     if (error) {

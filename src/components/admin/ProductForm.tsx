@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
-import { supabase } from '@/lib/supabase';
+import { getSupabase } from '@/lib/supabase';
 import type { Product } from '@/shared/types/product';
 import { X } from 'lucide-react';
 
@@ -31,6 +31,7 @@ export default function ProductForm({ product, onClose, onSuccess }: ProductForm
     setSubmitError(null);
 
     try {
+      const supabase = await getSupabase();
       if (product?.id) {
         // Update
         const { error } = await supabase

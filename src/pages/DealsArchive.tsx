@@ -27,7 +27,7 @@ const deals = [
         value: 'Premium',
         status: 'Realized',
         color: '#39FF14',
-        image: '/images/hero/logistics.png'
+        image: '/images/hero/logistics.webp'
     },
     {
         id: 'sg-002',
@@ -41,7 +41,7 @@ const deals = [
         value: 'High-Scale',
         status: 'Realized',
         color: '#3b82f6',
-        image: '/images/hero/ship_day.png'
+        image: '/images/hero/ship_day.webp'
     },
     {
         id: 'hs-003',
@@ -55,7 +55,7 @@ const deals = [
         value: 'Strategic',
         status: 'Realized',
         color: '#a855f7',
-        image: '/images/hero/rail.png'
+        image: '/images/hero/rail.webp'
     },
     {
         id: 'tk-004',
@@ -69,7 +69,7 @@ const deals = [
         value: 'Quality-First',
         status: 'Realized',
         color: '#f59e0b',
-        image: '/images/hero/tanks.png'
+        image: '/images/hero/tanks.webp'
     }
 ];
 

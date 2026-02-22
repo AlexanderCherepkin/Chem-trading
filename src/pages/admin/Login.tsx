@@ -1,15 +1,18 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { supabase } from '@/lib/supabase';
+import { getSupabase } from '@/lib/supabase';
 import { useAuth } from '@/shared/providers/AuthContext';
 
 export default function Login() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
-  const [loading, setLoading] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const navigate = useNavigate();
-  const { user } = useAuth();
+  const { user, loading: authLoading } = useAuth();
+
+  // If still checking session, don't redirect yet
+  if (authLoading) return null;
 
   if (user) {
     navigate('/admin');
@@ -18,9 +21,10 @@ export default function Login() {
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    setLoading(true);
+    setIsSubmitting(true);
     setError(null);
 
+    const supabase = await getSupabase();
     const { error } = await supabase.auth.signInWithPassword({
       email,
       password,
@@ -28,7 +32,7 @@ export default function Login() {
 
     if (error) {
       setError(error.message);
-      setLoading(false);
+      setIsSubmitting(false);
     } else {
       // AuthProvider will pick up the session change
       navigate('/admin');
@@ -70,10 +74,10 @@ export default function Login() {
 
           <button
             type='submit'
-            disabled={loading}
+            disabled={isSubmitting}
             className='w-full bg-neon-green text-black font-bold py-3 rounded-lg hover:bg-neon-green/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed'
           >
-            {loading ? 'Authenticating...' : 'Enter Console'}
+            {isSubmitting ? 'Authenticating...' : 'Enter Console'}
           </button>
         </form>
       </div>

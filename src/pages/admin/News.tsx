@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { supabase } from '@/lib/supabase';
+import { getSupabase } from '@/lib/supabase';
 import type { NewsItem } from '@/shared/types/news';
 import NewsForm from '@/components/admin/NewsForm';
 import { Edit, Trash2, Plus, Calendar } from 'lucide-react';
@@ -13,6 +13,7 @@ export default function News() {
 
   const fetchNews = async () => {
     setLoading(true);
+    const supabase = await getSupabase();
     const { data, error } = await supabase
       .from('news')
       .select('*')
@@ -33,6 +34,7 @@ export default function News() {
   const handleDelete = async (id: string) => {
     if (!confirm('Are you sure you want to delete this news article?')) return;
 
+    const supabase = await getSupabase();
     const { error } = await supabase.from('news').delete().eq('id', id);
 
     if (error) {

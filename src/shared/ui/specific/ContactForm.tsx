@@ -6,7 +6,7 @@ import { z } from 'zod';
 import { Send, CheckCircle, AlertCircle } from 'lucide-react';
 import clsx from 'clsx';
 import { motion, AnimatePresence } from 'framer-motion';
-import { supabase } from '@/lib/supabase';
+import { getSupabase } from '@/lib/supabase';
 
 const contactSchema = z.object({
     from_name: z.string().min(2, 'Name is required'),
@@ -37,6 +37,7 @@ export default function ContactForm({ id }: { id?: string }) {
 
         // 1. Save to Supabase (Backup)
         try {
+            const supabase = await getSupabase();
             const { error: dbError } = await supabase.from('contact_requests').insert([
                 {
                     from_name: data.from_name,

@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 import { Package, Smartphone, Settings, Cpu, FlaskConical, Box, ClipboardList, ShieldCheck } from 'lucide-react';
 import { useLocation } from 'react-router-dom';
 import { useScroll, useTransform } from 'framer-motion';
-import { supabase } from '@/lib/supabase';
+import { getSupabase } from '@/lib/supabase';
 import type { Product } from '@/shared/types/product';
 import Loading from '@/shared/ui/Loading';
 import ARPreview from '@/shared/ui/specific/ARPreview';
@@ -67,6 +67,7 @@ export default function Products() {
   useEffect(() => {
     const fetchData = async () => {
       setLoading(true);
+      const supabase = await getSupabase();
       const { data, error } = await supabase
         .from('products')
         .select('*')
@@ -134,7 +135,7 @@ export default function Products() {
                 category_en: i18n.t('products.lpg.title', { lng: 'en' }),
                 specs: i18n.t('products.lpg.items.propane_specs', { lng: 'ru', returnObjects: true }) as any,
                 specs_en: i18n.t('products.lpg.items.propane_specs', { lng: 'en', returnObjects: true }) as any,
-                image_url: '/images/hero/tanks.png',
+                image_url: '/images/hero/tanks.webp',
                 created_at: new Date().toISOString()
               },
               {

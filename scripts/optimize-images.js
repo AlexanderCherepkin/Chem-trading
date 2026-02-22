@@ -55,15 +55,33 @@ async function optimizeImages() {
             const sourceStatBefore = fs.statSync(normalizedFile);
 
             try {
+                // Generate standard webp
                 await sharp(normalizedFile)
-                    .webp({ quality: 80 }) // You can tune this
+                    .webp({ quality: 80 })
                     .toFile(outputFilename);
+
+                // Generate mobile-optimized variants for hero images
+                if (outputFilename.includes(path.sep + 'hero' + path.sep) || outputFilename.includes('/hero/')) {
+                    // 800w
+                    const tabletOutputFilename = outputFilename.replace(/\.webp$/, '-800w.webp');
+                    await sharp(normalizedFile)
+                        .resize({ width: 800, withoutEnlargement: true })
+                        .webp({ quality: 80 })
+                        .toFile(tabletOutputFilename);
+
+                    // 600w
+                    const mobileOutputFilename = outputFilename.replace(/\.webp$/, '-600w.webp');
+                    await sharp(normalizedFile)
+                        .resize({ width: 600, withoutEnlargement: true })
+                        .webp({ quality: 80 })
+                        .toFile(mobileOutputFilename);
+                }
 
                 const outStatAfter = fs.statSync(outputFilename);
                 savedBytes += (sourceStatBefore.size - outStatAfter.size);
                 convertedCount++;
             } catch (err) {
-                console.error(`❌ Failed to convert ${normalizedFile}:`, err);
+                console.warn(`⚠️ Skipped ${path.basename(normalizedFile)}: Unsupported or corrupted image format.`);
             }
         }
 

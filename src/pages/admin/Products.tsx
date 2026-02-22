@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { supabase } from '@/lib/supabase';
+import { getSupabase } from '@/lib/supabase';
 import type { Product } from '@/shared/types/product';
 import ProductForm from '@/components/admin/ProductForm';
 import { Edit, Trash2, Plus } from 'lucide-react';
@@ -13,6 +13,7 @@ export default function Products() {
 
   const fetchProducts = async () => {
     setLoading(true);
+    const supabase = await getSupabase();
     const { data, error } = await supabase
       .from('products')
       .select('*')
@@ -33,6 +34,7 @@ export default function Products() {
   const handleDelete = async (id: string) => {
     if (!confirm('Are you sure you want to delete this product?')) return;
 
+    const supabase = await getSupabase();
     const { error } = await supabase.from('products').delete().eq('id', id);
 
     if (error) {

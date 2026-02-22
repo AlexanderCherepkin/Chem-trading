@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
-import { supabase } from '@/lib/supabase';
+import { getSupabase } from '@/lib/supabase';
 import { fetchExternalNews } from '@/shared/api/newsApi';
 import { enrichNewsItem } from '@/shared/lib/intelligence';
 import type { NewsItem } from '@/shared/types/news';
@@ -120,6 +120,7 @@ export function useNews() {
             let combinedNews: NewsItem[] = [];
 
             // 1. Try fetching from Supabase
+            const supabase = await getSupabase();
             const { data: supabaseData, error: supabaseError } = await supabase
                 .from('news')
                 .select('*')

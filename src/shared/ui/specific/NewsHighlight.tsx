@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { Calendar, ArrowRight } from 'lucide-react';
-import { supabase } from '@/lib/supabase';
+import { getSupabase } from '@/lib/supabase';
 import type { NewsItem } from '@/shared/types/news';
 import { Link } from 'react-router-dom';
 
@@ -14,6 +14,7 @@ export default function NewsHighlight() {
     useEffect(() => {
         const fetchNews = async () => {
             try {
+                const supabase = await getSupabase();
                 const { data, error } = await supabase
                     .from('news')
                     .select('*')

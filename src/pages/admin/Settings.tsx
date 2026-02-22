@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { supabase } from '@/lib/supabase';
+import { getSupabase } from '@/lib/supabase';
 import type { SiteSetting } from '@/shared/types/settings';
 import { Save, RefreshCw } from 'lucide-react';
 import Loading from '@/shared/ui/Loading';
@@ -12,6 +12,7 @@ export default function Settings() {
 
   const fetchSettings = async () => {
     setLoading(true);
+    const supabase = await getSupabase();
     const { data, error } = await supabase
       .from('site_settings')
       .select('*')
@@ -37,6 +38,7 @@ export default function Settings() {
     setSaving(true);
     setMessage(null);
     try {
+      const supabase = await getSupabase();
       for (const setting of settings) {
         const { error } = await supabase
           .from('site_settings')

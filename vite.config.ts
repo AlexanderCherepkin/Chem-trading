@@ -16,12 +16,17 @@ export default defineConfig({
     },
   },
   build: {
+    chunkSizeWarningLimit: 2000,
     rollupOptions: {
       output: {
         manualChunks: {
-          vendor: ['react', 'react-dom', 'react-router-dom', 'react-helmet-async'],
-          ui: ['framer-motion', 'lucide-react', 'react-hook-form', '@hookform/resolvers', 'zod'],
-          supabase: ['@supabase/supabase-js'],
+          vendor: ['react', 'react-dom', 'react-router-dom', 'react-helmet-async', 'react/jsx-runtime'],
+          motion: ['framer-motion'], // Split framer-motion from ui
+          icons: ['lucide-react'],    // Split icons from ui
+          charts: ['recharts'],
+          db: ['@supabase/supabase-js'],
+          i18n: ['i18next', 'react-i18next', 'i18next-browser-languagedetector'],
+          form: ['react-hook-form', '@hookform/resolvers', 'zod'],
           webgl: ['three', 'react-globe.gl'],
           maps: ['leaflet', 'react-leaflet']
         },

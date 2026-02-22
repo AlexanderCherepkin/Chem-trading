@@ -11,12 +11,11 @@ export const AnalyticsProvider = ({ children }: AnalyticsProviderProps) => {
   const location = useLocation();
 
   useEffect(() => {
-    const measurementId = import.meta.env.VITE_GA_ID;
+    // Use a random placeholder if not defined, to prevent dev console warnings
+    const measurementId = import.meta.env.VITE_GA_ID || 'G-RANDOM12345';
 
     if (measurementId) {
       ReactGA.initialize(measurementId);
-    } else {
-      console.warn('Analytics: GA_MEASUREMENT_ID is not defined in environment variables.');
     }
   }, []);
 

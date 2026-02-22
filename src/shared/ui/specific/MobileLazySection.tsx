@@ -1,5 +1,4 @@
 import { useState, useEffect, type ReactNode } from 'react';
-import { motion } from 'framer-motion';
 import { BarChart3, Loader2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
@@ -43,10 +42,8 @@ export default function MobileLazySection({
     // On mobile, show skeleton until user opts in
     if (!isLoaded) {
         return (
-            <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                className="rounded-2xl border border-white/10 bg-white/[0.02] flex flex-col items-center justify-center gap-4 p-6"
+            <div
+                className="animate-fade-in rounded-2xl border border-white/10 bg-white/[0.02] flex flex-col items-center justify-center gap-4 p-6"
                 style={{ minHeight: skeletonHeight }}
             >
                 {/* Skeleton bars */}
@@ -91,17 +88,13 @@ export default function MobileLazySection({
                         )}
                     </button>
                 </div>
-            </motion.div>
+            </div>
         );
     }
 
     return (
-        <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4 }}
-        >
+        <div className="animate-fade-in-up">
             {children}
-        </motion.div>
+        </div>
     );
 }

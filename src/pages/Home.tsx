@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
+import clsx from 'clsx';
 import { lazy, Suspense } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '@/shared/providers/AuthContext';
@@ -15,26 +15,37 @@ const ProductHighlight = lazy(() => import('@/shared/ui/specific/ProductHighligh
 const NewsHighlight = lazy(() => import('@/shared/ui/specific/NewsHighlight'));
 const TrustMarquee = lazy(() => import('@/shared/ui/specific/TrustMarquee'));
 const TradingDashboard = lazy(() => import('@/shared/ui/specific/TradingDashboard'));
-import ContactForm from '@/shared/ui/specific/ContactForm';
+const ContactForm = lazy(() => import('@/shared/ui/specific/ContactForm'));
 import MobileLazySection from '@/shared/ui/specific/MobileLazySection';
 import LazyScrollSection from '@/shared/ui/common/LazyScrollSection';
 
 import SEO from '@/components/seo/SEO';
 
 const bgImages = [
-  '/images/hero/logistics.png',
-  '/images/hero/ship_day.png',
-  '/images/hero/rail.png',
-  '/images/hero/rail_day.png',
-  '/images/hero/tanks.png',
-  '/images/hero/control_room.png',
-  '/images/hero/lab_bright.png',
-  '/images/hero/globe.png',
+  '/images/hero/logistics.webp',
+  '/images/hero/ship_day.webp',
+  '/images/hero/rail.webp',
+  '/images/hero/rail_day.webp',
+  '/images/hero/tanks.webp',
+  '/images/hero/control_room.webp',
+  '/images/hero/lab_bright.webp',
+  '/images/hero/globe.webp',
 ];
 
 export default function Home() {
   const { t } = useTranslation();
-  const { user } = useAuth();
+  const { user, loading } = useAuth();
+
+  // Predict if user is logged in using localStorage to prevent showing a Skeleton 
+  // (and causing CLS) to guest users who will never see the welcome badge.
+  const [likelyAuthenticated] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    try {
+      return Object.keys(localStorage).some((k) => k.startsWith('sb-') && k.endsWith('-auth-token'));
+    } catch {
+      return false;
+    }
+  });
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
   useEffect(() => {
@@ -51,51 +62,56 @@ export default function Home() {
 
       {/* Hero Section */}
       <section className='relative h-[70vh] md:h-[90vh] flex items-center justify-center px-4 md:px-6 overflow-hidden'>
-        {/* Background Slider */}
+        {/* Background Slider — only render current, previous, and next slides */}
         <div className='absolute inset-0 z-0'>
-          <AnimatePresence mode='popLayout'>
-            <motion.picture
-              key={currentImageIndex}
-              initial={{ opacity: 0, scale: 1.1 }}
-              animate={{ opacity: 1, scale: 1.25 }}
-              exit={{ opacity: 0 }}
-              transition={{
-                opacity: { duration: 1.5, ease: 'easeInOut' },
-                scale: { duration: 7, ease: 'linear' },
-              }}
-              className='absolute inset-0 w-full h-full object-cover block'
-            >
-              <source srcSet={bgImages[currentImageIndex].replace(/\.(png|jpe?g)$/i, '.webp')} type="image/webp" />
-              <img
-                src={bgImages[currentImageIndex]}
-                alt='Hero Background'
-                className='w-full h-full object-cover block'
-                fetchPriority={currentImageIndex === 0 ? 'high' : 'auto'}
-              />
-            </motion.picture>
-          </AnimatePresence>
+          {bgImages.map((src, index) => {
+            const isActive = index === currentImageIndex;
+            const isPrev = index === (currentImageIndex - 1 + bgImages.length) % bgImages.length;
+            const isNext = index === (currentImageIndex + 1) % bgImages.length;
+            // Only mount current, previous and next slides to prevent loading all 8 images
+            if (!isActive && !isPrev && !isNext) return null;
+            return (
+              <div
+                key={src}
+                className={clsx(
+                  'absolute inset-0 w-full h-full transition-opacity duration-[1500ms] ease-in-out',
+                  isActive ? 'opacity-100 z-10' : 'opacity-0 z-0'
+                )}
+              >
+                <img
+                  src={src}
+                  srcSet={`${src.replace('.webp', '-600w.webp')} 600w, ${src.replace('.webp', '-800w.webp')} 800w, ${src} 1024w`}
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 100vw, 100vw"
+                  alt='Hero Background'
+                  className='w-full h-full object-cover block will-change-[transform,opacity]'
+                  style={{
+                    transform: isActive ? 'scale(1.25) translateZ(0)' : 'scale(1.1) translateZ(0)',
+                    transition: isActive ? 'transform 7s linear' : 'transform 0s linear 1.5s',
+                    backfaceVisibility: 'hidden',
+                  }}
+                  fetchPriority={isActive ? 'high' : 'low'}
+                  decoding={isActive ? 'sync' : 'async'}
+                  loading={isActive ? 'eager' : 'lazy'}
+                />
+              </div>
+            );
+          })}
           {/* Overlay for text readability */}
           <div className='absolute inset-0 bg-background/20 bg-gradient-to-t from-background via-background/40 to-transparent' />
           <div className='absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-primary/5 via-transparent to-transparent opacity-50' />
         </div>
 
         <div className='relative z-10 max-w-6xl w-full text-center'>
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-          >
-            {user && (
-              <motion.div
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={{ opacity: 1, scale: 1 }}
-                className='inline-block mb-4 md:mb-6 px-3 md:px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 backdrop-blur-md'
-              >
+          <div className='animate-fade-in-up'>
+            {loading && likelyAuthenticated ? (
+              <div className='inline-block mb-4 md:mb-6 w-48 h-8 rounded-full bg-white/5 border border-white/10 backdrop-blur-md animate-pulse' />
+            ) : user ? (
+              <div className='animate-zoom-in inline-block mb-4 md:mb-6 px-3 md:px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 backdrop-blur-md'>
                 <span className='text-[10px] md:text-xs font-bold text-primary uppercase tracking-widest'>
                   {t('common.welcomeBack')}, {user.user_metadata?.full_name || user.email}
                 </span>
-              </motion.div>
-            )}
+              </div>
+            ) : null}
             <h1 className='text-4xl md:text-5xl lg:text-8xl font-actioness font-bold uppercase tracking-tight leading-[0.9] neon-text-lg text-white text-center mb-6 md:mb-12'>
               {t('hero.title')}
             </h1>
@@ -118,7 +134,7 @@ export default function Home() {
                 {t('common.readMore')}
               </Link>
             </div>
-          </motion.div>
+          </div>
         </div>
       </section>
 
@@ -178,19 +194,14 @@ export default function Home() {
       {/* Map Stats Section */}
       <section className='pt-4 md:pt-8 pb-12 md:pb-24 px-4 md:px-6 relative overflow-hidden bg-background'>
         <div className='container mx-auto'>
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className='mb-10 md:mb-20 text-center max-w-3xl mx-auto'
-          >
+          <div className='mb-10 md:mb-20 text-center max-w-3xl mx-auto'>
             <h2 className='text-2xl md:text-4xl lg:text-6xl font-bold mb-4 md:mb-6 text-white font-actioness uppercase tracking-tight'>
               {t('dashboard.infrastructure_title')}
             </h2>
             <p className='text-gray-400 text-base md:text-xl leading-relaxed font-parker'>
               {t('dashboard.infrastructure_subtitle')}
             </p>
-          </motion.div>
+          </div>
 
           <MobileLazySection label="Geography Map" skeletonHeight="400px">
             <LazyScrollSection minHeight="400px">

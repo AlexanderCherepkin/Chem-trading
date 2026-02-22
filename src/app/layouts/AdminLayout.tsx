@@ -1,5 +1,6 @@
 import { Outlet, Navigate, Link } from 'react-router-dom';
 import { useAuth } from '@/shared/providers/AuthContext';
+import Loading from '@/shared/ui/Loading';
 import {
   LogOut,
   LayoutDashboard,
@@ -10,7 +11,11 @@ import {
 } from 'lucide-react';
 
 export default function AdminLayout() {
-  const { user, signOut } = useAuth();
+  const { user, signOut, loading } = useAuth();
+
+  if (loading) {
+    return <Loading />;
+  }
 
   if (!user) {
     return <Navigate to='/admin/login' replace />;

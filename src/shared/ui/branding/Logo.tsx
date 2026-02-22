@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+
 
 interface LogoProps {
     className?: string;
@@ -16,61 +16,53 @@ export default function Logo({ className = 'w-full h-full', showText = true }: L
                 overflow="visible"
             >
                 {/* Glow Background Pulse */}
-                <motion.circle
+                <circle
                     cx='50'
                     cy='50'
                     r='40'
-                    className='fill-primary/10 blur-2xl'
-                    animate={{ opacity: [0.5, 0.8, 0.5], scale: [1, 1.1, 1] }}
-                    transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
+                    className='fill-primary/10 blur-2xl animate-logo-pulse'
                 />
 
                 {/* --- ICON PART (Scaled Down & Rotating) --- */}
                 <g transform="translate(50, 55) scale(0.85) translate(-50, -55)"> {/* Scale down icon around its center */}
 
                     {/* Rotating Outer Ring */}
-                    <motion.g animate={{ rotate: 360 }} transition={{ duration: 20, repeat: Infinity, ease: "linear" }}>
+                    <g className="animate-logo-spin">
                         <circle cx="50" cy="55" r="50" stroke="rgba(255,255,255,0.1)" strokeWidth="1" strokeDasharray="5 5" />
                         <circle cx="50" cy="55" r="50" stroke="#39FF14" strokeWidth="1" strokeDasharray="20 100" strokeOpacity="0.5" />
-                    </motion.g>
+                    </g>
 
                     {/* Reverse Rotating Inner Ring */}
-                    <motion.g animate={{ rotate: -360 }} transition={{ duration: 15, repeat: Infinity, ease: "linear" }}>
+                    <g className="animate-logo-spin-reverse">
                         <path d="M50 15 A40 40 0 0 1 90 55" stroke="#39FF14" strokeWidth="2" strokeLinecap="round" />
                         <path d="M50 95 A40 40 0 0 1 10 55" stroke="#39FF14" strokeWidth="2" strokeLinecap="round" />
-                    </motion.g>
+                    </g>
 
                     {/* Hexagon Shape */}
-                    <motion.path
-                        d='M50 10 L88.9 32.5 V77.5 L50 100 L11.1 77.5 V32.5 Z' // Centered vertically around roughly 55
+                    <path
+                        d='M50 10 L88.9 32.5 V77.5 L50 100 L11.1 77.5 V32.5 Z'
                         stroke='currentColor'
                         strokeWidth='3'
                         strokeLinecap='round'
                         strokeLinejoin='round'
-                        className='text-white'
-                        initial={{ pathLength: 0 }}
-                        animate={{ pathLength: 1 }}
-                        transition={{ duration: 2, ease: 'easeInOut' }}
+                        className='text-white animate-logo-draw'
                     />
 
                     {/* Core Network Pulse */}
-                    <motion.path
+                    <path
                         d='M50 55 L50 20 M50 55 L80 72.5 M50 55 L20 72.5'
                         stroke='#39FF14'
                         strokeWidth='3'
-                        initial={{ pathLength: 0, opacity: 0 }}
-                        animate={{ pathLength: 1, opacity: 1 }}
-                        transition={{ duration: 1.5, delay: 0.5 }}
+                        className="animate-logo-draw-fast"
+                        style={{ opacity: 0 }}
                     />
 
                     {/* Center Core Flash */}
-                    <motion.circle
+                    <circle
                         cx='50'
                         cy='55'
                         r='5'
-                        className='fill-white'
-                        animate={{ scale: [1, 1.5, 1], fill: ['#ffffff', '#39FF14', '#ffffff'] }}
-                        transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+                        className='fill-white animate-logo-flash'
                     />
                 </g>
 
