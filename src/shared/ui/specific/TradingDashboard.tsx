@@ -19,6 +19,7 @@ import BlockchainLedger from './BlockchainLedger';
 import ComplianceCenter from './ComplianceCenter';
 import DataRoom from './DataRoom';
 import AITradingSignals from './AITradingSignals';
+import MobileLazySection from './MobileLazySection';
 
 const mockTrades = [
     { id: 1, product: 'Diesel Euro-5', volume: '2,500 MT', status: 'In Transit', time: '2h ago', pnl: '+4.2%' },
@@ -39,7 +40,7 @@ export default function TradingDashboard() {
     if (!user) return null;
 
     return (
-        <section className='py-24 px-6 bg-surface/10 border-y border-white/5'>
+        <section className='py-12 px-4 md:py-24 md:px-6 bg-surface/10 border-y border-white/5'>
             <div className='container mx-auto'>
                 <div className='mb-12'>
                     <h2 className='text-3xl md:text-5xl font-bold text-white mb-4 font-actioness uppercase tracking-tight'>
@@ -48,24 +49,28 @@ export default function TradingDashboard() {
                     <p className='text-gray-400 font-parker'>{t('dashboard.description')}</p>
                 </div>
 
-                <div className='grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8'>
-                    <div className='lg:col-span-2 glass p-8 rounded-3xl group transition-all'>
-                        <PredictiveChart />
+                <div className='grid grid-cols-1 lg:grid-cols-3 gap-4 md:gap-8 mb-4 md:mb-8'>
+                    <div className='lg:col-span-2 glass p-4 md:p-8 rounded-2xl md:rounded-3xl group transition-all'>
+                        <MobileLazySection label='Predictive Chart' skeletonHeight='250px'>
+                            <PredictiveChart />
+                        </MobileLazySection>
                     </div>
-                    <div className='glass p-8 rounded-3xl'>
-                        <EconomicCalendar />
+                    <div className='glass p-4 md:p-8 rounded-2xl md:rounded-3xl'>
+                        <MobileLazySection label='Economic Calendar' skeletonHeight='200px'>
+                            <EconomicCalendar />
+                        </MobileLazySection>
                     </div>
                 </div>
 
-                <div className='grid grid-cols-1 lg:grid-cols-3 gap-8'>
+                <div className='grid grid-cols-1 lg:grid-cols-3 gap-4 md:gap-8'>
                     {/* Left Column: Market Intelligence */}
                     <div className='lg:col-span-2 space-y-8'>
-                        <div className='grid grid-cols-1 md:grid-cols-2 gap-6'>
-                            <div className='glass p-8 rounded-3xl group hover:border-primary/30 transition-all'>
+                        <div className='grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6'>
+                            <div className='glass p-4 md:p-8 rounded-2xl md:rounded-3xl group hover:border-primary/30 transition-all'>
                                 <AITradingSignals />
                             </div>
 
-                            <div className='glass p-8 rounded-3xl group hover:border-primary/30 transition-all'>
+                            <div className='glass p-4 md:p-8 rounded-2xl md:rounded-3xl group hover:border-primary/30 transition-all'>
                                 <div className='flex items-center justify-between mb-6'>
                                     <div className='p-3 rounded-2xl bg-blue-500/10 text-blue-500'>
                                         <Globe size={24} />
@@ -87,7 +92,7 @@ export default function TradingDashboard() {
                             </div>
                         </div>
 
-                        <div className='glass p-8 rounded-3xl'>
+                        <div className='glass p-4 md:p-8 rounded-2xl md:rounded-3xl'>
                             <div className='flex items-center justify-between mb-8'>
                                 <div className='flex items-center gap-3'>
                                     <div className='p-2 rounded-xl bg-primary/10 text-primary'>
@@ -142,7 +147,7 @@ export default function TradingDashboard() {
                             </div>
                         </div>
 
-                        <div className='grid grid-cols-1 md:grid-cols-2 gap-8'>
+                        <div className='grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8'>
                             <BlockchainLedger />
                             <DataRoom />
                         </div>
@@ -150,7 +155,7 @@ export default function TradingDashboard() {
 
                     {/* Right Column: User Quick Access & KPIs */}
                     <div className='space-y-8'>
-                        <div className='glass p-8 rounded-3xl'>
+                        <div className='glass p-4 md:p-8 rounded-2xl md:rounded-3xl'>
                             <div className='flex items-center justify-between mb-6'>
                                 <h3 className='text-xl font-bold text-white font-actioness'>Watchlist</h3>
                                 <div className='flex items-center gap-1'>
@@ -185,7 +190,7 @@ export default function TradingDashboard() {
 
                         <ComplianceCenter />
 
-                        <div className='glass-heavy p-8 rounded-3xl border border-primary/20'>
+                        <div className='glass-heavy p-4 md:p-8 rounded-2xl md:rounded-3xl border border-primary/20'>
                             <h3 className='text-xl font-bold text-white mb-6 font-actioness'>Trust Score</h3>
                             <div className='flex flex-col items-center py-6'>
                                 <div className='relative w-32 h-32 flex items-center justify-center'>
@@ -212,7 +217,7 @@ export default function TradingDashboard() {
                             </div>
                         </div>
 
-                        <div className='glass p-8 rounded-3xl'>
+                        <div className='glass p-4 md:p-8 rounded-2xl md:rounded-3xl'>
                             <h3 className='text-xl font-bold text-white mb-6 font-actioness'>Smart Actions</h3>
                             <div className='space-y-3 font-parker'>
                                 <button className='w-full p-4 rounded-2xl bg-primary text-background font-black uppercase tracking-widest text-xs hover:bg-white transition-all'>

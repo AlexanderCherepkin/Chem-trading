@@ -215,7 +215,7 @@ export default function Activities() {
       {/* Hero Section */}
       <motion.section
         onViewportEnter={() => setActiveSection('hero')}
-        className='relative pt-[150px] pb-20 px-6'
+        className='relative pt-[100px] md:pt-[150px] pb-12 md:pb-20 px-4 md:px-6'
       >
         <div className='container mx-auto max-w-6xl'>
           <Badge>{t('activities.badge')}</Badge>
@@ -225,7 +225,7 @@ export default function Activities() {
               <motion.h1
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
-                className='text-5xl md:text-8xl font-black text-white leading-none tracking-tighter mb-8 uppercase'
+                className='text-3xl md:text-5xl lg:text-8xl font-black text-white leading-none tracking-tighter mb-6 md:mb-8 uppercase'
               >
                 {t('activities.title')}<span className='text-primary'>.</span>
               </motion.h1>
@@ -233,7 +233,7 @@ export default function Activities() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.2 }}
-                className='text-xl text-gray-400 max-w-2xl font-parker leading-relaxed'
+                className='text-base md:text-xl text-gray-400 max-w-2xl font-parker leading-relaxed'
               >
                 {t('activities.subtitle')}
               </motion.p>
@@ -250,10 +250,10 @@ export default function Activities() {
       {/* Trading Sectors - 3D Cards */}
       <motion.section
         onViewportEnter={() => setActiveSection('sectors')}
-        className='pt-20 pb-[100px] px-6'
+        className='pt-12 md:pt-20 pb-12 md:pb-[100px] px-4 md:px-6'
       >
         <div className='container mx-auto max-w-6xl'>
-          <div className='grid grid-cols-1 md:grid-cols-3 gap-8'>
+          <div className='grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-8'>
             {sectors.map((sector, idx) => (
               <motion.div
                 key={sector.id}
@@ -263,7 +263,7 @@ export default function Activities() {
                 viewport={{ once: true }}
               >
                 <TiltCard className="h-full">
-                  <div className='glass-heavy p-8 rounded-[40px] border-white/5 flex flex-col h-full group hover:border-primary/20 transition-colors duration-500'>
+                  <div className='glass-heavy p-4 md:p-8 rounded-[24px] md:rounded-[40px] border-white/5 flex flex-col h-full group hover:border-primary/20 transition-colors duration-500'>
                     <div className="flex justify-between items-start mb-8">
                       <div className='w-14 h-14 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-primary group-hover:scale-110 group-hover:bg-primary group-hover:text-background transition-all duration-500'>
                         <sector.icon size={28} />
@@ -334,9 +334,9 @@ export default function Activities() {
       {/* Strategic Globe Section */}
       <motion.section
         onViewportEnter={() => setActiveSection('globe')}
-        className='pt-0 pb-[100px] relative text-center'
+        className='pt-0 pb-12 md:pb-[100px] relative text-center'
       >
-        <div className='container mx-auto px-6 relative z-10'>
+        <div className='container mx-auto px-4 md:px-6 relative z-10'>
           <div className='max-w-4xl mx-auto text-center mb-16'>
             <motion.h2
               initial={{ opacity: 0, scale: 0.9 }}
@@ -350,11 +350,11 @@ export default function Activities() {
             </p>
           </div>
 
-          <div className='h-[600px] w-full rounded-[60px] overflow-hidden border border-white/5 glass-heavy relative'>
+          <div className='h-[350px] md:h-[600px] w-full rounded-[24px] md:rounded-[60px] overflow-hidden border border-white/5 glass-heavy relative'>
             <Globe3D />
 
             {/* Map Overlay Filters */}
-            <div className="absolute top-8 left-8 flex flex-col gap-4">
+            <div className="absolute top-4 left-4 md:top-8 md:left-8 flex flex-col gap-2 md:gap-4">
               {['All', 'Oil', 'LPG', 'Chem'].map((filter) => (
                 <button key={filter} className="px-4 py-2 rounded-xl glass-heavy border border-white/5 text-[10px] font-black text-white/50 uppercase tracking-widest hover:text-primary hover:border-primary/40 transition-all text-left flex items-center gap-3">
                   <div className={`w-1.5 h-1.5 rounded-full ${filter === 'All' ? 'bg-primary' : 'bg-white/20'}`} />
@@ -369,14 +369,14 @@ export default function Activities() {
       {/* Field Operations Feed (Video) */}
       <motion.section
         onViewportEnter={() => setActiveSection('ops')}
-        className='pt-0 pb-[100px] bg-black/50'
+        className='pt-0 pb-12 md:pb-[100px] bg-black/50'
       >
-        <div className='container mx-auto px-6'>
+        <div className='container mx-auto px-4 md:px-6'>
           <div className='flex flex-col lg:flex-row gap-12'>
             <div className='lg:w-1/3'>
               <div className='sticky top-32'>
                 <Badge>{t('activities.fieldOps.sysLink')}</Badge>
-                <h2 className='text-4xl md:text-6xl font-black text-white mb-8 uppercase tracking-tighter leading-none font-actioness'>
+                <h2 className='text-2xl md:text-4xl lg:text-6xl font-black text-white mb-6 md:mb-8 uppercase tracking-tighter leading-none font-actioness'>
                   {t('activities.fieldOps.title')}
                 </h2>
 
@@ -416,7 +416,7 @@ export default function Activities() {
             </div>
 
             <div className='lg:w-2/3'>
-              <div className='relative aspect-video rounded-[40px] overflow-hidden border border-white/5 bg-black'>
+              <div className='relative aspect-video rounded-[24px] md:rounded-[40px] overflow-hidden border border-white/5 bg-black'>
                 <video
                   autoPlay
                   muted
@@ -430,7 +430,7 @@ export default function Activities() {
                 {/* Technical Overlay */}
                 <TechOverlay nodeId={activeVideoId} />
 
-                <div className='absolute inset-0 p-8 flex flex-col justify-between pointer-events-none'>
+                <div className='absolute inset-0 p-4 md:p-8 flex flex-col justify-between pointer-events-none'>
                   <div className='flex justify-between items-start'>
                     <div className='flex items-center gap-3 px-4 py-2 rounded-xl bg-red-500/20 text-red-500 border border-red-500/30 backdrop-blur-md'>
                       <div className='w-2 h-2 rounded-full bg-red-500 animate-ping' />
@@ -442,9 +442,9 @@ export default function Activities() {
                     </div>
                   </div>
 
-                  <div className='glass-heavy p-8 rounded-3xl border-white/10 flex items-end justify-between backdrop-blur-xl'>
+                  <div className='glass-heavy p-4 md:p-8 rounded-2xl md:rounded-3xl border-white/10 flex items-end justify-between backdrop-blur-xl'>
                     <div>
-                      <div className="text-3xl font-black text-white mb-2 font-actioness uppercase">{activeVideoId}</div>
+                      <div className="text-xl md:text-3xl font-black text-white mb-2 font-actioness uppercase">{activeVideoId}</div>
                       <div className="flex items-center gap-4 text-[10px] text-gray-500 font-black tracking-[0.2em]">
                         <span className="flex items-center gap-2"><Activity size={12} className="text-primary" /> {t('activities.fieldOps.camSignal')}: {t('activities.fieldOps.rec')}</span>
                         <span className="flex items-center gap-2"><Shield size={12} className="text-primary" /> {t('activities.fieldOps.encryption')}: AES-256</span>
@@ -475,7 +475,7 @@ export default function Activities() {
       {/* CTA Section */}
       <motion.section
         onViewportEnter={() => setActiveSection('cta')}
-        className="pt-0 pb-[100px] px-6"
+        className="pt-0 pb-12 md:pb-[100px] px-4 md:px-6"
       >
         <div className="container mx-auto max-w-6xl">
           <motion.div
@@ -485,7 +485,7 @@ export default function Activities() {
             {/* Animated Border */}
             <div className="absolute inset-0 bg-gradient-to-r from-primary/50 via-blue-500/50 to-primary/50 animate-spin-slow opacity-30 blur-2xl group-hover:opacity-100 transition-opacity" />
 
-            <div className="relative bg-[#020202] rounded-[48px] p-12 md:p-24 overflow-hidden text-center border border-white/5">
+            <div className="relative bg-[#020202] rounded-[24px] md:rounded-[48px] p-6 md:p-12 lg:p-24 overflow-hidden text-center border border-white/5">
               {/* Background Text */}
               <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[15vw] font-black text-white/[0.02] pointer-events-none select-none uppercase tracking-tighter whitespace-nowrap">
                 {t('activities.cta.title2')}
@@ -493,11 +493,11 @@ export default function Activities() {
 
               <div className="relative z-10">
                 <Badge>{t('activities.fieldOps.sysLink')}</Badge>
-                <h2 className="text-5xl md:text-8xl font-black text-white mb-8 uppercase tracking-tighter leading-tight font-actioness">
+                <h2 className="text-3xl md:text-5xl lg:text-8xl font-black text-white mb-6 md:mb-8 uppercase tracking-tighter leading-tight font-actioness">
                   {t('activities.cta.title1')} <br />
                   <span className="text-primary">{t('activities.cta.title2')}</span>
                 </h2>
-                <p className="text-xl text-gray-400 font-parker max-w-2xl mx-auto mb-12">
+                <p className="text-base md:text-xl text-gray-400 font-parker max-w-2xl mx-auto mb-8 md:mb-12">
                   {t('activities.cta.desc')}
                 </p>
 

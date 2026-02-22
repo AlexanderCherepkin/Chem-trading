@@ -13,7 +13,7 @@ export default function Layout() {
       </div>
 
       <Header />
-      <main className='flex-grow relative z-10 pt-[124px]'>
+      <main className='flex-grow relative z-10 pt-[80px] md:pt-[124px]'>
         <Outlet />
       </main>
 

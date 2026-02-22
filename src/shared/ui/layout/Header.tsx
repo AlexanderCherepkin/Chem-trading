@@ -10,6 +10,15 @@ import FooterTicker from '../specific/FooterTicker';
 
 import { useModal } from '@/shared/providers/ModalContext';
 
+const navItemVariants = {
+  hidden: { opacity: 0, x: -20 },
+  visible: (i: number) => ({
+    opacity: 1,
+    x: 0,
+    transition: { delay: i * 0.05, duration: 0.3, ease: 'easeOut' },
+  }),
+};
+
 export default function Header() {
   const { isModalOpen } = useModal();
   const { t, i18n } = useTranslation();
@@ -21,9 +30,26 @@ export default function Header() {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
     };
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  // Close mobile menu on route change
+  useEffect(() => {
+    setIsMenuOpen(false);
+  }, [location.pathname]);
+
+  // Lock body scroll when mobile menu is open
+  useEffect(() => {
+    if (isMenuOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [isMenuOpen]);
 
   const toggleLanguage = () => {
     i18n.changeLanguage(i18n.language === 'ru' ? 'en' : 'ru');
@@ -44,6 +70,8 @@ export default function Header() {
     { path: '/contact', label: t('nav.contact') },
   ];
 
+  const allLinks = [...primaryLinks, ...utilityLinks];
+
   return (
     <AnimatePresence>
       {!isModalOpen && (
@@ -54,7 +82,7 @@ export default function Header() {
           transition={{ duration: 0.4, ease: "circOut" }}
           className='fixed top-0 w-full z-50'
         >
-          {/* Background Layer (Modern Cinematic Glassmorphism) */}
+          {/* Background Layer */}
           <div
             className={clsx(
               'absolute top-0 left-0 w-full transition-all duration-700 -z-10',
@@ -64,20 +92,22 @@ export default function Header() {
             )}
           />
 
-          {/* Unified Ticker Block */}
-          <div className="bg-black/60 backdrop-blur-xl relative z-50">
-            {/* Row 0: Market Ticker */}
+          {/* Tickers — hidden on mobile, visible on md+ */}
+          <div className="hidden md:block bg-black/60 backdrop-blur-xl relative z-50">
             <MarketTicker />
-
-            {/* Row 0.5: Price Ticker */}
             <FooterTicker />
           </div>
 
-          <div className={clsx('container mx-auto px-6 relative transition-all duration-500', isScrolled ? 'py-1' : 'py-2')}>
+          <div className={clsx('container mx-auto px-4 md:px-6 relative transition-all duration-500', isScrolled ? 'py-1' : 'py-2')}>
             {/* Row 1: Logo & Utility */}
-            <div className='flex items-center justify-between h-14'>
+            <div className='flex items-center justify-between h-12 md:h-14'>
               <Link to='/' className='group hover:scale-105 transition-transform duration-300 relative z-20'>
-                <Logo className={clsx('transition-all duration-500', isScrolled ? 'w-20 h-20' : 'w-32 h-32')} />
+                <Logo className={clsx(
+                  'transition-all duration-500',
+                  isScrolled
+                    ? 'w-12 h-12 md:w-20 md:h-20'
+                    : 'w-16 h-16 md:w-32 md:h-32'
+                )} />
               </Link>
 
               {/* Desktop Utility */}
@@ -108,13 +138,18 @@ export default function Header() {
                 </button>
               </div>
 
-              {/* Mobile Menu Button */}
+              {/* Mobile Menu Button — with smooth icon transition */}
               <button
-                className='xl:hidden text-white w-8 h-8 flex items-center justify-center -mr-2 transition-transform hover:scale-110'
+                className='xl:hidden text-white w-10 h-10 flex items-center justify-center rounded-lg hover:bg-white/10 transition-all duration-300 active:scale-90'
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
                 aria-label='Toggle menu'
               >
-                {isMenuOpen ? <X size={20} /> : <Menu size={20} />}
+                <motion.div
+                  animate={{ rotate: isMenuOpen ? 90 : 0 }}
+                  transition={{ duration: 0.3 }}
+                >
+                  {isMenuOpen ? <X size={22} /> : <Menu size={22} />}
+                </motion.div>
               </button>
             </div>
 
@@ -140,44 +175,57 @@ export default function Header() {
                 </Link>
               ))}
             </nav>
-
-
           </div>
 
-          {/* Mobile Nav */}
+          {/* Mobile Nav — Full-screen overlay with stagger effect */}
           <AnimatePresence>
             {isMenuOpen && (
               <motion.div
                 initial={{ opacity: 0, height: 0 }}
-                animate={{ opacity: 1, height: 'auto' }}
+                animate={{ opacity: 1, height: '100vh' }}
                 exit={{ opacity: 0, height: 0 }}
-                className='xl:hidden bg-background/95 backdrop-blur-2xl border-b border-white/5 overflow-hidden'
+                transition={{ duration: 0.4, ease: [0.32, 0.72, 0, 1] }}
+                className='xl:hidden fixed inset-0 top-[60px] bg-background/98 backdrop-blur-2xl overflow-y-auto z-50'
               >
-                <nav className='flex flex-col p-6 gap-3'>
-                  {[...primaryLinks, ...utilityLinks].map((link) => (
-                    <Link
+                <nav className='flex flex-col px-6 py-8 gap-1'>
+                  {allLinks.map((link, i) => (
+                    <motion.div
                       key={link.path}
-                      to={link.path}
-                      className={clsx(
-                        'text-xl font-actioness tracking-wide transition-colors block w-full py-1.5',
-                        location.pathname === link.path ? 'text-primary' : 'text-gray-300'
-                      )}
-                      onClick={() => setIsMenuOpen(false)}
+                      custom={i}
+                      initial="hidden"
+                      animate="visible"
+                      variants={navItemVariants}
                     >
-                      {link.label}
-                    </Link>
+                      <Link
+                        to={link.path}
+                        className={clsx(
+                          'text-2xl font-actioness tracking-wide transition-colors block w-full py-3 border-b border-white/5',
+                          location.pathname === link.path ? 'text-primary' : 'text-gray-300 active:text-white'
+                        )}
+                        onClick={() => setIsMenuOpen(false)}
+                      >
+                        {link.label}
+                      </Link>
+                    </motion.div>
                   ))}
-                  <div className='h-px bg-white/5 my-2' />
-                  <button
-                    onClick={() => {
-                      toggleLanguage();
-                      setIsMenuOpen(false);
-                    }}
-                    className='flex items-center gap-3 text-xl font-actioness tracking-wide text-gray-300 hover:text-white'
+                  <motion.div
+                    custom={allLinks.length}
+                    initial="hidden"
+                    animate="visible"
+                    variants={navItemVariants}
+                    className='pt-4'
                   >
-                    <Globe className='w-5 h-5' />
-                    {i18n.language.toUpperCase()}
-                  </button>
+                    <button
+                      onClick={() => {
+                        toggleLanguage();
+                        setIsMenuOpen(false);
+                      }}
+                      className='flex items-center gap-3 text-xl font-actioness tracking-wide text-gray-300 active:text-white py-3'
+                    >
+                      <Globe className='w-5 h-5' />
+                      {i18n.language === 'ru' ? 'English' : 'Русский'}
+                    </button>
+                  </motion.div>
                 </nav>
               </motion.div>
             )}

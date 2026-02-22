@@ -114,7 +114,11 @@
       }
     },
     "learnMore": "Learn More",
-    "close": "Close"
+    "close": "Close",
+    "heavyContent": "Heavy content",
+    "heavyContentDesc": "Loading this section may affect performance on mobile devices.",
+    "loadSection": "Load section",
+    "loading": "Loading..."
   },
   "about": {
     "title": "About Company",

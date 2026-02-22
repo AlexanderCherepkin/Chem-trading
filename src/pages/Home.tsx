@@ -12,18 +12,19 @@ import TrustMarquee from '@/shared/ui/specific/TrustMarquee';
 import TradingDashboard from '@/shared/ui/specific/TradingDashboard';
 import { useAuth } from '@/shared/providers/AuthContext';
 import ContactForm from '@/shared/ui/specific/ContactForm';
+import MobileLazySection from '@/shared/ui/specific/MobileLazySection';
 
 import SEO from '@/components/seo/SEO';
 
 const bgImages = [
-  '/images/hero/logistics.png',     // Dark Ship
-  '/images/hero/ship_day.png',      // Light Ship
-  '/images/hero/rail.png',          // Night Train
-  '/images/hero/rail_day.png',      // Day Train
-  '/images/hero/tanks.png',         // Rusty Tanks
-  '/images/hero/control_room.png',  // Traders with charts (Dark)
-  '/images/hero/lab_bright.png',    // Bright Lab
-  '/images/hero/globe.png',         // Global Network
+  '/images/hero/logistics.png',
+  '/images/hero/ship_day.png',
+  '/images/hero/rail.png',
+  '/images/hero/rail_day.png',
+  '/images/hero/tanks.png',
+  '/images/hero/control_room.png',
+  '/images/hero/lab_bright.png',
+  '/images/hero/globe.png',
 ];
 
 export default function Home() {
@@ -34,7 +35,7 @@ export default function Home() {
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrentImageIndex((prev) => (prev + 1) % bgImages.length);
-    }, 5000); // Change every 5 seconds
+    }, 5000);
 
     return () => clearInterval(interval);
   }, []);
@@ -44,7 +45,7 @@ export default function Home() {
       <SEO title={t('hero.title')} description={t('hero.subtitle')} url='/' />
 
       {/* Hero Section */}
-      <section className='relative h-[90vh] flex items-center justify-center px-6 overflow-hidden'>
+      <section className='relative h-[70vh] md:h-[90vh] flex items-center justify-center px-4 md:px-6 overflow-hidden'>
         {/* Background Slider */}
         <div className='absolute inset-0 z-0'>
           <AnimatePresence mode='popLayout'>
@@ -77,31 +78,31 @@ export default function Home() {
               <motion.div
                 initial={{ opacity: 0, scale: 0.8 }}
                 animate={{ opacity: 1, scale: 1 }}
-                className='inline-block mb-6 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 backdrop-blur-md'
+                className='inline-block mb-4 md:mb-6 px-3 md:px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 backdrop-blur-md'
               >
-                <span className='text-xs font-bold text-primary uppercase tracking-widest'>
+                <span className='text-[10px] md:text-xs font-bold text-primary uppercase tracking-widest'>
                   {t('common.welcomeBack')}, {user.user_metadata?.full_name || user.email}
                 </span>
               </motion.div>
             )}
-            <h1 className='text-5xl md:text-8xl font-actioness font-bold uppercase tracking-tight leading-[0.9] neon-text-lg text-white text-center mb-12'>
+            <h1 className='text-4xl md:text-5xl lg:text-8xl font-actioness font-bold uppercase tracking-tight leading-[0.9] neon-text-lg text-white text-center mb-6 md:mb-12'>
               {t('hero.title')}
             </h1>
-            <p className='text-xl md:text-2xl text-gray-400 mb-10 max-w-2xl mx-auto leading-relaxed font-parker font-medium'>
+            <p className='text-base md:text-xl lg:text-2xl text-gray-400 mb-8 md:mb-10 max-w-2xl mx-auto leading-relaxed font-parker font-medium'>
               {t('hero.subtitle')}
             </p>
 
-            <div className='flex flex-col sm:flex-row items-center justify-center gap-6'>
+            <div className='flex flex-col sm:flex-row items-center justify-center gap-4 md:gap-6'>
               <Link
                 to='/contact'
-                className='px-10 py-5 bg-primary text-background font-black uppercase tracking-widest text-sm rounded-full hover:bg-white transition-all flex items-center gap-3 shadow-[0_0_20px_rgba(57,255,20,0.3)] hover:shadow-primary/50'
+                className='w-full sm:w-auto px-8 py-4 md:px-10 md:py-5 bg-primary text-background font-black uppercase tracking-widest text-sm rounded-full hover:bg-white transition-all flex items-center justify-center gap-3 shadow-[0_0_20px_rgba(57,255,20,0.3)] hover:shadow-primary/50 active:scale-95'
               >
                 {t('hero.cta')}
                 <ArrowRight className='w-5 h-5' />
               </Link>
               <Link
                 to='/about'
-                className='px-10 py-5 glass-heavy text-white font-bold uppercase tracking-widest text-sm rounded-full hover:bg-white/10 transition-all border border-white/20'
+                className='w-full sm:w-auto px-8 py-4 md:px-10 md:py-5 glass-heavy text-white font-bold uppercase tracking-widest text-sm rounded-full hover:bg-white/10 transition-all border border-white/20 text-center active:scale-95'
               >
                 {t('common.readMore')}
               </Link>
@@ -117,12 +118,14 @@ export default function Home() {
 
       {/* Animation Section */}
       <section className='w-full bg-surface/30 border-t border-white/5'>
-        <div className='container mx-auto pt-24 pb-12'>
-          <div className='mb-16 text-center max-w-3xl mx-auto'>
-            <h2 className='text-4xl md:text-6xl font-bold mb-6 font-actioness text-white'>{t('hero.chain_title')}</h2>
-            <p className='text-gray-400 text-lg font-parker'>{t('hero.chain_subtitle')}</p>
+        <div className='container mx-auto pt-12 md:pt-24 pb-8 md:pb-12'>
+          <div className='mb-8 md:mb-16 text-center max-w-3xl mx-auto px-4'>
+            <h2 className='text-2xl md:text-4xl lg:text-6xl font-bold mb-4 md:mb-6 font-actioness text-white'>{t('hero.chain_title')}</h2>
+            <p className='text-gray-400 text-sm md:text-lg font-parker'>{t('hero.chain_subtitle')}</p>
           </div>
-          <SupplyChainAnimation />
+          <MobileLazySection label="Supply Chain Animation" skeletonHeight="300px">
+            <SupplyChainAnimation />
+          </MobileLazySection>
         </div>
       </section>
 
@@ -130,35 +133,37 @@ export default function Home() {
       <NewsHighlight />
 
       {/* Map Stats Section */}
-      <section className='pt-8 pb-24 px-6 relative overflow-hidden bg-background'>
+      <section className='pt-4 md:pt-8 pb-12 md:pb-24 px-4 md:px-6 relative overflow-hidden bg-background'>
         <div className='container mx-auto'>
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className='mb-20 text-center max-w-3xl mx-auto'
+            className='mb-10 md:mb-20 text-center max-w-3xl mx-auto'
           >
-            <h2 className='text-4xl md:text-6xl font-bold mb-6 text-white font-actioness uppercase tracking-tight'>
+            <h2 className='text-2xl md:text-4xl lg:text-6xl font-bold mb-4 md:mb-6 text-white font-actioness uppercase tracking-tight'>
               {t('dashboard.infrastructure_title')}
             </h2>
-            <p className='text-gray-400 text-xl leading-relaxed font-parker'>
+            <p className='text-gray-400 text-base md:text-xl leading-relaxed font-parker'>
               {t('dashboard.infrastructure_subtitle')}
             </p>
           </motion.div>
 
-          <GeographyMap />
+          <MobileLazySection label="Geography Map" skeletonHeight="400px">
+            <GeographyMap />
+          </MobileLazySection>
           <GlobalRegions />
         </div>
       </section>
 
       {/* Contact Form Section */}
-      <section id='contact-form' className='pb-24 px-6 bg-background relative z-10 scroll-mt-40'>
+      <section id='contact-form' className='pb-12 md:pb-24 px-4 md:px-6 bg-background relative z-10 scroll-mt-40'>
         <div className='container mx-auto max-w-6xl'>
-          <div className='mb-16 text-center max-w-3xl mx-auto'>
-            <h2 className='text-4xl md:text-6xl font-bold mb-6 text-white font-actioness uppercase tracking-tight'>
+          <div className='mb-8 md:mb-16 text-center max-w-3xl mx-auto'>
+            <h2 className='text-2xl md:text-4xl lg:text-6xl font-bold mb-4 md:mb-6 text-white font-actioness uppercase tracking-tight'>
               {t('contact.getInTouch')}
             </h2>
-            <p className='text-gray-400 text-xl leading-relaxed font-parker'>
+            <p className='text-gray-400 text-base md:text-xl leading-relaxed font-parker'>
               {t('archive.scale_desc')}
             </p>
           </div>

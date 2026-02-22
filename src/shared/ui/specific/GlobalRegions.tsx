@@ -314,7 +314,7 @@ export default function GlobalRegions() {
     ];
 
     return (
-        <section className="w-full mt-12 mb-20 px-4">
+        <section className="w-full mt-8 md:mt-12 mb-12 md:mb-20 px-4">
             {/* Section Header */}
             <div className="flex flex-col items-center mb-10 text-center">
                 <motion.div
@@ -323,7 +323,7 @@ export default function GlobalRegions() {
                     className="flex items-center gap-3 mb-4"
                 >
                     <div className="h-[1px] w-12 bg-gradient-to-r from-transparent to-primary" />
-                    <h2 className="text-3xl font-actioness text-white uppercase tracking-[0.2em]">{t('dashboard.globalRegions.title')}</h2>
+                    <h2 className="text-xl md:text-3xl font-actioness text-white uppercase tracking-[0.2em]">{t('dashboard.globalRegions.title')}</h2>
                     <div className="h-[1px] w-12 bg-gradient-to-l from-transparent to-primary" />
                 </motion.div>
                 <motion.p
@@ -337,7 +337,7 @@ export default function GlobalRegions() {
             </div>
 
             {/* Regions Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 md:gap-6">
                 {regionsData.map((region) => (
                     <RegionCard key={region.id} region={region} />
                 ))}
@@ -347,7 +347,7 @@ export default function GlobalRegions() {
             <motion.div
                 initial={{ opacity: 0 }}
                 whileInView={{ opacity: 1 }}
-                className="mt-12 p-6 rounded-2xl bg-white/5 border border-white/5 flex flex-wrap justify-center gap-12 text-center"
+                className="mt-8 md:mt-12 p-4 md:p-6 rounded-2xl bg-white/5 border border-white/5 flex flex-wrap justify-center gap-6 md:gap-12 text-center"
             >
                 <div className="flex flex-col gap-1">
                     <span className="text-2xl font-bold text-white font-mono">15+</span>

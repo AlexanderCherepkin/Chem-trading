@@ -5,29 +5,47 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    /* Fluid base font-size: 14px on 375px → 16px on 1280px */
+    font-size: clamp(0.875rem, 0.8rem + 0.25vw, 1rem);
+  }
+
+  /* ── Accessibility: Font Size Toggle ── */
+  html[data-font-size="large"] {
+    font-size: clamp(1rem, 0.9rem + 0.35vw, 1.15rem);
+  }
+
+  html[data-font-size="xl"] {
+    font-size: clamp(1.125rem, 1rem + 0.45vw, 1.3rem);
   }
 
   /* Font Face Placeholders - User to provide files */
   @font-face {
     font-family: 'Actioness';
-    src: local('Actioness'), url('/fonts/Actioness.woff2') format('woff2');
+    /* src: local('Actioness'), url('/fonts/Actioness.woff2') format('woff2'); */
     font-display: swap;
   }
 
   @font-face {
     font-family: 'Parker';
-    src: local('Parker'), url('/fonts/Parker.woff2') format('woff2');
+    /* src: local('Parker'), url('/fonts/Parker.woff2') format('woff2'); */
     font-display: swap;
   }
 
   @font-face {
     font-family: 'Dayleen Sans Serif';
-    src: local('Dayleen Sans Serif'), url('/fonts/DayleenSansSerif.woff2') format('woff2');
+    /* src: local('Dayleen Sans Serif'), url('/fonts/DayleenSansSerif.woff2') format('woff2'); */
     font-display: swap;
   }
 
   body {
     @apply bg-background text-white antialiased font-dayleen overflow-x-hidden;
+    word-break: break-word;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    /* High-contrast text variables */
+    --text-primary: #ffffff;
+    --text-secondary: #9ca3af;
+    --text-muted: #6b7280;
   }
 
   h1,
@@ -37,6 +55,7 @@
   h5,
   h6 {
     @apply font-actioness;
+    color: var(--text-primary);
   }
 
   p,
@@ -55,14 +74,27 @@
   .modal-text {
     @apply font-parker;
   }
+}
 
-  /* Fallback for "everything else" if strict paragraph rule is too broad, 
-     but user requested Parker for paragraphs/contacts and Dayleen for "everything else".
-     Actually, let's refine: 
-     - Headers: Actioness
-     - Paragraphs, Contacts, Modals: Parker
-     - Base/Everything else: Dayleen
-  */
+/* ── HiDPI / Retina sharpening ── */
+@media (-webkit-min-device-pixel-ratio: 2),
+(min-resolution: 192dpi) {
+  body {
+    -webkit-font-smoothing: subpixel-antialiased;
+  }
+
+  .glass,
+  .glass-light,
+  .glass-heavy {
+    border-width: 0.5px;
+  }
+}
+
+/* ── Mobile-first safe-area (iOS notch / Android gesture bar) ── */
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+  .safe-area-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
 }
 
 @layer utilities {
@@ -86,7 +118,6 @@
   .glass-heavy {
     @apply backdrop-blur-lg;
     background-color: rgba(13, 17, 23, 0.7);
-    /* Darker, more solid for heavy glass */
     border: 1px solid rgba(255, 255, 255, 0.15);
   }
 
@@ -99,7 +130,6 @@
   }
 
   .neon-text {
-    /* Default to MD behavior or keep strictly as base class? Let's alias it for backward compat or just define main size here */
     text-shadow:
       0 0 15px theme('colors.primary.DEFAULT'),
       0 0 30px theme('colors.primary.DEFAULT'),
@@ -119,5 +149,13 @@
 
   .perspective-1000 {
     perspective: 1000px;
+  }
+
+  .safe-area-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .safe-area-top {
+    padding-top: env(safe-area-inset-top, 0px);
   }
 }
