@@ -96,7 +96,7 @@ export default function About() {
             <div className='inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-primary font-mono text-[10px] font-black uppercase tracking-[0.3em] mb-8'>
               <Shield size={14} /> {t('about.badge')}
             </div>
-            <h1 className='text-3xl md:text-5xl lg:text-8xl font-actioness font-bold uppercase tracking-tight leading-[0.9] neon-text-lg text-white text-center mb-6 md:mb-12'>
+            <h1 className='text-3xl md:text-4xl lg:text-7xl font-actioness font-bold uppercase tracking-tight leading-[0.9] neon-text-lg text-white text-center mb-6 md:mb-12'>
               {t('about.heading1')} <br />
               <span className='text-primary neon-text-lg'>{t('about.heading2')}</span>
             </h1>

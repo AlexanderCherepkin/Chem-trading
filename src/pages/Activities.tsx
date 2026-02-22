@@ -225,7 +225,7 @@ export default function Activities() {
               <motion.h1
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
-                className='text-3xl md:text-5xl lg:text-8xl font-black text-white leading-none tracking-tighter mb-6 md:mb-8 uppercase'
+                className='text-[10.5vw] sm:text-5xl md:text-6xl lg:text-8xl font-black text-white leading-[0.9] tracking-tighter mb-6 md:mb-8 uppercase break-keep'
               >
                 {t('activities.title')}<span className='text-primary'>.</span>
               </motion.h1>

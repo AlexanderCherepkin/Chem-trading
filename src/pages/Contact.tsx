@@ -17,7 +17,7 @@ export default function Contact() {
         url='/contact'
       />
       <div className='container mx-auto px-6 pt-[180px] md:pt-[200px]'>
-        <h1 className='text-5xl md:text-8xl font-actioness font-bold uppercase tracking-tight leading-[0.9] neon-text-lg text-white text-center mb-12'>
+        <h1 className='text-4xl md:text-6xl lg:text-7xl font-actioness font-bold uppercase tracking-tight leading-[0.9] neon-text-lg text-white text-center mb-12'>
           {t('contact.title')}
         </h1>
 

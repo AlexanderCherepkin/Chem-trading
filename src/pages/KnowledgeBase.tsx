@@ -167,7 +167,7 @@ export default function KnowledgeBase() {
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.1 }}
-                        className='text-6xl md:text-8xl font-actioness font-bold uppercase tracking-tight leading-[0.9] text-white mb-12 flex flex-col'
+                        className='text-4xl md:text-6xl lg:text-7xl font-actioness font-bold uppercase tracking-tight leading-[0.9] text-white mb-12 flex flex-col'
                     >
                         <span className="whitespace-nowrap">{t('common.knowledgeBase.title')}</span>
                         <span className='text-primary whitespace-nowrap'>{t('common.knowledgeBase.subtitle')}</span>

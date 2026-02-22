@@ -259,7 +259,7 @@ export default function Products() {
       <SEO title={t('products.title')} description={t('products.subtitle')} url='/products' />
 
       <div className='container mx-auto px-6 pt-[180px] md:pt-[200px] relative z-10'>
-        <h1 className='text-5xl md:text-8xl font-actioness font-bold uppercase tracking-tight leading-[0.9] neon-text-lg text-white text-center mb-12'>
+        <h1 className='text-4xl md:text-6xl lg:text-7xl font-actioness font-bold uppercase tracking-tight leading-[0.9] neon-text-lg text-white text-center mb-12'>
           {t('products.title')}
         </h1>
         <p className='text-xl text-gray-400 text-center mb-16 max-w-2xl mx-auto font-parker'>

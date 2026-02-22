@@ -112,7 +112,7 @@ export default function News() {
           <div className='inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary font-mono text-[10px] font-black uppercase tracking-[0.3em] mb-8'>
             <Cpu size={14} className="animate-spin-slow" /> {t('news.ai_protocol')}
           </div>
-          <h1 className='text-5xl md:text-8xl font-actioness font-bold uppercase tracking-tight leading-[0.9] neon-text-lg text-white text-center mb-12'>
+          <h1 className='text-4xl md:text-6xl lg:text-7xl font-actioness font-bold uppercase tracking-tight leading-[0.9] neon-text-lg text-white text-center mb-12'>
             {t('news.title')}
           </h1>
         </motion.div>

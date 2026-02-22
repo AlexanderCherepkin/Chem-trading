@@ -112,7 +112,7 @@ export default function Home() {
                 </span>
               </div>
             ) : null}
-            <h1 className='text-4xl md:text-5xl lg:text-8xl font-actioness font-bold uppercase tracking-tight leading-[0.9] neon-text-lg text-white text-center mb-6 md:mb-12'>
+            <h1 className='text-3xl md:text-4xl lg:text-7xl font-actioness font-bold uppercase tracking-tight leading-[0.9] neon-text-lg text-white text-center mb-6 md:mb-12'>
               {t('hero.title')}
             </h1>
             <p className='text-base md:text-xl lg:text-2xl text-gray-400 mb-8 md:mb-10 max-w-2xl mx-auto leading-relaxed font-parker font-medium'>

@@ -59,7 +59,7 @@ export default function DAOGovernance() {
                                 <Users size={24} />
                             </div>
                             <div>
-                                <h1 className='text-5xl font-bold text-white font-actioness tracking-tight'>Decentralized Governance</h1>
+                                <h1 className='text-4xl font-bold text-white font-actioness tracking-tight'>Decentralized Governance</h1>
                                 <p className='text-[10px] text-primary font-black uppercase tracking-[0.3em]'>DAO_PROTOCOL_V2.1 // COMMUNITY_DRIVEN_TRADING</p>
                             </div>
                         </div>
