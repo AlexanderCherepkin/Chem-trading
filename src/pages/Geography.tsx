@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, useMemo, useCallback, lazy } from 'react';
 import { useTranslation } from 'react-i18next';
-import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
+import { motion, AnimatePresence, useScroll, useTransform, useReducedMotion } from 'framer-motion';
 
 const Globe = lazy(() => import('react-globe.gl'));
 import {
@@ -20,193 +20,7 @@ import TiltCard from '@/shared/ui/specific/TiltCard';
 import { ScrollAudioController } from '@/lib/ScrollAudioController';
 import { useModal } from '@/shared/providers/ModalContext';
 import LazyMount from '@/shared/ui/common/LazyMount';
-
-// --- Types & Constants ---
-
-interface TradingPlatform {
-  id: string;
-  city: string;
-  country: string;
-  lat: number;
-  lng: number;
-  timezone: string;
-  type: 'hub' | 'office' | 'platform';
-  commodities: string[];
-  volume: number; // 0-100
-  weather: {
-    temp: number;
-    condition: 'sunny' | 'cloudy' | 'rainy' | 'windy';
-  };
-  metrics: {
-    latency: string;
-    compliance: string;
-    throughput: string;
-    assets: string[];
-  };
-  linkedin?: string;
-}
-
-const PLATFORMS: TradingPlatform[] = [
-  {
-    id: 'moscow',
-    city: 'Moscow',
-    country: 'Russia',
-    lat: 55.7558,
-    lng: 37.6173,
-    timezone: 'Europe/Moscow',
-    type: 'hub',
-    commodities: ['diesel', 'gasoline', 'jet_a1'],
-    volume: 95,
-    weather: { temp: -5, condition: 'cloudy' },
-    metrics: {
-      latency: '12ms',
-      compliance: '99.8%',
-      throughput: '1.2M bbd',
-      assets: []
-    }
-  },
-  {
-    id: 'bishkek',
-    city: 'Bishkek',
-    country: 'Kyrgyzstan',
-    lat: 42.8746,
-    lng: 74.5698,
-    timezone: 'Asia/Bishkek',
-    type: 'office',
-    commodities: ['lpg', 'refined'],
-    volume: 70,
-    weather: { temp: 12, condition: 'sunny' },
-    metrics: {
-      latency: '24ms',
-      compliance: '98.5%',
-      throughput: '450k bbd',
-      assets: []
-    }
-  },
-  {
-    id: 'rotterdam',
-    city: 'Rotterdam',
-    country: 'Netherlands',
-    lat: 51.9225,
-    lng: 4.47917,
-    timezone: 'Europe/Amsterdam',
-    type: 'hub',
-    commodities: ['crude', 'biofuels'],
-    volume: 88,
-    weather: { temp: 10, condition: 'rainy' },
-    metrics: {
-      latency: '8ms',
-      compliance: '100%',
-      throughput: '2.4M bbd',
-      assets: []
-    }
-  },
-  {
-    id: 'singapore',
-    city: 'Singapore',
-    country: 'Singapore',
-    lat: 1.3521,
-    lng: 103.8198,
-    timezone: 'Asia/Singapore',
-    type: 'hub',
-    commodities: ['marine', 'lpg'],
-    volume: 92,
-    weather: { temp: 30, condition: 'cloudy' },
-    metrics: {
-      latency: '15ms',
-      compliance: '99.9%',
-      throughput: '3.1M bbd',
-      assets: []
-    }
-  },
-  {
-    id: 'houston',
-    city: 'Houston',
-    country: 'USA',
-    lat: 29.7604,
-    lng: -95.3698,
-    timezone: 'America/Chicago',
-    type: 'hub',
-    commodities: ['lng', 'lpg'],
-    volume: 85,
-    weather: { temp: 24, condition: 'sunny' },
-    metrics: {
-      latency: '32ms',
-      compliance: '99.5%',
-      throughput: '1.8M bbd',
-      assets: []
-    }
-  },
-  {
-    id: 'dubai',
-    city: 'Dubai',
-    country: 'UAE',
-    lat: 25.2048,
-    lng: 55.2708,
-    timezone: 'Asia/Dubai',
-    type: 'hub',
-    commodities: ['petrochem', 'base_oils'],
-    volume: 80,
-    weather: { temp: 35, condition: 'sunny' },
-    metrics: {
-      latency: '18ms',
-      compliance: '99.0%',
-      throughput: '900k bbd',
-      assets: []
-    }
-  },
-  {
-    id: 'shanghai',
-    city: 'Shanghai',
-    country: 'China',
-    lat: 31.2304,
-    lng: 121.4737,
-    timezone: 'Asia/Shanghai',
-    type: 'platform',
-    commodities: ['polymers', 'solvents'],
-    volume: 75,
-    weather: { temp: 18, condition: 'windy' },
-    metrics: {
-      latency: '28ms',
-      compliance: '97.8%',
-      throughput: '2.1M bbd',
-      assets: []
-    }
-  },
-  {
-    id: 'saopaulo',
-    city: 'Sao Paulo',
-    country: 'Brazil',
-    lat: -23.5505,
-    lng: -46.6333,
-    timezone: 'America/Sao_Paulo',
-    type: 'platform',
-    commodities: ['ethanol', 'chemicals'],
-    volume: 65,
-    weather: { temp: 26, condition: 'sunny' },
-    metrics: {
-      latency: '45ms',
-      compliance: '98.2%',
-      throughput: '600k bbd',
-      assets: []
-    }
-  }
-];
-
-const ROUTES = [
-  { start: 'moscow', end: 'bishkek', color: '#39FF14' },
-  { start: 'rotterdam', end: 'moscow', color: '#39FF14' },
-  { start: 'dubai', end: 'singapore', color: '#39FF14' },
-  { start: 'houston', end: 'rotterdam', color: '#39FF14' },
-  { start: 'singapore', end: 'shanghai', color: '#39FF14' },
-  { start: 'saopaulo', end: 'rotterdam', color: '#39FF14' },
-  { start: 'houston', end: 'singapore', color: '#39FF14' },
-  { start: 'dubai', end: 'rotterdam', color: '#39FF14' },
-  { start: 'shanghai', end: 'houston', color: '#39FF14' },
-  { start: 'singapore', end: 'moscow', color: '#39FF14' },
-  { start: 'rotterdam', end: 'dubai', color: '#39FF14' },
-  { start: 'moscow', end: 'shanghai', color: '#39FF14' }
-];
+import { PLATFORMS, ROUTES, type TradingPlatform } from './geographyData';
 
 // --- Sub-components ---
 
@@ -222,9 +36,19 @@ const Badge = ({ children }: { children: React.ReactNode }) => (
 );
 
 const IndustrialBackground = () => {
+  const shouldReduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll();
   const y1 = useTransform(scrollYProgress, [0, 1], [0, -400]);
   const rotate = useTransform(scrollYProgress, [0, 1], [0, 360]);
+
+  // Simplified version for low performance/mobile or reduced motion
+  if (shouldReduceMotion) {
+    return (
+      <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-[0.01]">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,rgba(0,0,0,0.4)_100%)]" />
+      </div>
+    );
+  }
 
   return (
     <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-[0.02]">
@@ -484,6 +308,43 @@ const AINewsSection = () => {
 
 
 
+const GlobePlaceholder = ({ onActivate }: { onActivate: () => void }) => {
+  const { t } = useTranslation();
+  return (
+    <div className="absolute inset-0 bg-black/40 backdrop-blur-md rounded-[40px] border border-white/5 flex flex-col items-center justify-center p-12 text-center group/globe">
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(57,255,20,0.05)_0%,transparent_70%)] animate-pulse" />
+
+      {/* Decorative SVG Globe Ring */}
+      <div className="relative w-64 h-64 mb-8">
+        <div className="absolute inset-0 border-2 border-primary/20 rounded-full animate-spin-slow" />
+        <div className="absolute inset-4 border border-primary/10 rounded-full animate-reverse-spin-slow" />
+        <div className="absolute inset-0 flex items-center justify-center">
+          <GlobeIcon size={120} className="text-primary/20 group-hover/globe:text-primary/40 transition-colors duration-700" />
+        </div>
+      </div>
+
+      <h3 className="text-2xl font-black text-white uppercase tracking-tighter mb-4">
+        {t('geography.premium.placeholderTitle', { defaultValue: 'GLOBAL_NETWORK_OFFLINE' })}
+      </h3>
+      <p className="text-sm text-gray-400 font-parker max-w-md mb-8">
+        {t('geography.premium.placeholderDesc', { defaultValue: 'System requires manual initialization to prevent main-thread congestion. Encrypted neural link ready.' })}
+      </p>
+
+      <button
+        onClick={onActivate}
+        className="px-10 py-4 bg-primary text-black font-black uppercase tracking-widest rounded-2xl hover:bg-white hover:scale-105 transition-all duration-300 shadow-[0_0_30px_rgba(57,255,20,0.4)]"
+      >
+        {t('geography.premium.activateBtn', { defaultValue: 'INITIALIZE_GEOSPHERE' })}
+      </button>
+
+      <div className="absolute bottom-8 left-10 right-10 flex justify-between text-[8px] font-mono text-gray-500 uppercase tracking-[0.3em]">
+        <span>STATUS: IDLE</span>
+        <span>AUTH: GRANTED</span>
+      </div>
+    </div>
+  );
+};
+
 export default function Geography() {
   const { t } = useTranslation();
   const globeEl = useRef<any>(null);
@@ -496,6 +357,7 @@ export default function Geography() {
   const [filter, setFilter] = useState<string>('all');
   const [viewMode, setViewMode] = useState('live');
   const [isZenMode, setIsZenMode] = useState(false);
+  const [isMapActive, setIsMapActive] = useState(false);
   const isHistoryView = viewMode === 'history';
   const [dimensions, setDimensions] = useState({ width: 800, height: 600 });
   const containerRef = useRef<HTMLDivElement>(null);
@@ -776,109 +638,110 @@ export default function Geography() {
               )}
             </div>
 
-            {/* Actual Globe */}
-            {/* Actual Globe */}
-            <LazyMount fallback={<div className="w-full h-full min-h-[500px] flex items-center justify-center bg-black/40 backdrop-blur-md rounded-[40px] border border-white/5"><div className="w-8 h-8 relative"><div className="absolute inset-0 border-t-2 border-primary rounded-full animate-spin"></div><div className="absolute inset-2 border-r-2 border-blue-500 rounded-full animate-spin-reverse"></div></div></div>}>
-              <Globe
-                ref={globeEl}
-                width={dimensions.width}
-                height={dimensions.height}
-                backgroundColor="rgba(0,0,0,0)"
-                globeImageUrl="//unpkg.com/three-globe/example/img/earth-night.jpg"
-                bumpImageUrl="//unpkg.com/three-globe/example/img/earth-topology.png"
+            {/* Actual Globe / Placeholder */}
+            {!isMapActive ? (
+              <GlobePlaceholder onActivate={() => setIsMapActive(true)} />
+            ) : (
+              <LazyMount margin="0px" threshold={0.1} fallback={<div className="w-full h-full min-h-[500px] flex items-center justify-center bg-black/40 backdrop-blur-md rounded-[40px] border border-white/5"><div className="w-8 h-8 relative"><div className="absolute inset-0 border-t-2 border-primary rounded-full animate-spin"></div><div className="absolute inset-2 border-r-2 border-blue-500 rounded-full animate-spin-reverse"></div></div></div>}>
+                <Globe
+                  ref={globeEl}
+                  width={dimensions.width}
+                  height={dimensions.height}
+                  backgroundColor="rgba(0,0,0,0)"
+                  globeImageUrl="//unpkg.com/three-globe/example/img/earth-night.jpg"
+                  bumpImageUrl="//unpkg.com/three-globe/example/img/earth-topology.png"
 
-                // Points (Platforms)
-                pointsData={filteredPlatforms}
-                pointLat="lat"
-                pointLng="lng"
-                pointColor={() => '#39FF14'}
-                pointRadius={0.6}
-                pointAltitude={0.01}
-                onPointClick={handlePlatformClick}
-                onPointHover={(p) => setHoveredPlatform(p as TradingPlatform)}
+                  // Points (Platforms)
+                  pointsData={filteredPlatforms}
+                  pointLat="lat"
+                  pointLng="lng"
+                  pointColor={() => '#39FF14'}
+                  pointRadius={0.6}
+                  pointAltitude={0.01}
+                  onPointClick={handlePlatformClick}
+                  onPointHover={(p) => setHoveredPlatform(p as TradingPlatform)}
 
-                // HTML Labels for Cyrillic Support
-                htmlElementsData={filteredPlatforms}
-                htmlElement={(p: any) => {
-                  const el = document.createElement('div');
-                  el.innerHTML = `
-                  <div class="pointer-events-none flex flex-col items-center">
-                    <div class="px-3 py-1 bg-black/80 backdrop-blur-md border border-white/10 rounded-lg text-[10px] font-black text-white uppercase tracking-widest whitespace-nowrap shadow-2xl">
-                      ${t(`geography.premium.platforms.${p.id}.city`)}
-                    </div>
-                    <div class="w-1 h-8 bg-gradient-to-t from-primary/40 to-transparent"></div>
-                  </div>
-                `;
-                  return el;
-                }}
-                htmlAltitude={0.02}
+                  // HTML Labels
+                  htmlElementsData={filteredPlatforms}
+                  htmlElement={useCallback((p: any) => {
+                    const el = document.createElement('div');
+                    el.className = 'pointer-events-none flex flex-col items-center';
+                    el.innerHTML = `
+                      <div class="px-3 py-1 bg-black/80 backdrop-blur-md border border-white/10 rounded-lg text-[10px] font-black text-white uppercase tracking-widest whitespace-nowrap shadow-2xl">
+                        ${t(`geography.premium.platforms.${p.id}.city`)}
+                      </div>
+                      <div class="w-1 h-8 bg-gradient-to-t from-primary/40 to-transparent"></div>
+                    `;
+                    return el;
+                  }, [t])}
+                  htmlAltitude={0.02}
 
-                // Arcs (Routes)
-                arcsData={arcData}
-                arcStartLat="startLat"
-                arcStartLng="startLng"
-                arcEndLat="endLat"
-                arcEndLng="endLng"
-                arcColor="color"
-                arcDashLength={0.6}
-                arcDashGap={2}
-                arcDashAnimateTime={1500}
-                arcStroke={0.4}
-                arcAltitudeAutoScale={0.3}
-                arcAltitude={() => Math.random() * 0.4 + 0.1} // Variance for overlap
+                  // Arcs (Routes)
+                  arcsData={arcData}
+                  arcStartLat="startLat"
+                  arcStartLng="startLng"
+                  arcEndLat="endLat"
+                  arcEndLng="endLng"
+                  arcColor="color"
+                  arcDashLength={0.6}
+                  arcDashGap={2}
+                  arcDashAnimateTime={1500}
+                  arcStroke={0.4}
+                  arcAltitudeAutoScale={0.3}
 
-                // Atmosphere
-                atmosphereColor="#39FF14"
-                atmosphereAltitude={0.2}
+                  // Atmosphere
+                  atmosphereColor="#39FF14"
+                  atmosphereAltitude={0.1}
 
-                // Interaction
-                enablePointerInteraction={true}
-              />
+                  // Interaction
+                  enablePointerInteraction={true}
+                />
 
-              {/* Hover Overlay Tooltip */}
-              <AnimatePresence>
-                {hoveredPlatform && (
-                  <motion.div
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.9 }}
-                    className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-[120%] z-30 pointer-events-none p-6 bg-black/90 backdrop-blur-2xl border border-primary/40 rounded-[24px] shadow-2xl min-w-[200px]"
-                  >
-                    <div className="flex justify-between items-start mb-4">
-                      <div>
-                        <div className="text-xl font-bold text-white uppercase tracking-tighter">
-                          {t(`geography.premium.platforms.${hoveredPlatform.id}.city`)}
+                {/* Hover Overlay Tooltip */}
+                <AnimatePresence>
+                  {hoveredPlatform && (
+                    <motion.div
+                      initial={{ opacity: 0, scale: 0.9 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, scale: 0.9 }}
+                      className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-[120%] z-30 pointer-events-none p-6 bg-black/90 backdrop-blur-2xl border border-primary/40 rounded-[24px] shadow-2xl min-w-[200px]"
+                    >
+                      <div className="flex justify-between items-start mb-4">
+                        <div>
+                          <div className="text-xl font-bold text-white uppercase tracking-tighter">
+                            {t(`geography.premium.platforms.${hoveredPlatform.id}.city`)}
+                          </div>
+                          <div className="text-[10px] text-primary/60 font-mono tracking-widest">
+                            {t(`geography.premium.platforms.${hoveredPlatform.id}.country`)}
+                          </div>
                         </div>
-                        <div className="text-[10px] text-primary/60 font-mono tracking-widest">
-                          {t(`geography.premium.platforms.${hoveredPlatform.id}.country`)}
+                        <WeatherIcon condition={hoveredPlatform.weather.condition} />
+                      </div>
+                      <div className="space-y-3">
+                        <div className="flex flex-wrap gap-1 mb-2">
+                          {hoveredPlatform.commodities.map((c) => (
+                            <span key={c} className="px-1.5 py-0.5 rounded-md bg-white/5 border border-white/10 text-[8px] text-gray-400 uppercase tracking-widest font-bold">
+                              {t(`geography.premium.commodities.${c}`)}
+                            </span>
+                          ))}
+                        </div>
+                        <div className="flex justify-between items-center text-[10px] font-mono">
+                          <span className="text-gray-500 uppercase">{t('geography.premium.tradingVolume')}</span>
+                          <span className="text-primary font-bold">{hoveredPlatform.volume}%</span>
+                        </div>
+                        <div className="h-1 w-full bg-white/10 rounded-full overflow-hidden">
+                          <motion.div
+                            initial={{ width: 0 }}
+                            animate={{ width: `${hoveredPlatform.volume}%` }}
+                            className="h-full bg-primary"
+                          />
                         </div>
                       </div>
-                      <WeatherIcon condition={hoveredPlatform.weather.condition} />
-                    </div>
-                    <div className="space-y-3">
-                      <div className="flex flex-wrap gap-1 mb-2">
-                        {hoveredPlatform.commodities.map((c) => (
-                          <span key={c} className="px-1.5 py-0.5 rounded-md bg-white/5 border border-white/10 text-[8px] text-gray-400 uppercase tracking-widest font-bold">
-                            {t(`geography.premium.commodities.${c}`)}
-                          </span>
-                        ))}
-                      </div>
-                      <div className="flex justify-between items-center text-[10px] font-mono">
-                        <span className="text-gray-500 uppercase">{t('geography.premium.tradingVolume')}</span>
-                        <span className="text-primary font-bold">{hoveredPlatform.volume}%</span>
-                      </div>
-                      <div className="h-1 w-full bg-white/10 rounded-full overflow-hidden">
-                        <motion.div
-                          initial={{ width: 0 }}
-                          animate={{ width: `${hoveredPlatform.volume}%` }}
-                          className="h-full bg-primary"
-                        />
-                      </div>
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </LazyMount>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </LazyMount>
+            )}
           </div>
         </div>
 
