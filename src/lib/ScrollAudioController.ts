@@ -12,16 +12,82 @@ export class ScrollAudioController {
     private scrollTimeout: any = null;
 
     private url: string;
+    private maxRetries = 3;
 
     constructor(url: string) {
         this.url = url;
-        this.lastScrollY = window.scrollY;
+        this.lastScrollY = typeof window !== 'undefined' ? window.scrollY : 0;
+    }
+
+    /**
+     * Diagnostic method to verify audio capabilities before attempting full fetch.
+     */
+    async checkUp(): Promise<boolean> {
+        try {
+            const Win = window as any;
+            const AudioContextClass = Win.AudioContext || Win.webkitAudioContext;
+            if (!AudioContextClass) {
+                console.warn('[ScrollAudio] Browser does not support AudioContext.');
+                return false;
+            }
+            // Quick HEAD request to verify file existence and accessibility
+            const response = await fetch(this.url, { method: 'HEAD' });
+            if (!response.ok) {
+                console.warn(`[ScrollAudio] Checkup failed: Server returned ${response.status} for ${this.url}`);
+                return false;
+            }
+            const type = response.headers.get('content-type');
+            if (type && type.includes('text/html')) {
+                console.warn(`[ScrollAudio] Checkup failed: Received HTML instead of audio for ${this.url}`);
+                return false;
+            }
+            return true;
+        } catch (error) {
+            console.warn(`[ScrollAudio] Checkup failed due to network or CORS error:`, error);
+            return false;
+        }
+    }
+
+    private async fetchAndDecodeWithRetry(attempt = 1): Promise<AudioBuffer | null> {
+        try {
+            const response = await fetch(this.url);
+            if (!response.ok) {
+                throw new Error(`HTTP ${response.status} - ${response.statusText}`);
+            }
+
+            // Validate content type roughly
+            const contentType = response.headers.get('content-type');
+            if (contentType && contentType.includes('text/html')) {
+                throw new Error('Received HTML instead of audio buffer (likely a 404 page)');
+            }
+
+            const arrayBuffer = await response.arrayBuffer();
+            if (!this.audioContext) throw new Error('AudioContext missing');
+
+            const audioBuffer = await this.audioContext.decodeAudioData(arrayBuffer);
+            return audioBuffer;
+        } catch (error) {
+            if (attempt < this.maxRetries) {
+                console.warn(`[ScrollAudio] Decoding/fetching failed (Attempt ${attempt}/${this.maxRetries}). Retrying in ${attempt * 1000}ms...`);
+                await new Promise(resolve => setTimeout(resolve, attempt * 1000));
+                return this.fetchAndDecodeWithRetry(attempt + 1);
+            }
+            console.error(`[ScrollAudio] Final failure after ${this.maxRetries} attempts:`, error);
+            return null;
+        }
     }
 
     async init() {
         if (this.isLoaded) return;
+        if (typeof window === 'undefined') return;
 
         try {
+            const isViable = await this.checkUp();
+            if (!isViable) {
+                console.warn('[ScrollAudio] Initialization scrapped due to checkup failure. App will continue safely without ambient audio.');
+                return;
+            }
+
             const Win = window as any;
             const AudioContextClass = Win.AudioContext || Win.webkitAudioContext;
             this.audioContext = new AudioContextClass();
@@ -31,20 +97,22 @@ export class ScrollAudioController {
                 this.gainNode.gain.setValueAtTime(0, this.audioContext.currentTime);
                 this.gainNode.connect(this.audioContext.destination);
 
-                const response = await fetch(this.url);
-                const arrayBuffer = await response.arrayBuffer();
-                const audioBuffer = await this.audioContext.decodeAudioData(arrayBuffer);
+                const audioBuffer = await this.fetchAndDecodeWithRetry();
 
-                this.source = this.audioContext.createBufferSource();
-                this.source.buffer = audioBuffer;
-                this.source.loop = true;
-                this.source.connect(this.gainNode);
+                if (audioBuffer) {
+                    this.source = this.audioContext.createBufferSource();
+                    this.source.buffer = audioBuffer;
+                    this.source.loop = true;
+                    this.source.connect(this.gainNode);
 
-                this.isLoaded = true;
-                console.log('Audio controller initialized');
+                    this.isLoaded = true;
+
+                    // User requested confirmation text/message for stable boot up
+                    console.log('%c[SYS_AUDIO] Audio controller initialized successfully. System stable.', 'color: #39FF14; font-weight: bold; background: #0D1117; padding: 4px; border-radius: 4px;');
+                }
             }
         } catch (error) {
-            console.error('Failed to initialize audio controller:', error);
+            console.error('[ScrollAudio] Unexpected initialization error:', error);
         }
     }
 
@@ -55,13 +123,17 @@ export class ScrollAudioController {
             this.audioContext.resume();
         }
 
-        this.source.start(0);
-        this.isPlaying = true;
-        this.setupScrollListener();
+        try {
+            this.source.start(0);
+            this.isPlaying = true;
+            this.setupScrollListener();
+        } catch (e) {
+            console.warn('[ScrollAudio] Could not start playback (possibly already started):', e);
+        }
     }
 
     private setupScrollListener() {
-        window.addEventListener('scroll', this.handleScroll);
+        window.addEventListener('scroll', this.handleScroll, { passive: true });
     }
 
     public handleScroll = (input?: number | Event) => {
@@ -69,9 +141,12 @@ export class ScrollAudioController {
 
         let scrollDelta = 0;
         if (typeof input === 'number') {
+            // Input is a normalized 0-1 value from Framer Motion useScroll
             scrollDelta = Math.abs(input - this.lastScrollY) * 1000;
             this.lastScrollY = input;
         } else {
+            // Only read window.scrollY if explicitly called as a scroll listener
+            // Reading scrollY is generally fast, but avoid doing it synchronously with DOM writes elsewhere
             const currentScrollY = window.scrollY;
             scrollDelta = Math.abs(currentScrollY - this.lastScrollY);
             this.lastScrollY = currentScrollY;
@@ -93,7 +168,9 @@ export class ScrollAudioController {
 
     stop() {
         if (this.source && this.isPlaying) {
-            this.source.stop();
+            try {
+                this.source.stop();
+            } catch (e) { }
             this.isPlaying = false;
             window.removeEventListener('scroll', this.handleScroll);
         }
@@ -107,6 +184,4 @@ export class ScrollAudioController {
 }
 
 // Global instance for shared use
-export const activitiesAudio = new ScrollAudioController(
-    'https://cdn.pixabay.com/download/audio/2022/03/10/audio_c36bf6f3a3.mp3?filename=ambient-scifi-drone-10501.mp3'
-);
+export const activitiesAudio = new ScrollAudioController('/audio/activities.webm');

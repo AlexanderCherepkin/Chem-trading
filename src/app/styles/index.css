@@ -38,7 +38,7 @@
   }
 
   body {
-    @apply bg-background text-white antialiased font-dayleen overflow-x-hidden;
+    @apply bg-background text-white antialiased font-dayleen min-w-[768px] overflow-x-auto;
     word-break: break-word;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;

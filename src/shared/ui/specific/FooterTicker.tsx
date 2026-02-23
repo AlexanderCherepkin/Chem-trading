@@ -41,7 +41,7 @@ export default function FooterTicker() {
                                 <span className='text-[8px] md:text-[9px] text-white/70 uppercase font-black tracking-tighter leading-none mb-0.5'>Buy Rate</span>
                                 <span className='text-xs md:text-sm font-bold text-white font-mono leading-none'>
                                     {'pair' in item ? item.buy : item.buy}
-                                    {'unit' in item && <span className='text-[9px] ml-1.5 text-gray-500 font-normal'>{item.unit}</span>}
+                                    {'unit' in item && <span className='text-[9px] ml-1.5 text-gray-400 font-normal'>{item.unit}</span>}
                                 </span>
                             </div>
 

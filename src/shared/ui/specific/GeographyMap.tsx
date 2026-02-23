@@ -139,12 +139,19 @@ export default function GeographyMap() {
                             whileInView={{ opacity: 1, x: 0 }}
                             transition={{ delay: i * 0.1 }}
                             onClick={() => setActiveModal({ id: item.id, icon: item.icon })}
-                            className='flex items-center gap-3 p-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/5 hover:border-primary/30 transition-all cursor-pointer group'
+                            role="button"
+                            tabIndex={0}
+                            onKeyDown={(e) => {
+                                if (e.key === 'Enter' || e.key === 'Space') {
+                                    setActiveModal({ id: item.id, icon: item.icon });
+                                }
+                            }}
+                            className='flex items-center gap-3 p-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/5 hover:border-primary/30 transition-all cursor-pointer group focus:outline-none focus:ring-2 focus:ring-primary/50'
                         >
                             <div className='p-2 rounded-lg bg-[#0D1117] group-hover:bg-primary/20 transition-colors'>
                                 <item.icon className='w-4 h-4 text-gray-400 group-hover:text-primary' />
                             </div>
-                            <span className='text-xs font-medium text-gray-300 group-hover:text-white'>{item.label}</span>
+                            <span className='text-xs font-medium text-gray-200 group-hover:text-white'>{item.label}</span>
                         </motion.div>
                     ))}
                 </div>
@@ -340,12 +347,19 @@ export default function GeographyMap() {
                             whileInView={{ opacity: 1, x: 0 }}
                             transition={{ delay: i * 0.1 }}
                             onClick={() => setActiveModal({ id: item.id, icon: item.icon })}
-                            className='flex flex-row-reverse items-center gap-3 p-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/5 hover:border-blue-500/30 transition-all cursor-pointer group text-right'
+                            role="button"
+                            tabIndex={0}
+                            onKeyDown={(e) => {
+                                if (e.key === 'Enter' || e.key === 'Space') {
+                                    setActiveModal({ id: item.id, icon: item.icon });
+                                }
+                            }}
+                            className='flex flex-row-reverse items-center gap-3 p-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/5 hover:border-blue-500/30 transition-all cursor-pointer group text-right focus:outline-none focus:ring-2 focus:ring-blue-500/50'
                         >
                             <div className='p-2 rounded-lg bg-[#0D1117] group-hover:bg-blue-500/20 transition-colors'>
                                 <item.icon className='w-4 h-4 text-gray-400 group-hover:text-blue-500' />
                             </div>
-                            <span className='text-xs font-medium text-gray-300 group-hover:text-white'>{item.label}</span>
+                            <span className='text-xs font-medium text-gray-200 group-hover:text-white'>{item.label}</span>
                         </motion.div>
                     ))}
                 </div>
@@ -374,7 +388,7 @@ export default function GeographyMap() {
                             {/* Text */}
                             <div>
                                 <h4 className='text-white font-bold text-sm mb-1 uppercase tracking-tight'>{step.title}</h4>
-                                <p className='text-[10px] text-gray-500 font-mono'>{step.desc}</p>
+                                <p className='text-[10px] text-gray-400 font-mono'>{step.desc}</p>
                             </div>
 
                             {/* Chart & Stats */}

@@ -70,26 +70,33 @@ export default function NetworkState({ activeId, onSelect, nodes }: NetworkState
                 />
 
                 {/* Data Packets */}
-                {nodes.map((_, i) => (
-                    <motion.circle
-                        key={`packet-${i}`}
-                        r="1.5"
-                        fill="#39FF14"
-                        filter="url(#glow-network)"
-                        initial={{ opacity: 0 }}
-                        animate={{
-                            opacity: [0, 1, 0],
-                            cx: [NODE_POSITIONS[i].x, NODE_POSITIONS[(i + 1) % 3].x],
-                            cy: [NODE_POSITIONS[i].y, NODE_POSITIONS[(i + 1) % 3].y]
-                        }}
-                        transition={{
-                            duration: 3 + i,
-                            repeat: Infinity,
-                            ease: "linear",
-                            delay: i * 0.5
-                        }}
-                    />
-                ))}
+                {nodes.map((_, i) => {
+                    const nextIndex = (i + 1) % 3;
+                    return (
+                        <motion.circle
+                            key={`packet-${i}`}
+                            r="1.5"
+                            fill="#39FF14"
+                            filter="url(#glow-network)"
+                            initial={{
+                                opacity: 0,
+                                cx: NODE_POSITIONS[i].x,
+                                cy: NODE_POSITIONS[i].y
+                            }}
+                            animate={{
+                                opacity: [0, 1, 0],
+                                cx: [NODE_POSITIONS[i].x, NODE_POSITIONS[nextIndex].x],
+                                cy: [NODE_POSITIONS[i].y, NODE_POSITIONS[nextIndex].y]
+                            }}
+                            transition={{
+                                duration: 3 + i,
+                                repeat: Infinity,
+                                ease: "linear",
+                                delay: i * 0.5
+                            }}
+                        />
+                    );
+                })}
 
                 {/* Clickable Zones & Visual Nodes */}
                 {nodes.map((node, i) => {

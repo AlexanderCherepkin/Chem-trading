@@ -1,4 +1,4 @@
-import { useRef, useState, useEffect } from 'react';
+import { useRef, useState, useEffect, lazy } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
@@ -20,12 +20,16 @@ import {
 import SEO from '../components/seo/SEO';
 import LogisticsFlow from '../shared/ui/specific/LogisticsFlow';
 import NetworkState from '../shared/ui/specific/NetworkState';
-import Globe3D from '../shared/ui/specific/Globe3D';
 import TiltCard from '../shared/ui/specific/TiltCard';
-import SupplyChainPipeline from '../shared/ui/specific/SupplyChainPipeline';
-import TechOverlay from '../shared/ui/specific/TechOverlay';
-import AIAssistantOverlay from '../shared/ui/specific/AIAssistantOverlay';
+import LazyMount from '../shared/ui/common/LazyMount';
 import { ScrollAudioController } from '../lib/ScrollAudioController';
+
+// Heavy components lazy loaded to improve initial JS execution time
+// Note: LogisticsFlow is NOT lazy loaded because it is immediately visible in the first view (LCP candidate or shortly after).
+const Globe3D = lazy(() => import('../shared/ui/specific/Globe3D'));
+const SupplyChainPipeline = lazy(() => import('../shared/ui/specific/SupplyChainPipeline'));
+const TechOverlay = lazy(() => import('../shared/ui/specific/TechOverlay'));
+const AIAssistantOverlay = lazy(() => import('../shared/ui/specific/AIAssistantOverlay'));
 
 // --- Components ---
 
@@ -114,8 +118,6 @@ const MarketPrice = ({ label, price, change }: any) => {
 
 // --- MAIN PAGE ---
 
-const MotionLink = motion(Link);
-
 export default function Activities() {
   const { t } = useTranslation();
   const containerRef = useRef<HTMLDivElement>(null);
@@ -137,7 +139,7 @@ export default function Activities() {
     const timer = setInterval(() => setCurrentTime(new Date()), 60000);
 
     // Initialize Audio Controller
-    audioController.current = new ScrollAudioController('https://assets.mixkit.co/music/preview/mixkit-tech-house-vibes-130.mp3');
+    audioController.current = new ScrollAudioController('/audio/activities.webm');
     audioController.current.init();
 
     return () => {
@@ -148,9 +150,8 @@ export default function Activities() {
     };
   }, []);
 
-  // Sync scroll with audio gain
   useEffect(() => {
-    return scrollYProgress.onChange(v => {
+    return scrollYProgress.on("change", v => {
       if (audioController.current) {
         audioController.current.handleScroll(v);
       }
@@ -197,7 +198,7 @@ export default function Activities() {
   ];
 
   return (
-    <div className='min-h-screen bg-background relative overflow-hidden' ref={containerRef}>
+    <div className='min-h-screen relative bg-background overflow-hidden' ref={containerRef}>
       <SEO
         title={t('activities.title')}
         description={t('activities.subtitle')}
@@ -328,7 +329,9 @@ export default function Activities() {
 
       {/* Supply Chain Pipeline (Horizontal Infinite) */}
       <motion.div onViewportEnter={() => setActiveSection('pipeline')}>
-        <SupplyChainPipeline />
+        <LazyMount fallback={<div className="h-[600px] w-full container mx-auto bg-white/5 animate-pulse rounded-[40px]" />}>
+          <SupplyChainPipeline />
+        </LazyMount>
       </motion.div>
 
       {/* Strategic Globe Section */}
@@ -351,7 +354,9 @@ export default function Activities() {
           </div>
 
           <div className='h-[350px] md:h-[600px] w-full rounded-[24px] md:rounded-[60px] overflow-hidden border border-white/5 glass-heavy relative'>
-            <Globe3D />
+            <LazyMount fallback={<div className="w-full h-full bg-[#0D1117] flex items-center justify-center"><div className="w-8 h-8 rounded-full border-2 border-primary border-t-transparent animate-spin" /></div>}>
+              <Globe3D />
+            </LazyMount>
 
             {/* Map Overlay Filters */}
             <div className="absolute top-4 left-4 md:top-8 md:left-8 flex flex-col gap-2 md:gap-4">
@@ -428,7 +433,9 @@ export default function Activities() {
                 </video>
 
                 {/* Technical Overlay */}
-                <TechOverlay nodeId={activeVideoId} />
+                <LazyMount fallback={<div className="absolute inset-0 bg-transparent" />}>
+                  <TechOverlay nodeId={activeVideoId} />
+                </LazyMount>
 
                 <div className='absolute inset-0 p-4 md:p-8 flex flex-col justify-between pointer-events-none'>
                   <div className='flex justify-between items-start'>
@@ -502,24 +509,33 @@ export default function Activities() {
                 </p>
 
                 <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
-                  <MotionLink
+                  <Link
                     to="/products"
                     onClick={() => window.scrollTo(0, 0)}
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                    className="w-full sm:w-auto px-10 py-5 bg-primary text-background rounded-2xl font-black uppercase tracking-widest text-xs hover:bg-white transition-all shadow-[0_0_30px_rgba(57,255,20,0.3)] text-center flex items-center justify-center"
+                    className="w-full sm:w-auto block"
                   >
-                    {t('activities.cta.btn1')}
-                  </MotionLink>
-                  <MotionLink
+                    <motion.div
+                      whileHover={{ scale: 1.05 }}
+                      whileTap={{ scale: 0.95 }}
+                      className="w-full h-full px-10 py-5 bg-primary text-background rounded-2xl font-black uppercase tracking-widest text-xs hover:bg-white transition-all shadow-[0_0_30px_rgba(57,255,20,0.3)] text-center flex items-center justify-center"
+                    >
+                      {t('activities.cta.btn1')}
+                    </motion.div>
+                  </Link>
+
+                  <Link
                     to="/contact"
                     onClick={() => window.scrollTo(0, 0)}
-                    whileHover={{ scale: 1.05, backgroundColor: 'rgba(255,255,255,0.05)' }}
-                    whileTap={{ scale: 0.95 }}
-                    className="w-full sm:w-auto px-10 py-5 bg-transparent text-white border border-white/10 rounded-2xl font-black uppercase tracking-widest text-xs transition-all text-center flex items-center justify-center"
+                    className="w-full sm:w-auto block"
                   >
-                    {t('activities.cta.btn2')}
-                  </MotionLink>
+                    <motion.div
+                      whileHover={{ scale: 1.05, backgroundColor: 'rgba(255,255,255,0.05)' }}
+                      whileTap={{ scale: 0.95 }}
+                      className="w-full h-full px-10 py-5 bg-transparent text-white border border-white/10 rounded-2xl font-black uppercase tracking-widest text-xs transition-all text-center flex items-center justify-center"
+                    >
+                      {t('activities.cta.btn2')}
+                    </motion.div>
+                  </Link>
                 </div>
               </div>
             </div>
@@ -527,7 +543,9 @@ export default function Activities() {
         </div>
       </motion.section>
 
-      <AIAssistantOverlay activeSection={activeSection} />
+      <LazyMount fallback={<div className="hidden" />}>
+        <AIAssistantOverlay activeSection={activeSection} />
+      </LazyMount>
 
       {/* Footer space */}
       <div className="h-20" />

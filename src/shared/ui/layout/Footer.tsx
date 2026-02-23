@@ -137,12 +137,12 @@ export default function Footer() {
         {/* Divider + Bottom bar */}
         <div className="mt-10 md:mt-12 pt-6 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4">
           {/* Legal Links */}
-          <div className="flex items-center gap-4 text-[10px] text-gray-600">
-            <Link to="/terms" className="hover:text-gray-400 transition-colors">{t('footer.terms')}</Link>
-            <span className="text-gray-700">|</span>
-            <Link to="/privacy" className="hover:text-gray-400 transition-colors">{t('footer.privacy')}</Link>
-            <span className="text-gray-700">|</span>
-            <Link to="/sitemap" className="hover:text-gray-400 transition-colors">{t('footer.sitemap')}</Link>
+          <div className="flex items-center gap-4 text-[10px] text-gray-400">
+            <Link to="/terms" className="hover:text-white transition-colors">{t('footer.terms')}</Link>
+            <span className="text-gray-600">|</span>
+            <Link to="/privacy" className="hover:text-white transition-colors">{t('footer.privacy')}</Link>
+            <span className="text-gray-600">|</span>
+            <Link to="/sitemap" className="hover:text-white transition-colors">{t('footer.sitemap')}</Link>
           </div>
 
           <div className="flex items-center gap-4">
@@ -157,7 +157,7 @@ export default function Footer() {
             </button>
 
             {/* Copyright */}
-            <p className="text-[10px] text-gray-600 font-mono">
+            <p className="text-[10px] text-gray-400 font-mono">
               © {year} Chem Trading. {t('footer.rights')}
             </p>
           </div>

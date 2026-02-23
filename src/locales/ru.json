@@ -417,6 +417,7 @@
       "filterAll": "Все маршруты",
       "filterOil": "Нефтяные маршруты",
       "filterLpg": "Маршруты СУГ",
+      "filterLPG": "Маршруты СУГ",
       "filterChem": "Химические маршруты"
     },
     "fieldOps": {

@@ -1,7 +1,8 @@
-import { useState, useEffect, useRef, useMemo, useCallback } from 'react';
+import { useState, useEffect, useRef, useMemo, useCallback, lazy } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
-import Globe from 'react-globe.gl';
+
+const Globe = lazy(() => import('react-globe.gl'));
 import {
   Clock, Sun, Cloud, CloudRain, Wind,
   Activity,
@@ -18,6 +19,7 @@ import AIAssistantOverlay from '@/shared/ui/specific/AIAssistantOverlay';
 import TiltCard from '@/shared/ui/specific/TiltCard';
 import { ScrollAudioController } from '@/lib/ScrollAudioController';
 import { useModal } from '@/shared/providers/ModalContext';
+import LazyMount from '@/shared/ui/common/LazyMount';
 
 // --- Types & Constants ---
 
@@ -287,6 +289,7 @@ const HubModal = ({ platform, onClose }: { platform: TradingPlatform; onClose: (
             </div>
             <button
               onClick={onClose}
+              aria-label="Close details"
               className="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:text-white hover:bg-white/10 transition-all"
             >
               <X size={20} />
@@ -454,7 +457,7 @@ const AINewsSection = () => {
               </div>
             </div>
 
-            <h4 className="text-xl font-bold text-white mb-4 group-hover:text-primary transition-colors">{item.title}</h4>
+            <h3 className="text-xl font-bold text-white mb-4 group-hover:text-primary transition-colors">{item.title}</h3>
             <p className="text-sm text-gray-400 font-parker leading-relaxed mb-8">{item.desc}</p>
 
             <motion.a
@@ -500,7 +503,7 @@ export default function Geography() {
 
   // Init Audio
   useEffect(() => {
-    audioController.current = new ScrollAudioController('/audio/ambient_tech.mp3');
+    audioController.current = new ScrollAudioController('/audio/ambient_tech.webm');
     audioController.current.init();
     setCurrentTime(new Date());
 
@@ -669,7 +672,7 @@ export default function Geography() {
               <div className="p-8 rounded-[40px] bg-white/5 border border-white/10 backdrop-blur-xl">
                 <div className="flex items-center gap-2 mb-8">
                   <Filter className="w-4 h-4 text-primary" />
-                  <h3 className="text-sm font-bold uppercase tracking-widest text-white">{t('geography.premium.systemFilters')}</h3>
+                  <h2 className="text-sm font-bold uppercase tracking-widest text-white">{t('geography.premium.systemFilters')}</h2>
                 </div>
                 <div className="space-y-3">
                   {['all', 'lpg', 'diesel', 'chemicals'].map((f) => (
@@ -694,7 +697,7 @@ export default function Geography() {
               <div className="p-8 rounded-[40px] bg-white/5 border border-white/10 backdrop-blur-xl">
                 <div className="flex items-center gap-2 mb-8">
                   <Layers className="w-4 h-4 text-primary" />
-                  <h3 className="text-sm font-bold uppercase tracking-widest text-white">{t('geography.premium.viewMode')}</h3>
+                  <h2 className="text-sm font-bold uppercase tracking-widest text-white">{t('geography.premium.viewMode')}</h2>
                 </div>
                 <div className="flex bg-black/40 p-1.5 rounded-2xl border border-white/5">
                   <button
@@ -735,14 +738,15 @@ export default function Geography() {
             </div>
 
             <div className="absolute top-10 right-10 z-20 pointer-events-none text-right">
-              <div className="text-[10px] font-mono text-gray-500 uppercase tracking-widest">{t('geography.premium.latency')}: 24ms</div>
-              <div className="text-[10px] font-mono text-gray-500 uppercase tracking-widest">{filteredPlatforms.length} {t('geography.premium.nodesOnline')}</div>
+              <div className="text-[10px] font-mono text-gray-400 uppercase tracking-widest">{t('geography.premium.latency')}: 24ms</div>
+              <div className="text-[10px] font-mono text-gray-400 uppercase tracking-widest">{filteredPlatforms.length} {t('geography.premium.nodesOnline')}</div>
               <div className="text-[10px] font-mono text-primary uppercase tracking-widest animate-pulse mt-1">{ROUTES.length} {t('geography.premium.activeFlows')}</div>
             </div>
 
             <div className="absolute bottom-10 left-10 z-[110] flex gap-4">
               <button
                 onClick={() => globeEl.current.pointOfView({ altitude: 2.5 }, 1000)}
+                aria-label="Reset View"
                 className="w-14 h-14 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:text-primary hover:border-primary transition-all duration-300 backdrop-blur-md"
               >
                 <Maximize2 size={24} className="rotate-45" />
@@ -750,6 +754,7 @@ export default function Geography() {
 
               <button
                 onClick={() => setIsZenMode(!isZenMode)}
+                aria-label="Toggle Zen Mode"
                 className={`w-14 h-14 rounded-full flex items-center justify-center transition-all duration-500 backdrop-blur-2xl border
                   ${isZenMode
                     ? 'bg-red-500/20 border-red-500/40 text-red-500 hover:bg-red-500/30'
@@ -772,29 +777,31 @@ export default function Geography() {
             </div>
 
             {/* Actual Globe */}
-            <Globe
-              ref={globeEl}
-              width={dimensions.width}
-              height={dimensions.height}
-              backgroundColor="rgba(0,0,0,0)"
-              globeImageUrl="//unpkg.com/three-globe/example/img/earth-night.jpg"
-              bumpImageUrl="//unpkg.com/three-globe/example/img/earth-topology.png"
+            {/* Actual Globe */}
+            <LazyMount fallback={<div className="w-full h-full min-h-[500px] flex items-center justify-center bg-black/40 backdrop-blur-md rounded-[40px] border border-white/5"><div className="w-8 h-8 relative"><div className="absolute inset-0 border-t-2 border-primary rounded-full animate-spin"></div><div className="absolute inset-2 border-r-2 border-blue-500 rounded-full animate-spin-reverse"></div></div></div>}>
+              <Globe
+                ref={globeEl}
+                width={dimensions.width}
+                height={dimensions.height}
+                backgroundColor="rgba(0,0,0,0)"
+                globeImageUrl="//unpkg.com/three-globe/example/img/earth-night.jpg"
+                bumpImageUrl="//unpkg.com/three-globe/example/img/earth-topology.png"
 
-              // Points (Platforms)
-              pointsData={filteredPlatforms}
-              pointLat="lat"
-              pointLng="lng"
-              pointColor={() => '#39FF14'}
-              pointRadius={0.6}
-              pointAltitude={0.01}
-              onPointClick={handlePlatformClick}
-              onPointHover={(p) => setHoveredPlatform(p as TradingPlatform)}
+                // Points (Platforms)
+                pointsData={filteredPlatforms}
+                pointLat="lat"
+                pointLng="lng"
+                pointColor={() => '#39FF14'}
+                pointRadius={0.6}
+                pointAltitude={0.01}
+                onPointClick={handlePlatformClick}
+                onPointHover={(p) => setHoveredPlatform(p as TradingPlatform)}
 
-              // HTML Labels for Cyrillic Support
-              htmlElementsData={filteredPlatforms}
-              htmlElement={(p: any) => {
-                const el = document.createElement('div');
-                el.innerHTML = `
+                // HTML Labels for Cyrillic Support
+                htmlElementsData={filteredPlatforms}
+                htmlElement={(p: any) => {
+                  const el = document.createElement('div');
+                  el.innerHTML = `
                   <div class="pointer-events-none flex flex-col items-center">
                     <div class="px-3 py-1 bg-black/80 backdrop-blur-md border border-white/10 rounded-lg text-[10px] font-black text-white uppercase tracking-widest whitespace-nowrap shadow-2xl">
                       ${t(`geography.premium.platforms.${p.id}.city`)}
@@ -802,75 +809,76 @@ export default function Geography() {
                     <div class="w-1 h-8 bg-gradient-to-t from-primary/40 to-transparent"></div>
                   </div>
                 `;
-                return el;
-              }}
-              htmlAltitude={0.02}
+                  return el;
+                }}
+                htmlAltitude={0.02}
 
-              // Arcs (Routes)
-              arcsData={arcData}
-              arcStartLat="startLat"
-              arcStartLng="startLng"
-              arcEndLat="endLat"
-              arcEndLng="endLng"
-              arcColor="color"
-              arcDashLength={0.6}
-              arcDashGap={2}
-              arcDashAnimateTime={1500}
-              arcStroke={0.4}
-              arcAltitudeAutoScale={0.3}
-              arcAltitude={() => Math.random() * 0.4 + 0.1} // Variance for overlap
+                // Arcs (Routes)
+                arcsData={arcData}
+                arcStartLat="startLat"
+                arcStartLng="startLng"
+                arcEndLat="endLat"
+                arcEndLng="endLng"
+                arcColor="color"
+                arcDashLength={0.6}
+                arcDashGap={2}
+                arcDashAnimateTime={1500}
+                arcStroke={0.4}
+                arcAltitudeAutoScale={0.3}
+                arcAltitude={() => Math.random() * 0.4 + 0.1} // Variance for overlap
 
-              // Atmosphere
-              atmosphereColor="#39FF14"
-              atmosphereAltitude={0.2}
+                // Atmosphere
+                atmosphereColor="#39FF14"
+                atmosphereAltitude={0.2}
 
-              // Interaction
-              enablePointerInteraction={true}
-            />
+                // Interaction
+                enablePointerInteraction={true}
+              />
 
-            {/* Hover Overlay Tooltip */}
-            <AnimatePresence>
-              {hoveredPlatform && (
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.9 }}
-                  className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-[120%] z-30 pointer-events-none p-6 bg-black/90 backdrop-blur-2xl border border-primary/40 rounded-[24px] shadow-2xl min-w-[200px]"
-                >
-                  <div className="flex justify-between items-start mb-4">
-                    <div>
-                      <div className="text-xl font-bold text-white uppercase tracking-tighter">
-                        {t(`geography.premium.platforms.${hoveredPlatform.id}.city`)}
+              {/* Hover Overlay Tooltip */}
+              <AnimatePresence>
+                {hoveredPlatform && (
+                  <motion.div
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.9 }}
+                    className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-[120%] z-30 pointer-events-none p-6 bg-black/90 backdrop-blur-2xl border border-primary/40 rounded-[24px] shadow-2xl min-w-[200px]"
+                  >
+                    <div className="flex justify-between items-start mb-4">
+                      <div>
+                        <div className="text-xl font-bold text-white uppercase tracking-tighter">
+                          {t(`geography.premium.platforms.${hoveredPlatform.id}.city`)}
+                        </div>
+                        <div className="text-[10px] text-primary/60 font-mono tracking-widest">
+                          {t(`geography.premium.platforms.${hoveredPlatform.id}.country`)}
+                        </div>
                       </div>
-                      <div className="text-[10px] text-primary/60 font-mono tracking-widest">
-                        {t(`geography.premium.platforms.${hoveredPlatform.id}.country`)}
+                      <WeatherIcon condition={hoveredPlatform.weather.condition} />
+                    </div>
+                    <div className="space-y-3">
+                      <div className="flex flex-wrap gap-1 mb-2">
+                        {hoveredPlatform.commodities.map((c) => (
+                          <span key={c} className="px-1.5 py-0.5 rounded-md bg-white/5 border border-white/10 text-[8px] text-gray-400 uppercase tracking-widest font-bold">
+                            {t(`geography.premium.commodities.${c}`)}
+                          </span>
+                        ))}
+                      </div>
+                      <div className="flex justify-between items-center text-[10px] font-mono">
+                        <span className="text-gray-500 uppercase">{t('geography.premium.tradingVolume')}</span>
+                        <span className="text-primary font-bold">{hoveredPlatform.volume}%</span>
+                      </div>
+                      <div className="h-1 w-full bg-white/10 rounded-full overflow-hidden">
+                        <motion.div
+                          initial={{ width: 0 }}
+                          animate={{ width: `${hoveredPlatform.volume}%` }}
+                          className="h-full bg-primary"
+                        />
                       </div>
                     </div>
-                    <WeatherIcon condition={hoveredPlatform.weather.condition} />
-                  </div>
-                  <div className="space-y-3">
-                    <div className="flex flex-wrap gap-1 mb-2">
-                      {hoveredPlatform.commodities.map((c) => (
-                        <span key={c} className="px-1.5 py-0.5 rounded-md bg-white/5 border border-white/10 text-[8px] text-gray-400 uppercase tracking-widest font-bold">
-                          {t(`geography.premium.commodities.${c}`)}
-                        </span>
-                      ))}
-                    </div>
-                    <div className="flex justify-between items-center text-[10px] font-mono">
-                      <span className="text-gray-500 uppercase">{t('geography.premium.tradingVolume')}</span>
-                      <span className="text-primary font-bold">{hoveredPlatform.volume}%</span>
-                    </div>
-                    <div className="h-1 w-full bg-white/10 rounded-full overflow-hidden">
-                      <motion.div
-                        initial={{ width: 0 }}
-                        animate={{ width: `${hoveredPlatform.volume}%` }}
-                        className="h-full bg-primary"
-                      />
-                    </div>
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </LazyMount>
           </div>
         </div>
 
@@ -897,7 +905,7 @@ export default function Geography() {
                     <ArrowRight className="w-5 h-5 text-gray-600 transition-all duration-500 group-hover:translate-x-2 group-hover:text-primary" />
                   </div>
 
-                  <h4 className="text-2xl font-black text-white uppercase tracking-tighter group-hover:text-primary transition-colors duration-500">{platform.city}</h4>
+                  <h3 className="text-2xl font-black text-white uppercase tracking-tighter group-hover:text-primary transition-colors duration-500">{platform.city}</h3>
                   <p className="text-sm text-gray-500 uppercase tracking-[0.2em] font-medium mt-1">{platform.country}</p>
 
                   <div className="mt-12 flex items-center gap-4 text-[10px] font-mono text-gray-500">
@@ -940,6 +948,6 @@ export default function Geography() {
           outline: none;
         }
       `}</style>
-    </div>
+    </div >
   );
 }

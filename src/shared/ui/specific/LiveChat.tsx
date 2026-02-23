@@ -80,6 +80,7 @@ export default function LiveChat() {
             {/* Floating Button */}
             <motion.button
                 onClick={() => setIsOpen(!isOpen)}
+                aria-label="Toggle Live Chat"
                 whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.9 }}
                 className='fixed bottom-8 right-8 z-[100] w-16 h-16 bg-primary text-background rounded-full shadow-[0_0_30px_rgba(57,255,20,0.4)] flex items-center justify-center'
@@ -123,6 +124,7 @@ export default function LiveChat() {
                                 </div>
                                 <button
                                     onClick={toggleTranslation}
+                                    aria-label="Toggle translation"
                                     className={`p-2 rounded-xl border transition-all ${isTranslating ? 'bg-primary/20 border-primary text-primary' : 'bg-white/5 border-white/10 text-gray-500'}`}
                                     title="AI Auto-Translation"
                                 >
@@ -183,11 +185,12 @@ export default function LiveChat() {
                                     className='w-full bg-white/5 border border-white/10 rounded-2xl py-4 pl-6 pr-24 text-sm text-white focus:outline-none focus:border-primary/50 transition-all font-parker'
                                 />
                                 <div className='absolute right-2 top-2 flex items-center gap-2'>
-                                    <button className='p-2 text-gray-400 hover:text-white transition-colors'>
+                                    <button aria-label="Attach File" className='p-2 text-gray-400 hover:text-white transition-colors'>
                                         <Paperclip size={18} />
                                     </button>
                                     <button
                                         onClick={handleSend}
+                                        aria-label="Send Message"
                                         className='p-2 bg-primary text-background rounded-xl hover:scale-105 transition-all'
                                     >
                                         <Send size={18} />

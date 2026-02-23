@@ -417,6 +417,7 @@
       "filterAll": "All Routes",
       "filterOil": "Oil Routes",
       "filterLpg": "LPG Routes",
+      "filterLPG": "LPG Routes",
       "filterChem": "Chemical Routes"
     },
     "fieldOps": {

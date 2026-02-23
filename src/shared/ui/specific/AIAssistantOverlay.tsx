@@ -73,6 +73,7 @@ export default function AIAssistantOverlay({ activeSection, steps }: AIAssistant
                                 </div>
                                 <button
                                     onClick={() => setIsOpen(false)}
+                                    aria-label="Close Assistant"
                                     className="w-6 h-6 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white/10 transition-colors"
                                 >
                                     <X size={12} className="text-gray-400" />
@@ -118,6 +119,7 @@ export default function AIAssistantOverlay({ activeSection, steps }: AIAssistant
             >
                 <motion.button
                     onClick={() => setIsOpen(!isOpen)}
+                    aria-label="Toggle AI Assistant"
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
                     className={`relative w-12 h-12 rounded-full flex items-center justify-center transition-all duration-500 ${isOpen ? 'bg-primary text-background' : 'bg-white/5 text-primary hover:bg-white/10'
@@ -130,6 +132,7 @@ export default function AIAssistantOverlay({ activeSection, steps }: AIAssistant
                 <motion.button
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
+                    aria-label="Settings"
                     className="w-12 h-12 rounded-full bg-white/5 text-gray-400 flex items-center justify-center hover:bg-white/10 transition-colors"
                 >
                     <Bot size={20} />

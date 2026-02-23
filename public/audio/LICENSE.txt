@@ -1,0 +1,13 @@
+Royalty-Free Audio License
+
+The audio files included in this project (`ambient_tech.webm` and `activities.webm`) are provided on a royalty-free basis.
+They have been sourced from royalty-free libraries and are optimized and provided by the user for exclusive usage in this web application.
+
+Usage Rights:
+- Commercial and non-commercial use is permitted.
+- No attribution is required as per the standard Royalty-Free license terms of the respective platforms.
+- Provided specifically for the Chem Trading project.
+
+Format Notice:
+- Files are encoded in optimal web formats (Opus/WebM).
+- Original source files are backed up in `/audio_backup/`.
